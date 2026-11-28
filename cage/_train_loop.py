@@ -707,7 +707,6 @@ def eval_linked_lengths(model, n_pairs, vocab, device, lengths, batch=256,
     training_states = {module: module.training for module in model.modules()}
     try:
         model.eval()
-        model.train()
         gen = torch.Generator(device=device).manual_seed(
             stream_seed_key(seed))
         correct = {length: [] for length in parsed}

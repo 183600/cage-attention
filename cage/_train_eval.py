@@ -281,7 +281,6 @@ def eval_metrics(model, n_pairs, vocab, device, batch=256, batches=4,
     training_states = {module: module.training for module in model.modules()}
     try:
         model.eval()
-        model.train()
         with torch.no_grad():
             logits_all, tgt_all, strata_all = [], [], []
             digest_batches = []

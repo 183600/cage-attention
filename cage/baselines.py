@@ -277,7 +277,6 @@ def train_linear_probe(n_pairs, vocab, device="cpu", steps=400, batch=64,
             history.append({"step": int(step),
                             "loss": float(loss.detach())})
     model.eval()
-    model.train()
     return model
 
 
