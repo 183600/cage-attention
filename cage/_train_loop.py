@@ -130,8 +130,6 @@ def collect_stats_and_errors(model, n_pairs, vocab, device, batch=128,
     gen = torch.Generator(device=device).manual_seed(stream_seed_key(seed))
     training_states = {module: module.training for module in model.modules()}
     model.eval()
-
-    model.train()
     with_errors = max_cases is not None
 
     # Per-batch mechanism statistics (``collect_stats``).

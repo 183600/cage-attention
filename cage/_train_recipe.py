@@ -1094,7 +1094,6 @@ def _validation_metrics(model, val_gen, n_pairs, vocab, device, batch, batches,
     training_states = {module: module.training for module in model.modules()}
     try:
         model.eval()
-        model.train()
         correct = torch.zeros((), dtype=torch.int64, device=device)
         total = 0
         last_batch = None
