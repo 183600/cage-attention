@@ -71,13 +71,13 @@ def _e2_difficulty_companions(by_variant: dict, lengths: list) -> dict:
             return "undetermined"
         return "consistent" if raw == std else "REVERSED"
 
-    print(f"\n[e2] difficulty-composition robustness companion (exploratory, "
-          f"outside the FDR family): reweighting each length's per-stratum "
+    print("\n[e2] difficulty-composition robustness companion (exploratory, "
+          "outside the FDR family): reweighting each length's per-stratum "
           f"accuracy to the L={base_length} retrieval-position x ambiguity "
-          f"mix.  More pairs at a longer length means more repeated values "
+          "mix.  More pairs at a longer length means more repeated values "
           f"and naive-confusable queries, so raw accuracy at L={endpoint} "
-          f"mixes length with a harder data mix; 'std' removes that mix "
-          f"difference.  The pre-registered H2 rows stay the raw readouts.")
+          "mixes length with a harder data mix; 'std' removes that mix "
+          "difference.  The pre-registered H2 rows stay the raw readouts.")
     print(f"{'arm':>16} {'raw@long':>18} {'std@long':>18} "
           f"{'raw_drop':>18} {'std_drop':>18} {'cov@long':>9} "
           f"{'effN@long':>10} {'mixTV@long':>11}")
@@ -118,8 +118,8 @@ def _e2_difficulty_companions(by_variant: dict, lengths: list) -> dict:
               f"{_cell(raw_drop):>18} {_cell(std_drop):>18} "
               f"{_cell(coverage):>9} {_cell(effective_n):>10} "
               f"{_cell(mix_tv):>11}")
-    print(f"\n[e2] difficulty-standardized endpoint contrasts (paired over "
-          f"training seeds; same protocol as the accuracy companions):")
+    print("\n[e2] difficulty-standardized endpoint contrasts (paired over "
+          "training seeds; same protocol as the accuracy companions):")
     print(f"{'contrast':>18} {'raw acc':>28} {'std acc':>28} "
           f"{'raw drop':>28} {'std drop':>28} {'signs':>15}")
     contrasts = {}
@@ -154,11 +154,11 @@ def _e2_difficulty_companions(by_variant: dict, lengths: list) -> dict:
               f"{(acc_signs + '/' + drop_signs):>15}")
         if acc_signs == "REVERSED" or drop_signs == "REVERSED":
             print(f"      -> {rule}: WARNING the raw and "
-                  f"difficulty-standardized endpoint effects do not agree "
+                  "difficulty-standardized endpoint effects do not agree "
                   f"in sign (accuracy: {acc_signs}, drop: {drop_signs}); "
-                  f"the raw H2 reading is confounded by the changing "
-                  f"difficulty mix and must not be attributed to length "
-                  f"calibration alone")
+                  "the raw H2 reading is confounded by the changing "
+                  "difficulty mix and must not be attributed to length "
+                  "calibration alone")
     return {
         "reference_length": base_length,
         "endpoint_length": endpoint,
@@ -385,13 +385,13 @@ def _e3_capacity_benchmark(settings: Settings, out_dir: pathlib.Path,
         "resid_norm_last_over_first": float(
             sesoi.get("resid_norm_last_over_first", 0.05)),
     }
-    print(f"\n[e3] capacity-matched Pre-LN benchmark (H3a robustness): "
-          f"seednorm adds parameters that pre-LN does not have, so the "
-          f"same-width readout above can confound normalisation with "
-          f"capacity.  Here pre-LN is widened to the seednorm cell's "
-          f"parameter count and trained with the same frozen lr, steps, "
-          f"data streams and seeds.  This is a capacity benchmark, not a "
-          f"controlled mechanism contrast; it is outside the FDR family.")
+    print("\n[e3] capacity-matched Pre-LN benchmark (H3a robustness): "
+          "seednorm adds parameters that pre-LN does not have, so the "
+          "same-width readout above can confound normalisation with "
+          "capacity.  Here pre-LN is widened to the seednorm cell's "
+          "parameter count and trained with the same frozen lr, steps, "
+          "data streams and seeds.  This is a capacity benchmark, not a "
+          "controlled mechanism contrast; it is outside the FDR family.")
     print(f"{'cell':>23} {'metric':>26} {'seednorm':>10} "
           f"{'matched_pre':>12} {'paired_diff':>28} {'state':>26}")
     for gate in ("query", "calib"):
@@ -540,7 +540,7 @@ def _e3_capacity_benchmark(settings: Settings, out_dir: pathlib.Path,
                     return f"{value:.3f}" if _finite(value) else "-"
 
                 peak = _ratio_text("peak_increment_bytes")
-                print(f"      cost target/reference: params "
+                print("      cost target/reference: params "
                       f"{_ratio_text('params')}x, FLOPs "
                       f"{_ratio_text('analytic_matmul_flops')}x, latency "
                       f"{_ratio_text('latency_ms_median')}x"
@@ -598,11 +598,11 @@ def run_e3(settings: Settings, out_dir: pathlib.Path) -> None:
     elif not required:
         sat_sesoi = (verdict.get("depth_ladder") or {}).get(
             "sesoi_accuracy", float("nan"))
-        print(f"[e3] HB7 FLAG: a tuned standard transformer is practically "
+        print("[e3] HB7 FLAG: a tuned standard transformer is practically "
               f"at the rule ceiling (saturated within SESOI={sat_sesoi:g}) "
               f"at depth {saturation}, so the deep-write "
-              f"readouts (H3a/H3b) must not be presented as evidence "
-              f"that depth is needed at this scale")
+              "readouts (H3a/H3b) must not be presented as evidence "
+              "that depth is needed at this scale")
     else:
         hb7_prov = (" [provisional: below the pre-registered seed floor]"
                     if not (verdict.get("seed_floor") or {}).get(
@@ -768,7 +768,7 @@ def run_e3(settings: Settings, out_dir: pathlib.Path) -> None:
     # mechanism change has to act on.
     print(f"\n[e3] bad cases per grid cell (stats seed {STATS_SEED}, batch "
           f"{settings.stats_batch}x{settings.stats_batches}; raw cases in "
-          f"e3_error_cases.jsonl):")
+          "e3_error_cases.jsonl):")
     print(f"{'gate':>5} {'norm':>9} {'ls':>5} {'err_rate':>9} "
           f"{'label':>7} {'struct':>7} {'retrieval':>10} {'lost':>7} "
           f"{'readout':>8} {'key_miss':>9} {'high_conf':>10}")
@@ -823,14 +823,14 @@ def run_e3(settings: Settings, out_dir: pathlib.Path) -> None:
     _write_json(out_dir / "e3_competence.json",
                 {**competence, **_run_context(settings)})
     if competence["passed"]:
-        print(f"[e3] HB0 competence: ok (best cell "
+        print("[e3] HB0 competence: ok (best cell "
               f"{competence['best_arm']} has seed-clustered 95% lower "
               f"bound above chance {competence['chance']:.4f})")
     else:
-        print(f"[e3] HB0 competence: FAILED - no grid cell's seed-clustered "
+        print("[e3] HB0 competence: FAILED - no grid cell's seed-clustered "
               f"95% lower bound is above chance {competence['chance']:.4f}; "
-              f"the grid did not demonstrably learn the task at this step count, "
-              f"so no contrast below may be read as a mechanism statement")
+              "the grid did not demonstrably learn the task at this step count, "
+              "so no contrast below may be read as a mechanism statement")
     print("\n[e3] pre-registered contrasts (H3b: "
           "resid_norm_last_over_first is the primary readout; "
           "gate_depth_ratio is secondary; H3c: "
@@ -868,10 +868,10 @@ def run_e3(settings: Settings, out_dir: pathlib.Path) -> None:
     # marginal rows.  The seednorm rows carry H3a's registered mechanism
     # direction via the norm_* registry keys; post/mix are two-sided
     # companions (accuracy is two-sided for all levels).
-    print(f"\n[e3] H3a norm-level main effects (each norm vs pre-LN, "
-          f"collapsed over gate x LayerScale; H3a's mechanism readout is the "
-          f"registered seednorm row, post/mix are two-sided completeness "
-          f"companions):")
+    print("\n[e3] H3a norm-level main effects (each norm vs pre-LN, "
+          "collapsed over gate x LayerScale; H3a's mechanism readout is the "
+          "registered seednorm row, post/mix are two-sided completeness "
+          "companions):")
     controls = [(g, ls) for g in ("query", "calib") for ls in (None, 1e-2)]
     for norm in NORMS:
         if norm == "pre":
@@ -895,7 +895,7 @@ def run_e3(settings: Settings, out_dir: pathlib.Path) -> None:
                    warn=warn,
                    direction_key=f"{comp}norm_gate_depth_ratio")
         clog.print(f"{norm} - pre (norm main effect, "
-                   f"resid_norm_last_over_first)",
+                   "resid_norm_last_over_first)",
                    "H3a", "norm_resid_norm_last_over_first",
                    _grid_level_main_effect("resid_norm_last_over_first",
                                            level_cells, base_cells),
@@ -957,15 +957,15 @@ def run_e3(settings: Settings, out_dir: pathlib.Path) -> None:
     # a property of the co-design it should not flip sign when LayerScale
     # turns on.  Reported as a companion (not a second decision rule) so a
     # sign flip is visible instead of being read off a single control cell.
-    print(f"\n[e3] H3c robustness companion: the same co-design interaction at "
-          f"LayerScale=1e-2 (the pre-registered row is at LayerScale off):")
+    print("\n[e3] H3c robustness companion: the same co-design interaction at "
+          "LayerScale=1e-2 (the pre-registered row is at LayerScale off):")
     for metric in ("accuracy", "gate_depth_ratio"):
         cells = (index[("calib", "seednorm", 1e-2)],
                  index[("query", "seednorm", 1e-2)],
                  index[("calib", "pre", 1e-2)],
                  index[("query", "pre", 1e-2)])
         ci = _paired_did(*cells, metric)
-        print(f"      ls=1e-2: seednorm x (calib - query) - pre x "
+        print("      ls=1e-2: seednorm x (calib - query) - pre x "
               f"(calib - query) ({metric}): {_fmt_ci(ci)}")
     clog.finalize(out_dir, q=settings.fdr_q)
     # The study-level reading is refreshed after every family: the pooled
@@ -1151,7 +1151,7 @@ def main(argv=None) -> int:
         try:
             torch.device(args.device)
         except (RuntimeError, ValueError, TypeError):
-            print(f"[runner] --device must be a valid torch device string, "
+            print("[runner] --device must be a valid torch device string, "
                   f"got {args.device!r}; aborting")
             return 2
     verify_out = args.out or "results"
@@ -1173,7 +1173,7 @@ def main(argv=None) -> int:
     if args.synthesize_results:
         synth_out = pathlib.Path(args.out or "results")
         if not synth_out.is_dir():
-            print(f"[runner] --synthesize-results: no results directory at "
+            print("[runner] --synthesize-results: no results directory at "
                   f"{synth_out}; aborting")
             return 2
         synth_q = 0.05 if args.fdr_q is None else args.fdr_q
@@ -1184,8 +1184,8 @@ def main(argv=None) -> int:
         index_path = synth_out / "artifact_index.json"
         if index_path.exists() and _verify_artifacts(synth_out) != 0:
             print(f"[runner] ABORTED: existing results in {synth_out} do "
-                  f"not match their artifact_index.json; refusing to mix "
-                  f"a synthesis into a broken chain of custody")
+                  "not match their artifact_index.json; refusing to mix "
+                  "a synthesis into a broken chain of custody")
             return ARTIFACT_INTEGRITY_EXIT_CODE
         lock = ResultsLock(synth_out)
         try:
@@ -1228,9 +1228,9 @@ def main(argv=None) -> int:
             if getattr(args, name) is not None:
                 conflicts.append(flag)
         if conflicts:
-            print(f"[runner] REPLAY REJECTED: the manifest freezes the "
+            print("[runner] REPLAY REJECTED: the manifest freezes the "
                   f"recipe, so {', '.join(conflicts)} cannot be overridden; "
-                  f"only --out and --allow-environment-drift are accepted")
+                  "only --out and --allow-environment-drift are accepted")
             return 2
         try:
             settings, manifest, manifest_drift, manifest_sha = (
@@ -1242,7 +1242,7 @@ def main(argv=None) -> int:
             print(f"[runner] REPLAY REJECTED: {exc}")
             return 2
         except Exception as exc:  # noqa: BLE001 - a failed probe is a refusal
-            print(f"[runner] REPLAY REJECTED: cannot verify manifest "
+            print("[runner] REPLAY REJECTED: cannot verify manifest "
                   f"({type(exc).__name__}: {exc})")
             return 2
         experiment = manifest["experiment"]
@@ -1265,8 +1265,8 @@ def main(argv=None) -> int:
                 manifest_dir / "baselines_verdict.json").is_file():
             print(f"[runner] REPLAY REJECTED: replaying {experiment} requires "
                   f"the source baselines_verdict.json in {manifest_dir}; "
-                  f"without it the HB1/HB3/HB4/HB5 gate cannot certify the "
-                  f"grid")
+                  "without it the HB1/HB3/HB4/HB5 gate cannot certify the "
+                  "grid")
             return 2
         replay = {
             "path": str(pathlib.Path(args.replay_manifest).resolve()),
@@ -1295,9 +1295,9 @@ def main(argv=None) -> int:
                                    if s not in RESERVED_EVAL_SEEDS)
             if dropped:
                 print(f"[runner] WARNING: dropping training seeds {dropped}: "
-                      f"they are reserved held-out evaluation streams "
+                      "they are reserved held-out evaluation streams "
                       f"{RESERVED_EVAL_SEEDS}; training on them would fit the "
-                      f"model on validation/test data")
+                      "model on validation/test data")
             if not settings.seeds:
                 print("[runner] no training seed left after excluding "
                       "reserved evaluation streams; aborting")
@@ -1324,7 +1324,7 @@ def main(argv=None) -> int:
                   "aborting")
             return 2
         if settings.d_model < 1 or settings.d_model % settings.n_heads:
-            print(f"[runner] --d-model must be a positive multiple of n_heads="
+            print("[runner] --d-model must be a positive multiple of n_heads="
                   f"{settings.n_heads}; aborting")
             return 2
         if settings.n_layers < 1:
@@ -1365,10 +1365,10 @@ def main(argv=None) -> int:
         verified = _verify_artifacts(out_dir)
         if verified != 0:
             print(f"[runner] ABORTED: existing results in {out_dir} do not "
-                  f"match their artifact_index.json; refusing to append new "
-                  f"evidence to a broken chain of custody. Re-run "
-                  f"--verify-artifacts, restore the certified files, or "
-                  f"choose a fresh --out directory")
+                  "match their artifact_index.json; refusing to append new "
+                  "evidence to a broken chain of custody. Re-run "
+                  "--verify-artifacts, restore the certified files, or "
+                  "choose a fresh --out directory")
             lock.release()
             return ARTIFACT_INTEGRITY_EXIT_CODE
     status = "failed"
@@ -1387,7 +1387,7 @@ def main(argv=None) -> int:
             print(f"[runner] WARNING: environment drift vs {out_dir}: "
                   f"{drift.get('reason')}")
             if critical_fields:
-                print(f"[runner]   critical fields: "
+                print("[runner]   critical fields: "
                       f"{', '.join(str(f) for f in critical_fields)}")
             if args.strict_environment:
                 status = "aborted"
@@ -1403,7 +1403,7 @@ def main(argv=None) -> int:
         elif drift.get("compatible") is True and advisory_fields:
             print(f"[runner] note: advisory hardware drift vs {out_dir} "
                   f"({', '.join(str(f) for f in advisory_fields)}); "
-                  f"critical numerical fields match")
+                  "critical numerical fields match")
         elif drift.get("compatible") is None:
             print(f"[runner] environment history: {drift.get('reason')}")
         _write_json(out_dir / "hypotheses.json", HYPOTHESES)
@@ -1486,3 +1486,22 @@ def main(argv=None) -> int:
             print(f"[runner] WARNING: could not write artifact index: {e}")
         finally:
             lock.release()
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

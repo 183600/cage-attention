@@ -254,7 +254,7 @@ class ExperimentRunner:
                     verdict = json.load(f)
                 failures = baseline_verdict_failures(verdict)
                 if failures:
-                    print(f"[BASELINES] Verdict: failed "
+                    print("[BASELINES] Verdict: failed "
                           f"({', '.join(failures)})")
                     print("[BASELINES] FAILED: Baseline gates not passed")
                     return False
@@ -330,7 +330,7 @@ class ExperimentRunner:
         if self.replayed_experiment.endswith("_manifest"):
             self.replayed_experiment = self.replayed_experiment[:-len(
                 "_manifest")]
-        print(f"[REPLAY] Completed successfully "
+        print("[REPLAY] Completed successfully "
               f"(experiment: {self.replayed_experiment})")
         return True
 

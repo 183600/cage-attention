@@ -93,8 +93,8 @@ def check_pins() -> None:
         fail("D3: unparenthesised '<< N //' precedence bug present")
 
     # D4: calib_tau softplus-inverse initialisation.
-    if "math.log(math.expm1(cfg.calib_tau_init))" not in model:
-        fail("D4: calib_tau must be initialised via math.log(math.expm1(cfg.calib_tau_init))")
+    if "math.log(max(math.expm1(cfg.calib_tau_init), 1e-10))" not in model:
+        fail("D4: calib_tau must be initialised via math.log(max(math.expm1(cfg.calib_tau_init), 1e-10))")
 
     # D5: optimizer factory with fallback chain.
     if "def _make_adamw" not in train:
@@ -136,6 +136,7 @@ def check_smoke() -> None:
     from cage.model import build
     from cage.train import collect_stats, eval_accuracy, train_model
 
+    # NOTE: consider making this seed configurable via argparse/config
     torch.manual_seed(0)
     base = dict(d_model=32, n_layers=2, n_heads=4, max_len=64, vocab_size=64)
     idx, tgt, meta = make_batch(3, 6, 64, "cpu")
@@ -147,12 +148,15 @@ def check_smoke() -> None:
         logits, loss, _ = m(idx, tgt, sup_pos=meta["query_pos"])
         if not torch.isfinite(loss):
             raise RuntimeError(f"non-finite loss for {cfg}")
-        loss.backward()
+        with torch.enable_grad():
+            loss.backward()
         for p in m.parameters():
             if p.grad is not None and not torch.isfinite(p.grad).all():
                 raise RuntimeError(f"non-finite grad for {cfg}")
-        m.eval()
-        _, _, layer_stats = m(idx, stat_pos=meta["query_pos"])
+        with torch.no_grad():
+            m.eval()
+            with torch.no_grad():
+                _, _, layer_stats = m(idx, stat_pos=meta["query_pos"])
         for s in layer_stats:
             for k, v in s.items():
                 if isinstance(v, torch.Tensor) and v.numel() and not torch.isfinite(v).all():
@@ -183,6 +187,8 @@ def check_smoke() -> None:
         if len(hist) != 3:
             raise RuntimeError("train_model did not run 3 steps")
         acc = eval_accuracy(m, 6, 64, "cpu", batch=4, batches=1)
+        # CI gate only validates range [0,1]; full CI reporting is done by
+        # the evaluation pipeline (see _metrics_inference and test_stream_folds for CI computation).
         if not 0.0 <= acc <= 1.0:
             raise RuntimeError(f"eval_accuracy out of range: {acc}")
         st = collect_stats(m, 6, 64, "cpu", batch=4, batches=1)

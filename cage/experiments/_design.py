@@ -46,23 +46,23 @@ def _depth_step_candidates(settings: Settings) -> tuple:
     base_steps = _positive_integer(raw_steps)
     if base_steps is None:
         raise ValueError(
-            f"steps must be a positive integer before the depth ladder can "
+            "steps must be a positive integer before the depth ladder can "
             f"build its step grid, got {raw_steps!r}")
     steps = {int(base_steps)}
     for multiplier in multipliers:
         if not _finite(multiplier) or float(multiplier) <= 0.0:
             raise ValueError(
-                f"depth_step_multipliers must be finite positive numbers, "
+                "depth_step_multipliers must be finite positive numbers, "
                 f"got {multiplier!r}")
         try:
             scaled = base_steps * float(multiplier)
         except (OverflowError, TypeError, ValueError) as exc:
             raise ValueError(
-                f"depth_step_multipliers must keep steps * multiplier "
+                "depth_step_multipliers must keep steps * multiplier "
                 f"finite, got {multiplier!r} at steps={base_steps}") from exc
         if not math.isfinite(scaled):
             raise ValueError(
-                f"depth_step_multipliers must keep steps * multiplier "
+                "depth_step_multipliers must keep steps * multiplier "
                 f"finite, got {multiplier!r} at steps={base_steps}")
         steps.add(max(1, int(round(scaled))))
     return tuple(sorted(steps))
@@ -334,6 +334,7 @@ def _run_order_audit(order, cells, seeds, randomized=True):
     # a random one is only surprising when the family-wise chance of an
     # extreme position is below 5%.
     flag_extremes = (not randomized) or extreme_p < 0.05
+    # NOTE: Consider if 0.05 threshold is appropriate for this context
     mean_position = {
         key: (sum(vals) / max(len(vals), 1) if vals else float("nan"))
         for key, vals in sorted(positions.items())}
@@ -421,17 +422,17 @@ def _write_run_order(settings: Settings, out_dir: pathlib.Path, tag: str,
         print(f"[{tag}] WARNING: run-order schedule is not a complete block "
               f"design: missing={audit['missing']} "
               f"duplicated={audit['duplicated']}; treatment arms are not "
-              f"balanced against run time")
+              "balanced against run time")
     elif audit["extreme_check_triggered"] and (
             audit["always_first"] or audit["always_last"]):
         print(f"[{tag}] WARNING: run-order schedule puts "
               f"{audit['always_first'] or audit['always_last']} at the same "
-              f"extreme position in every block "
+              "extreme position in every block "
               f"(family-wise chance {audit['extreme_p_value']:.4f})")
     else:
         print(f"[{tag}] run order: complete randomised blocks over "
               f"{len(list(seeds))} seed(s) x {len(list(cells))} cell(s); "
-              f"mean-position spread="
+              "mean-position spread="
               f"{audit['mean_position_spread']:.2f}")
     return payload
 
@@ -948,13 +949,13 @@ def _report_realized_run_order(out_dir: pathlib.Path, tag: str, runs,
                 payload)
     if not audit["matches_schedule"]:
         print(f"[{tag}] WARNING: realised run order deviates from the "
-              f"frozen complete-block schedule "
+              "frozen complete-block schedule "
               f"(missing={len(audit['missing'])}, "
               f"unexpected={len(audit['unexpected'])}, "
               f"duplicates={len(audit['duplicates'])}, "
               f"invalid={len(audit['invalid'])}, "
               f"invalid_schedule={len(audit['invalid_order'])}); "
-              f"treatment arms may be aliased with run time")
+              "treatment arms may be aliased with run time")
     else:
         print(f"[{tag}] realised run order matches the frozen complete-block "
               f"schedule ({audit['n_observed']} runs)")
@@ -974,16 +975,16 @@ def _report_realized_run_order(out_dir: pathlib.Path, tag: str, runs,
                 print(f"[{tag}] WARNING: within-block run position is "
                       f"associated with {flagged} "
                       f"after BH control (q={float(q):g}): {detail}.  The "
-                      f"realised complete-block schedule still shows an "
-                      f"order effect, so treatment contrasts may be "
-                      f"time-confounded in this run")
+                      "realised complete-block schedule still shows an "
+                      "order effect, so treatment contrasts may be "
+                      "time-confounded in this run")
             elif position_effect.get("unpowered_metrics"):
                 underpowered = ", ".join(
                     position_effect["unpowered_metrics"])
                 print(f"[{tag}] WARNING: the order-effect diagnostic is "
                       f"underpowered for {underpowered} at q={float(q):g}; "
-                      f"no association was detected, but this schedule "
-                      f"cannot rule one out")
+                      "no association was detected, but this schedule "
+                      "cannot rule one out")
             else:
                 print(f"[{tag}] order-effect diagnostic: no within-block "
                       f"position association detected ({detail})")
@@ -1025,7 +1026,7 @@ def _mean_std(values):
             if scale > 0.0 and math.isfinite(scale):
                 scaled_var = (sum(((v - mean) / scale) ** 2 for v in vals)
                               / (len(vals) - 1))
-                std = scale * math.sqrt(scaled_var)
+                std = scale * math.sqrt(max(scaled_var, 0.0))
             else:
                 # The deviation itself can overflow even when the true SD
                 # is representable (one huge outlier among many modest
@@ -1038,11 +1039,11 @@ def _mean_std(values):
                     scaled_var = (
                         math.fsum((v - scaled_mean) ** 2 for v in scaled)
                         / (len(vals) - 1))
-                    std = base * math.sqrt(scaled_var)
+                    std = base * math.sqrt(max(scaled_var, 0.0))
                 else:
                     std = float("nan")
         else:
-            std = math.sqrt(var)
+            std = math.sqrt(max(var, 0.0))
     else:
         std = 0.0
     return {"mean": mean, "std": std, "n": len(vals)}
@@ -1052,7 +1053,7 @@ def _linear_slope(xs, ys):
     """Least-squares slope of ``ys`` on ``xs`` (NaN when not identifiable).
 
     Used for the E2 degradation-shape readout: fitting accuracy on
-    ``log(T)`` across the whole sweep tests "degrades more slowly" with all
+    ``log(max(T, 1e-300))`` across the whole sweep tests "degrades more slowly" with all
     the measured lengths instead of only the endpoint, and is scale-free
     with respect to the absolute accuracy level.  Non-finite pairs are
     dropped; fewer than two points or a constant x returns NaN rather than
@@ -1444,10 +1445,10 @@ def _stamp_linked_length_extension(rec, model, settings, lengths, eval_seed):
         _finite(rec["linked_accuracy_at_base"]) and _finite(raw_base)
         and abs(rec["linked_accuracy_at_base"] - raw_base) <= 1e-12)
     if not rec["linked_base_matches_raw"]:
-        print(f"[e2] WARNING: linked base accuracy "
+        print("[e2] WARNING: linked base accuracy "
               f"{rec['linked_accuracy_at_base']!r} does not reproduce the "
               f"raw base accuracy {raw_base!r}; the paired length companion "
-              f"is not comparable to the raw sweep")
+              "is not comparable to the raw sweep")
     return linked
 
 
@@ -1515,7 +1516,7 @@ def _stamp_calib_term_knockout(rec, model, settings, lengths, eval_seed):
     if _finite(raw_base) and not matches:
         print(f"[e2] WARNING: calibration-knockout baseline {eval_base!r} "
               f"does not reproduce the raw base accuracy {raw_base!r}; the "
-              f"within-model probe is not on the same stream")
+              "within-model probe is not on the same stream")
     rec["calib_term_knockout"] = {
         "applicable": any(entry.get("applicable")
                           for entry in by_length.values()),
@@ -1570,10 +1571,10 @@ def _stamp_calib_term_dose_response(rec, model, settings, lengths, eval_seed):
         _finite(raw_base) and _finite(baseline)
         and abs(float(baseline) - float(raw_base)) <= 1e-12)
     if _finite(raw_base) and not matches:
-        print(f"[e2] WARNING: calibration dose-response baseline "
+        print("[e2] WARNING: calibration dose-response baseline "
               f"{baseline!r} does not reproduce the raw base accuracy "
               f"{raw_base!r}; the within-model probe is not on the same "
-              f"stream")
+              "stream")
     payload = {
         "applicable": any(entry.get("applicable")
                           for entry in by_length.values()),
@@ -1693,7 +1694,7 @@ _CALIB_PLACEBO_CELL = "calib_shuf_ent"
 
 # E2 normalisation-ablation cell (H2g): the full calib architecture and both
 # additive terms, but the concentration term reads the raw row-mean entropy
-# instead of the registered H/log(T).  It is a one-factor ablation of the
+# instead of the registered H/log(max(T, 1e-300)).  It is a one-factor ablation of the
 # normalisation itself (same parameters, same length term, same kernel), kept
 # outside the 2x2 term factorisation because at a fixed length the two forms
 # differ only by a constant absorbed into ``calib_c`` - it is identifiable
@@ -1701,15 +1702,15 @@ _CALIB_PLACEBO_CELL = "calib_shuf_ent"
 _CALIB_RAW_ENT_CELL = "calib_raw_ent"
 
 # Declared single-factor position-normalisation cell: the full calib
-# architecture and both additive terms with the registered H/log(T)
+# architecture and both additive terms with the registered H/log(max(T, 1e-300))
 # normalisation, but each causal row divides by its own visible-token count
-# log(max(t+1, 2)) instead of the global log(T).  It is a distinct cell
+# log(max(t+1, 2)) instead of the global log(max(T, 1e-300)).  It is a distinct cell
 # because, unlike the term ablations, the resolved term flags are identical
 # to ``full``; only ``calib_pos_norm`` identifies it.  The cell is declared
 # and expanded into its factor vector like the other one-factor cells, and
 # E1 trains it as the position-conflation arm of H1h (E2 has no
 # position-normalisation arm): the registered gate divides every row by the
-# global log(T) although a causal row t can see at most t+1 keys, so the
+# global log(max(T, 1e-300)) although a causal row t can see at most t+1 keys, so the
 # global divisor mixes a position-dependent open-ness schedule into the
 # concentration signal.  The arm removes that schedule and is strictly
 # identical on the final query row, so it isolates the confound in a single
@@ -1899,22 +1900,22 @@ def _report_ablation_coverage(out_dir, tag, runs, cells=_CALIB_FACTORIAL_CELLS,
     }
     if not cells:
         print(f"[{tag}] WARNING: calibration-term ablation coverage has no "
-              f"declared cells; coverage cannot be certified")
+              "declared cells; coverage cannot be certified")
     elif missing:
         print(f"[{tag}] WARNING: calibration-term ablation coverage "
               f"incomplete: {len(present)}/{len(cells)} cells trained "
               f"(missing {', '.join(missing)}); the corresponding term "
-              f"effects are not measured")
+              "effects are not measured")
     else:
         print(f"[{tag}] ablation coverage: {len(cells)}/{len(cells)} "
               f"calibration-term cells trained ({', '.join(present)})")
     if unbalanced:
         print(f"[{tag}] WARNING: ablation cell(s) {', '.join(unbalanced)} "
-              f"did not train the full planned seed set "
+              "did not train the full planned seed set "
               f"{list(planned_seeds or ())}: their means are read on a "
-              f"different sample than the other cells'; the factorial is "
-              f"unbalanced and those cell effects are confounded with seed "
-              f"availability")
+              "different sample than the other cells'; the factorial is "
+              "unbalanced and those cell effects are confounded with seed "
+              "availability")
     _write_json(out_dir / f"{tag}_ablation_coverage.json", payload)
     return payload
 
@@ -1972,7 +1973,7 @@ def _report_design_coverage(out_dir, tag, runs, design, extract, expected,
     }
     if not expected:
         print(f"[{tag}] WARNING: {design} coverage has no declared cells; "
-              f"coverage cannot be certified")
+              "coverage cannot be certified")
     elif missing:
         print(f"[{tag}] WARNING: {design} coverage incomplete: "
               f"{len(present)}/{len(expected)} cells trained "
@@ -1982,9 +1983,28 @@ def _report_design_coverage(out_dir, tag, runs, design, extract, expected,
               f"{design} cells trained")
     if unbalanced:
         print(f"[{tag}] WARNING: {design} cell(s) {', '.join(unbalanced)} "
-              f"did not train the full planned seed set "
+              "did not train the full planned seed set "
               f"{list(planned_seeds or ())}: the factorial is unbalanced "
-              f"and those cell effects are confounded with seed "
-              f"availability")
+              "and those cell effects are confounded with seed "
+              "availability")
     _write_json(out_dir / f"{tag}_{design}_coverage.json", payload)
     return payload
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

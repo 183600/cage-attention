@@ -24,7 +24,7 @@ _E1_CALIB_PLACEBO = (
 # E1 position-conflation ablation arm (H1h): the identical calib
 # architecture, parameter count, computation and recipe, but the gate's
 # length term and concentration divisor are taken from each causal row's
-# own visible-token count log(max(t+1, 2)) instead of the global log(T).
+# own visible-token count log(max(t+1, 2)) instead of the global log(max(T, 1e-300)).
 # A causal row t can see at most t+1 keys, so its entropy ceiling is
 # log(t+1); the registered gate's global divisor therefore mixes a
 # position-dependent open-ness schedule into the concentration signal.  The
@@ -156,11 +156,11 @@ def _e1_per_variant_tuning(settings: Settings, out_dir: pathlib.Path,
         1, min(int(settings.per_variant_tune_seeds), len(settings.seeds)))])
     claim_floor = min(int(settings.min_seeds_for_claim), len(settings.seeds))
     if len(tune_seeds) < claim_floor:
-        print(f"[e1] WARNING: per-variant tuning selects on "
+        print("[e1] WARNING: per-variant tuning selects on "
               f"{len(tune_seeds)} seed(s), below the pre-registered claim "
               f"floor {claim_floor}; the tuned recipes are noisier than the "
-              f"controlled ones and the two accounts must still be read "
-              f"separately")
+              "controlled ones and the two accounts must still be read "
+              "separately")
     candidate_lrs = sorted({reference_lr,
                             *(float(v) for v in settings.lr_grid)})
     default_tau = float(Cfg().calib_tau_init)
@@ -230,7 +230,7 @@ def _e1_per_variant_tuning(settings: Settings, out_dir: pathlib.Path,
             lr_rows.append({
                 "lr": float(lr), "calib_tau_init": default_tau,
                 "val_accuracy_mean": mean,
-                "val_accuracy_std": math.sqrt(var) if math.isfinite(var)
+                "val_accuracy_std": math.sqrt(max(var, 0.0)) if math.isfinite(var)
                 else float("nan"),
                 "n_seeds": len(accs), "curve_verdicts": verdicts,
                 "curve_invalid_runs": sum(
@@ -266,7 +266,7 @@ def _e1_per_variant_tuning(settings: Settings, out_dir: pathlib.Path,
                 tau_rows.append({
                     "lr": final_lr, "calib_tau_init": float(tau),
                     "val_accuracy_mean": mean,
-                    "val_accuracy_std": math.sqrt(var) if math.isfinite(var)
+                    "val_accuracy_std": math.sqrt(max(var, 0.0)) if math.isfinite(var)
                     else float("nan"),
                     "n_seeds": len(accs), "curve_verdicts": verdicts,
                     "curve_invalid_runs": sum(
@@ -456,14 +456,14 @@ def _e1_per_variant_tuning(settings: Settings, out_dir: pathlib.Path,
                 for metric, ci in pairs.items()
             }
 
-    print(f"\n[e1] per-variant tuning (separate fairness accounting, "
-          f"exploratory and outside the FDR family): each arm's own recipe "
+    print("\n[e1] per-variant tuning (separate fairness accounting, "
+          "exploratory and outside the FDR family): each arm's own recipe "
           f"is selected on validation seed {VAL_SEED} over "
           f"lr={candidate_lrs} (calib also over calib_tau_init="
           f"{candidate_taus}); selection seeds="
           f"{tune_seeds}.  The controlled rows above freeze one recipe for "
-          f"all arms - this table asks whether calib still wins when the "
-          f"none/query/null baselines also get their own best shot:")
+          "all arms - this table asks whether calib still wins when the "
+          "none/query/null baselines also get their own best shot:")
     def _sel_flag(selection):
         if not selection or selection.get("applicable") is False:
             return "n/a"
@@ -511,11 +511,11 @@ def _e1_per_variant_tuning(settings: Settings, out_dir: pathlib.Path,
           "invalid training curve; a tuned baseline with an unreliable "
           "winner is under-tuned in the conservative direction for the "
           "gate claim)")
-    print(f"\n[e1] two accounting conventions side by side (accuracy and "
-          f"mechanism readouts; controlled = same frozen recipe, tuned = "
-          f"each arm's own validation-selected recipe).  The pre-registered "
-          f"FDR family is the controlled column; the tuned column is the "
-          f"fairness robustness check and must not be averaged with it:")
+    print("\n[e1] two accounting conventions side by side (accuracy and "
+          "mechanism readouts; controlled = same frozen recipe, tuned = "
+          "each arm's own validation-selected recipe).  The pre-registered "
+          "FDR family is the controlled column; the tuned column is the "
+          "fairness robustness check and must not be averaged with it:")
     print(f"{'contrast':>18} {'metric':>22} {'controlled':>28} "
           f"{'tuned':>28} {'tuned state':>34}")
     for name, row in contrasts.items():
@@ -615,15 +615,15 @@ def _e1_lr_sensitivity(settings: Settings, out_dir: pathlib.Path,
                 _write_result(out_dir / "e1_lr_sensitivity_runs.jsonl", rec)
                 by_cell.setdefault((alt_lr, gate), []).append(rec)
 
-    print(f"\n[e1] learning-rate sensitivity (exploratory, outside the FDR "
+    print("\n[e1] learning-rate sensitivity (exploratory, outside the FDR "
           f"family): the frozen reference lr={reference_lr:g} point reuses "
-          f"the pre-registered runs, and all four arms (including the null "
-          f"control baseline) are re-trained at "
+          "the pre-registered runs, and all four arms (including the null "
+          "control baseline) are re-trained at "
           f"{', '.join(f'{v:g}' for v in alternative_lrs)}; at each lr both "
-          f"sides of a contrast still share the identical recipe, steps and "
-          f"streams.  A sign that flips or a CI that only excludes 0 at the "
-          f"selected point means the effect is recipe-specific, not a "
-          f"mechanism conclusion:")
+          "sides of a contrast still share the identical recipe, steps and "
+          "streams.  A sign that flips or a CI that only excludes 0 at the "
+          "selected point means the effect is recipe-specific, not a "
+          "mechanism conclusion:")
     print(f"{'contrast':>24} {'metric':>24} {'lr':>10} "
           f"{'paired_diff':>28} {'control':>9}")
     comparisons = (
@@ -915,3 +915,22 @@ def _e1_run(settings: Settings, seed: int, lr: float, gate: str,
                 rec["null_mass_false_conc_margin"] = float(
                     mass[fc].mean() - mass[cc].mean())
     return rec, errors
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

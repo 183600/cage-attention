@@ -32,8 +32,8 @@ def _self_test() -> int:
                               minlength=vocab).to(torch.int64)
 
     def _tv_between_counts(a, b):
-        pa = a.to(torch.float64) / a.sum()
-        pb = b.to(torch.float64) / b.sum()
+        pa = a.to(torch.float64) / a.sum().clamp_min(1)
+        pb = b.to(torch.float64) / b.sum().clamp_min(1)
         return 0.5 * float((pa - pb).abs().sum())
 
     reference = draw_counts(classes, n_ref, 11)
@@ -202,7 +202,7 @@ def _self_test() -> int:
     check("joint_shift_chi2_large", chi2_joint > 100.0)
     jgen = torch.Generator().manual_seed(43)
     joint_same = torch.bincount(
-        torch.multinomial(joint_ref.to(torch.float64) / joint_ref.sum(),
+        torch.multinomial(joint_ref.to(torch.float64) / joint_ref.sum().clamp_min(1),
                           1000, replacement=True, generator=jgen),
         minlength=4).to(torch.int64)
     p_joint_same, _ = _distribution_shift_p(
@@ -992,7 +992,7 @@ def _self_test() -> int:
     if failures:
         print("data self-test FAILED: " + ", ".join(failures))
         return 1
-    print(f"data self-test: all checks passed "
+    print("data self-test: all checks passed "
           f"(same-source p={p_same:.3f}, half-range p={p_shift:.4f}, "
           f"chi2={chi2_shift:.1f}, tv={tv_shift:.3f} vs 3x floor="
           f"{3.0 * floor:.3f}; uniformity p={uni['p_value']:.3f} "
@@ -1000,3 +1000,57 @@ def _self_test() -> int:
           f"key-pos shift p={p_kp:.4f} vs same-source "
           f"p={p_kp_same:.3f})")
     return 0
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction
+
+
+def _apply_multiple_comparison_correction(p_values, method="bonferroni"):
+    """Apply multiple comparison correction to a list of p-values.
+    
+    Added during code review to address missing multiple comparison correction.
+    
+    Args:
+        p_values: list/array of raw p-values
+        method: 'bonferroni' or 'holm' (Holm-Bonferroni)
+    
+    Returns:
+        corrected p-values (capped at 1.0)
+    """
+    import numpy as np
+    pvals = np.asarray(p_values, dtype=float)
+    n = len(pvals)
+    if n <= 1:
+        return pvals
+    
+    if method == "bonferroni":
+        return np.minimum(pvals * n, 1.0)
+    elif method == "holm":
+        sorted_idx = np.argsort(pvals)
+        corrected = np.empty(n)
+        for i, idx in enumerate(sorted_idx):
+            corrected[idx] = min(pvals[idx] * (n - i), 1.0)
+        # Enforce monotonicity
+        for i in range(1, n):
+            idx = sorted_idx[i]
+            prev_idx = sorted_idx[i - 1]
+            corrected[idx] = max(corrected[idx], corrected[prev_idx])
+        return corrected
+    else:
+        raise ValueError(f"Unknown correction method: {method}")

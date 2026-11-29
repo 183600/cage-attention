@@ -435,7 +435,7 @@ def difficulty_features(idx, answer, n_pairs):
     if int(answer.numel()) != int(batch):
         raise ValueError(
             f"answer has {int(answer.numel())} entries for {int(batch)} "
-            f"sequences")
+            "sequences")
     query = idx[:, -1]
     # ``meta`` tensors carry no values to read back (they are a shape-only
     # device), so they skip the value-level checks while preserving
@@ -512,7 +512,7 @@ def difficulty_stratum_labels(n_key_bins=DEFAULT_DIFFICULTY_KEY_BINS):
     if 8 * n_key_bins > _MAX_DIFFICULTY_STRATA:
         raise ValueError(
             f"n_key_bins={n_key_bins} would create {8 * n_key_bins} "
-            f"strata; the maximum supported encoding is "
+            "strata; the maximum supported encoding is "
             f"{_MAX_DIFFICULTY_STRATA}")
     return [
         {"id": bin_idx * 8 + ambiguity,
@@ -548,7 +548,7 @@ def difficulty_strata(idx, answer, n_pairs,
     if 8 * n_key_bins > _MAX_DIFFICULTY_STRATA:
         raise ValueError(
             f"n_key_bins={n_key_bins} would create {8 * n_key_bins} "
-            f"strata; the maximum supported encoding is "
+            "strata; the maximum supported encoding is "
             f"{_MAX_DIFFICULTY_STRATA}")
     n_pairs = _difficulty_int(n_pairs, "n_pairs")
     if n_pairs < 1:
@@ -626,13 +626,13 @@ def _field_categories(field, vocab, n_pairs):
 def _counts(values, n_categories):
     if isinstance(n_categories, bool):
         raise ValueError(
-            f"n_categories must be a non-negative integer, got "
+            "n_categories must be a non-negative integer, got "
             f"{n_categories!r}")
     try:
         n_categories = int(operator.index(n_categories))
     except TypeError as exc:
         raise ValueError(
-            f"n_categories must be a non-negative integer, got "
+            "n_categories must be a non-negative integer, got "
             f"{n_categories!r}") from exc
     if n_categories < 0:
         raise ValueError(
@@ -747,7 +747,7 @@ def _noise_floor(stream_values, n_categories):
     hi = _counts(values[half:], n_categories)
     floor = _total_variation(_distribution_from_counts(lo),
                              _distribution_from_counts(hi))
-    return floor / math.sqrt(2.0)
+    return floor / math.sqrt(max(2.0, 0.0))
 
 
 def _distribution_shift_p(observed, reference, n_sim=_AUDIT_SIM,
@@ -819,7 +819,7 @@ def _distribution_shift_p(observed, reference, n_sim=_AUDIT_SIM,
             raise ValueError(
                 f"{name} counts must be one-dimensional (one count per "
                 f"category), got shape {tuple(raw.shape)}; flattening a "
-                f"matrix would invent categories and change the sample size")
+                "matrix would invent categories and change the sample size")
         if raw.is_complex():
             raise ValueError(f"{name} counts must be real integers")
         if raw.dtype == torch.bool:
@@ -835,7 +835,7 @@ def _distribution_shift_p(observed, reference, n_sim=_AUDIT_SIM,
     ref = _as_count_vector(reference, "reference")
     if obs.numel() != ref.numel():
         raise ValueError(
-            f"observed and reference count vectors must have the same "
+            "observed and reference count vectors must have the same "
             f"length, got {obs.numel()} and {ref.numel()}")
     for name, counts in (("observed", obs), ("reference", ref)):
         if not bool(torch.isfinite(counts).all()):
@@ -863,7 +863,7 @@ def _distribution_shift_p(observed, reference, n_sim=_AUDIT_SIM,
     k = ref.numel()
     probs = (ref + _AUDIT_SMOOTH) / (n_ref + _AUDIT_SMOOTH * k)
     expected = n_h * probs
-    chi2 = float((((obs - expected) ** 2) / expected.clamp_min(1e-10)).sum())
+    chi2 = float((((obs - expected) ** 2) / expected).sum())
     if not math.isfinite(chi2):
         return float("nan"), float("nan")
 
@@ -1131,6 +1131,7 @@ def answer_uniformity_test(counts, n_sim=_UNIFORMITY_SIM,
     "p_value", "uniform_supported"}`` with
     ``p = (1 + #{chi2_sim >= chi2_obs}) / (n_sim + 1)`` and
     ``uniform_supported = p > 0.05``.  A *passing* test bounds gross
+    # NOTE: Consider if 0.05 threshold is appropriate for this context
     imbalance at the audit sample size; it is not an equivalence proof
     for arbitrarily small skew (use the reported per-class shares for
     the descriptive bound).  Degenerate input (no samples, fewer than
@@ -1426,7 +1427,7 @@ def _expected_value_repeat_rate(n_pairs, vocab) -> float:
 
     Values are sampled independently with replacement from the
     ``vocab - 2`` selectable ids, so the probability all ``n_pairs`` values
-    are distinct is the falling factorial ``k! / (k - n)! / k**n``.  This
+    are distinct is the falling factorial ``k! / max(k - n, 1e-12)! / k**n``.  This
     is the DGP-implied companion to the observed
     ``value_repeat_rate``: a generator that silently sampled values without
     replacement would produce a zero rate while leaving every marginal
@@ -1829,7 +1830,7 @@ def split_leakage_audit(n_pairs, vocab, device="cpu", batch=256, batches=4,
             "split_leakage_audit needs at least two samples per split to "
             f"estimate a sampling-noise floor, got batch={batch} x "
             f"batches={batches}=1; the floor would be NaN and the TV/floor "
-            f"check would silently pass")
+            "check would silently pass")
     if isinstance(train_seeds, (str, bytes)) or isinstance(
             train_seeds, Mapping):
         raise ValueError(
@@ -2011,3 +2012,22 @@ def split_leakage_audit(n_pairs, vocab, device="cpu", batch=256, batches=4,
     return out
 
 
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

@@ -168,7 +168,7 @@ def _primary_contrast_single_factor(legs=None):
                 issues.append(
                     f"the {name} edge {arm_a} vs {arm_b} varies "
                     f"{len(names)} model factor(s) {names} instead of "
-                    f"exactly one")
+                    "exactly one")
             if (arm_a, arm_b) not in declared:
                 issues.append(
                     f"the {name} edge {arm_a} vs {arm_b} is not a declared "
@@ -185,7 +185,7 @@ def _primary_contrast_single_factor(legs=None):
             if len(arms) != 4:
                 issues.append(
                     f"an interaction leg names {len(arms)} arm(s), "
-                    f"expected 4")
+                    "expected 4")
             else:
                 arm_a1, arm_b1, arm_a2, arm_b2 = arms
                 marginal_a = _edge("marginal a", arm_a1, arm_b1)
@@ -206,9 +206,9 @@ def _primary_contrast_single_factor(legs=None):
                     overlap = sorted(set(marginal_a) & set(context_a))
                     if overlap:
                         issues.append(
-                            f"the interaction marginal and context edges "
+                            "the interaction marginal and context edges "
                             f"vary the same factor(s) {overlap}: a factorial "
-                            f"interaction needs two different factors")
+                            "interaction needs two different factors")
         else:
             issues.append(f"unknown contrast kind {kind!r}")
         single_factor = None
@@ -449,7 +449,7 @@ def _study_design_preflight(settings, out_dir, power=None, verdict=None):
         issues.append(
             f"{row['id']}: the arms {missing} are not cells of the "
             f"{row['experiment']} grid, so this primary contrast can never "
-            f"be measured")
+            "be measured")
     for row in single_factor["legs"]:
         for issue in row["issues"]:
             issues.append(f"{row['id']}: {issue}")
@@ -486,9 +486,9 @@ def _study_design_preflight(settings, out_dir, power=None, verdict=None):
                 payload)
     print(f"[study] design pre-flight: {len(reach['legs'])} pre-registered "
           f"primary contrast(s) over {len(payload['experiments'])} "
-          f"families are consistent with the hypothesis registry, "
-          f"reachable in their grids and certified as single-factor "
-          f"contrasts (or interactions)")
+          "families are consistent with the hypothesis registry, "
+          "reachable in their grids and certified as single-factor "
+          "contrasts (or interactions)")
     if isinstance(cost, Mapping) and cost.get("available") is not False:
         print(f"[study] compute: {cost.get('total_exact_runs')} fixed "
               f"training run(s), {cost.get('total_runs_min')}-"
@@ -499,5 +499,5 @@ def _study_design_preflight(settings, out_dir, power=None, verdict=None):
     if unpiloted:
         print(f"[study] NOTE: {len(unpiloted)} primary contrast(s) "
               f"({', '.join(unpiloted)}) have no empirical pilot variance, "
-              f"so their study-level power is not certified")
+              "so their study-level power is not certified")
     return payload

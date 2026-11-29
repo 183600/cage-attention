@@ -193,12 +193,12 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
                  for label, rs in ablation_runs.items()}
     abl_table["full"] = table["calib"]
     abl_index = {"full": by_gate["calib"], **ablation_runs}
-    print(f"\n[e1] calibration-term ablation (H1d): full 2x2 over the two "
-          f"additive calib terms (length -a*log T, concentration -c*Hbar), "
-          f"all inside the identical architecture with the frozen recipe and "
-          f"the same seeds.  'abs_r_ent' must collapse when the concentration "
-          f"term is removed (validating the ablation); 'full' is the "
-          f"main-grid calib cell:")
+    print("\n[e1] calibration-term ablation (H1d): full 2x2 over the two "
+          "additive calib terms (length -a*log T, concentration -c*Hbar), "
+          "all inside the identical architecture with the frozen recipe and "
+          "the same seeds.  'abs_r_ent' must collapse when the concentration "
+          "term is removed (validating the ablation); 'full' is the "
+          "main-grid calib cell:")
     print(f"{'arm':>16} {'params':>8} {'accuracy':>17} {'abs_r_ent':>17} "
           f"{'gate_margin':>17}")
     for label in ("full", "calib_len_only", "calib_ent_only",
@@ -217,14 +217,14 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
 
     placebo_runs = ablation_runs[_CALIB_PLACEBO_CELL]
     placebo_table = _aggregate_runs(placebo_runs)
-    print(f"\n[e1] H1f active control (placebo): the shuffled-entropy arm "
-          f"keeps the identical architecture, parameter count, computation "
-          f"and recipe; only the link between a queried row and its own "
-          f"attention concentration is severed.  'query' is printed as the "
-          f"capacity reference: if the placebo tracks full calib, the "
-          f"effect is capacity, not attention-distribution information; if "
-          f"it collapses toward 'query', the entropy content is doing the "
-          f"work.")
+    print("\n[e1] H1f active control (placebo): the shuffled-entropy arm "
+          "keeps the identical architecture, parameter count, computation "
+          "and recipe; only the link between a queried row and its own "
+          "attention concentration is severed.  'query' is printed as the "
+          "capacity reference: if the placebo tracks full calib, the "
+          "effect is capacity, not attention-distribution information; if "
+          "it collapses toward 'query', the entropy content is doing the "
+          "work.")
     print(f"{'arm':>16} {'params':>8} {'accuracy':>17} {'abs_r_ent':>17} "
           f"{'gate_margin':>17}")
     for label, cell_table in (("full", abl_table["full"]),
@@ -244,19 +244,19 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
 
     position_runs = ablation_runs[_CALIB_POS_NORM_CELL]
     position_table = _aggregate_runs(position_runs)
-    print(f"\n[e1] H1h position-conflation control: the position-neutral arm "
+    print("\n[e1] H1h position-conflation control: the position-neutral arm "
           f"({_CALIB_POS_NORM_CELL}) keeps the identical calib architecture, "
-          f"parameter count, computation and recipe, but the gate's length "
-          f"term and concentration divisor are taken from each causal row's "
-          f"own visible-token count log(max(t+1, 2)) instead of the global "
-          f"log(T).  A causal row t sees at most t+1 keys, so the registered "
-          f"gate's global divisor mixes a position-dependent open-ness "
-          f"schedule into the concentration signal; this arm removes it and "
-          f"is strictly identical on the final query row, so only the "
-          f"intermediate rows differ.  If reading the attention "
-          f"concentration is what makes the calibrated gate work, this arm "
-          f"must keep its behaviour; if the position schedule does the work, "
-          f"it loses accuracy:")
+          "parameter count, computation and recipe, but the gate's length "
+          "term and concentration divisor are taken from each causal row's "
+          "own visible-token count log(max(t+1, 2)) instead of the global "
+          "log(max(T, 1e-300)).  A causal row t sees at most t+1 keys, so the registered "
+          "gate's global divisor mixes a position-dependent open-ness "
+          "schedule into the concentration signal; this arm removes it and "
+          "is strictly identical on the final query row, so only the "
+          "intermediate rows differ.  If reading the attention "
+          "concentration is what makes the calibrated gate work, this arm "
+          "must keep its behaviour; if the position schedule does the work, "
+          "it loses accuracy:")
     print(f"{'arm':>16} {'params':>8} {'accuracy':>17} {'abs_r_ent':>17} "
           f"{'gate_margin':>17}")
     for label, cell_table in (("full", abl_table["full"]),
@@ -274,10 +274,10 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
               f"{qcell('accuracy'):>17} {qcell('abs_gate_vs_entropy'):>17} "
               f"{qcell('gate_margin'):>17}")
 
-    print(f"\n[e1] positive control: the parameter-free structural rule is "
-          f"the task ceiling, so every learned accuracy must be read as a "
-          f"gap to it (a gate far below the ceiling means the mechanism "
-          f"statistics describe an underfit solution, not the mechanism):")
+    print("\n[e1] positive control: the parameter-free structural rule is "
+          "the task ceiling, so every learned accuracy must be read as a "
+          "gap to it (a gate far below the ceiling means the mechanism "
+          "statistics describe an underfit solution, not the mechanism):")
     ceiling = rule_pair_lookup_stats(
         settings.n_pairs, settings.vocab, settings.device,
         batch=settings.eval_batch, batches=settings.eval_batches,
@@ -354,21 +354,21 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
     if hb2_state in (None, "certified"):
         hb2_note = ""
     elif hb2_state == "violated":
-        hb2_note = (f"; HB2 VIOLATED - the probe is at/above 2x chance: the "
-                    f"simple-baseline comparison must be re-examined before "
-                    f"crediting any gate variant")
+        hb2_note = ("; HB2 VIOLATED - the probe is at/above 2x chance: the "
+                    "simple-baseline comparison must be re-examined before "
+                    "crediting any gate variant")
     else:
         hb2_note = (f"; HB2 state={hb2_state} - near-chance not certified "
-                    f"(underpower/wide CI, not evidence of leakage)")
-    print(f"[e1] simple-baseline check (from --only baselines, enforced "
+                    "(underpower/wide CI, not evidence of leakage)")
+    print("[e1] simple-baseline check (from --only baselines, enforced "
           f"before training): HB1/HB2/HB3/HB4/HB5/HB6={marks}, tuned linear "
           f"probe test accuracy={probe_s} (mean±std over probe seeds) vs "
-          f"chance "
+          "chance "
           f"{verdict.get('chance', float('nan')):.4f}{hb2_note}{hb4_note} - the "
-          f"transformer is only credited for what it does beyond this tuned "
-          f"baseline and the rule ceiling (HB4 = no label leakage, HB5 = "
-          f"loop can memorise a tiny batch, HB6 = the shallowest ladder rung "
-          f"is below the ceiling)")
+          "transformer is only credited for what it does beyond this tuned "
+          "baseline and the rule ceiling (HB4 = no label leakage, HB5 = "
+          "loop can memorise a tiny batch, HB6 = the shallowest ladder rung "
+          "is below the ceiling)")
     shallow = verdict.get("shallow_none") or {}
     shallow_by_seed = {}
     for key, value in (shallow.get("accuracy_by_seed") or {}).items():
@@ -396,14 +396,14 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
                          "(absence of evidence); saturation requires the "
                          "seed-clustered lower bound within SESOI]")
         print(f"[e1] complexity control (HB6): tuned {shallow_depth}-layer "
-              f"standard transformer "
+              "standard transformer "
               f"(lr={shallow.get('lr', float('nan')):g}, "
               f"steps={shallow.get('steps')}) test "
               f"accuracy={shallow.get('accuracy_mean', float('nan')):.4f}"
               f"±{shallow.get('accuracy_std', float('nan')):.4f}, "
               f"rule ceiling={shallow.get('ceiling', float('nan')):.4f}, "
               f"gap={shallow.get('ceiling_gap', float('nan')):.4f} "
-              f"(lower-bound gap="
+              "(lower-bound gap="
               f"{shallow.get('ceiling_gap_lower', float('nan')):.4f}, "
               f"SESOI={shallow.get('sesoi_accuracy', float('nan')):g})"
               f"{hb6_prov}")
@@ -436,9 +436,9 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
             claim_floor_ok = len(diffs) >= settings.min_seeds_for_claim
             if not claim_floor_ok:
                 floor_note = (f"  [provisional: n={len(diffs)} paired seeds "
-                              f"< the pre-registered claim floor "
+                              "< the pre-registered claim floor "
                               f"{settings.min_seeds_for_claim}: too few "
-                              f"runs for a depth claim]" + floor_note)
+                              "runs for a depth claim]" + floor_note)
             if not reference_competent:
                 readout = ("the reference rung is not above chance, so "
                            "this comparison cannot support a depth claim")
@@ -450,7 +450,7 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
                            "grids is measurably required, a gap including 0 "
                            "means a gate gain must be beyond what one layer "
                            "already reaches")
-            print(f"      paired deep(none, "
+            print("      paired deep(none, "
                   f"{deep_layers} layers) - "
                   f"shallow({shallow_depth} layer) "
                   f"accuracy: {_fmt_ci(ci)} (each side val-tuned; "
@@ -471,13 +471,13 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
         reference_name = (f"tuned {shallow_depth}-layer standard "
                           f"transformer (lr={shallow.get('lr', float('nan')):g}, "
                           f"steps={shallow.get('steps')})")
-        print(f"\n[e1] complexity benchmark vs the tuned shallow rung "
+        print("\n[e1] complexity benchmark vs the tuned shallow rung "
               f"(paired over seeds; SESOI={benchmark_sesoi:g} accuracy; "
-              f"each arm carries its own val-tuned lr and step budget, so "
-              f"this is a benchmark, not a controlled mechanism contrast):")
+              "each arm carries its own val-tuned lr and step budget, so "
+              "this is a benchmark, not a controlled mechanism contrast):")
         if not reference_competent:
-            print(f"      reference rung is not above chance: rows are "
-                  f"diagnostics only and cannot justify complexity")
+            print("      reference rung is not above chance: rows are "
+                  "diagnostics only and cannot justify complexity")
         print(f"{'arm':>6} {'arm_acc':>17} {'shallow_acc':>17} "
               f"{'paired_diff':>28} {'state':>18}")
         benchmark_by_arm = {}
@@ -589,7 +589,7 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
         if (matched_runs and matched.get("above_chance")
                 and not matched.get("unmeasured", False)):
             matched_ref_name = (
-                f"capacity-matched 1-layer standard transformer "
+                "capacity-matched 1-layer standard transformer "
                 f"(d_model={matched.get('d_model')}, "
                 f"{matched.get('params')} params; target "
                 f"{matched.get('target_params')}; "
@@ -623,13 +623,13 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
                 state = "indistinguishable from matched capacity"
             else:
                 state = "inconclusive vs matched capacity (CI wider than SESOI)"
-            print(f"\n[e1] capacity-matched shallow control (target = depth "
+            print("\n[e1] capacity-matched shallow control (target = depth "
                   f"{matched.get('control_for_depth')} rung's "
                   f"{matched.get('target_params')} params; 1 layer, "
                   f"d_model={matched.get('d_model')}, "
                   f"{matched.get('params')} params, "
                   f"matched={matched.get('capacity_matched')}):")
-            print(f"      deep(none) - matched shallow accuracy: "
+            print("      deep(none) - matched shallow accuracy: "
                   f"{_fmt_ci(bench)}; {state}"
                   + ("" if floor_ok else
                      f" [provisional: n={bench.get('n')} < claim floor "
@@ -670,9 +670,9 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
             reason = matched.get("reason") or (
                 "control not above chance" if matched_runs
                 else "no matched-shallow control in the verdict")
-            print(f"\n[e1] capacity-matched shallow control: not usable "
+            print("\n[e1] capacity-matched shallow control: not usable "
                   f"({reason}); depth claims remain confounded with "
-                  f"parameter count")
+                  "parameter count")
             matched_benchmark = {"available": False, "reason": reason}
         complexity_benchmark = {
             "reference": reference_name,
@@ -702,30 +702,30 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
                      "simple model"),
         }
         if gating_justified:
-            print(f"      gating arm(s) beating the tuned shallow reference "
+            print("      gating arm(s) beating the tuned shallow reference "
                   f"by SESOI: {', '.join(gating_justified)}")
         elif "none" in justified:
-            print(f"      the ungated deep baseline (none) beats the tuned "
-                  f"shallow reference by SESOI, but no gated arm does: "
-                  f"depth is justified, the gate's capacity is not")
+            print("      the ungated deep baseline (none) beats the tuned "
+                  "shallow reference by SESOI, but no gated arm does: "
+                  "depth is justified, the gate's capacity is not")
         elif provisional:
             print(f"      provisional only: arm(s) {', '.join(provisional)} "
-                  f"exceed the tuned shallow reference by SESOI but rest on "
-                  f"fewer paired seeds than the claim floor "
+                  "exceed the tuned shallow reference by SESOI but rest on "
+                  "fewer paired seeds than the claim floor "
                   f"({settings.min_seeds_for_claim}); not recorded as "
-                  f"complexity justified")
+                  "complexity justified")
         elif reference_incompetent:
-            print(f"      reference not competent: arm(s) "
+            print("      reference not competent: arm(s) "
                   f"{', '.join(reference_incompetent)} exceed the tuned "
-                  f"shallow reference by SESOI, but the reference rung is "
-                  f"not above chance, so none is recorded as complexity "
-                  f"justified")
+                  "shallow reference by SESOI, but the reference rung is "
+                  "not above chance, so none is recorded as complexity "
+                  "justified")
         else:
-            print(f"      WARNING: no E1 arm beats the tuned shallow "
-                  f"reference by the pre-registered SESOI="
+            print("      WARNING: no E1 arm beats the tuned shallow "
+                  "reference by the pre-registered SESOI="
                   f"{benchmark_sesoi:g}; report these as mechanism probes at "
-                  f"the fixed 8-layer depth, not as evidence that the "
-                  f"gated architecture is worth its complexity at this scale")
+                  "the fixed 8-layer depth, not as evidence that the "
+                  "gated architecture is worth its complexity at this scale")
     ladder = verdict.get("depth_ladder") or {}
     by_depth = ladder.get("by_depth") or {}
     if by_depth:
@@ -759,16 +759,16 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
                     and verdict.get("saturation_depth_ci") is not None):
                 sat_txt += (" (companion: depth "
                             f"{verdict['saturation_depth_ci']} only touches "
-                            f"the ceiling by CI - absence of evidence, not "
-                            f"saturation)")
+                            "the ceiling by CI - absence of evidence, not "
+                            "saturation)")
         else:
-            sat_txt = (f"saturated within SESOI="
+            sat_txt = ("saturated within SESOI="
                        f"{ladder.get('sesoi_accuracy', float('nan')):g} at "
                        f"{sat} layers: depth beyond that is not measurably "
-                       f"required here")
+                       "required here")
         if req is True and not floor.get("hb7_claim_eligible", True):
             sat_txt += " [provisional: below the pre-registered seed floor]"
-        print(f"[e1] complexity ladder (HB7, each rung val-tuned, "
+        print("[e1] complexity ladder (HB7, each rung val-tuned, "
               f"test accuracy): {rungs}; {sat_txt}")
         for pair, ci in (ladder.get("adjacent_contrasts") or {}).items():
             print(f"      adjacent-depth {pair} accuracy: {_fmt_ci(ci)}")
@@ -839,13 +839,13 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
                 null_fc_boot_n += 1
                 null_fc_boot_ok += int(_finite(boot.get("lo"))
                                        and float(boot["lo"]) > 0.0)
-    print(f"[e1] H1c null-slot within-stream check: independent two-sample "
-          f"bootstrap of null_mass(error) - null_mass(correct) on each "
-          f"seed's stats stream.  CI entirely above 0 (all errors): "
+    print("[e1] H1c null-slot within-stream check: independent two-sample "
+          "bootstrap of null_mass(error) - null_mass(correct) on each "
+          "seed's stats stream.  CI entirely above 0 (all errors): "
           f"{null_boot_ok}/{null_boot_n} seeds; on the high-maxprob subset: "
           f"{null_fc_boot_ok}/{null_fc_boot_n} seeds.  The seed-level H1c "
-          f"contrast above remains the decision; this says whether the "
-          f"finite diagnostic stream resolves the margin within a run.")
+          "contrast above remains the decision; this says whether the "
+          "finite diagnostic stream resolves the margin within a run.")
 
     # Keep the layer axis aligned: the aggregate table above uses a
     # max-over-layers confidence and a mean-over-layers gate, which is not
@@ -1117,13 +1117,13 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
                 {**competence, **_run_context(settings)})
     if competence["passed"]:
         print(f"[e1] HB0 competence: ok (best arm {competence['best_arm']} "
-              f"has seed-clustered 95% lower bound above chance "
+              "has seed-clustered 95% lower bound above chance "
               f"{competence['chance']:.4f})")
     else:
-        print(f"[e1] HB0 competence: FAILED - no condition's seed-clustered "
+        print("[e1] HB0 competence: FAILED - no condition's seed-clustered "
               f"95% lower bound is above chance {competence['chance']:.4f}; "
-              f"the grid did not demonstrably learn the task at this step count, "
-              f"so no contrast below may be read as a mechanism statement")
+              "the grid did not demonstrably learn the task at this step count, "
+              "so no contrast below may be read as a mechanism statement")
     print("\n[e1] pre-registered contrasts (calib vs query/none):")
     clog = ContrastLog("e1",
                        hypotheses=("H1a", "H1b", "H1c", "H1d", "H1e", "H1f",
@@ -1260,15 +1260,15 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
                warn=_curve_warn(("query", by_gate["query"]),
                                 ("none", by_gate["none"])),
                direction_key="query_none_accuracy")
-    print(f"\n[e1] H1d calibration-term ablation contrasts (each row removes "
-          f"exactly one term from the full gate - calib_len_only drops the "
-          f"concentration term, calib_ent_only drops the length term.  Only "
-          f"that one resolved term flag varies, the recipe stays frozen, and "
-          f"every contrast carries its controlled-variable audit.  The "
-          f"calib_no_terms cell disables *both* terms at once, so it is a "
-          f"two-factor manipulation, not a leave-one-out arm: it is read "
-          f"only through the registered 2x2 factorial main effect below "
-          f"and is never given a single-term decision row):")
+    print("\n[e1] H1d calibration-term ablation contrasts (each row removes "
+          "exactly one term from the full gate - calib_len_only drops the "
+          "concentration term, calib_ent_only drops the length term.  Only "
+          "that one resolved term flag varies, the recipe stays frozen, and "
+          "every contrast carries its controlled-variable audit.  The "
+          "calib_no_terms cell disables *both* terms at once, so it is a "
+          "two-factor manipulation, not a leave-one-out arm: it is read "
+          "only through the registered 2x2 factorial main effect below "
+          "and is never given a single-term decision row):")
     for label in ("calib_len_only", "calib_ent_only"):
         rs = ablation_runs[label]
         warn = _curve_warn(("calib", by_gate["calib"]), (label, rs))
@@ -1304,10 +1304,10 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
             factorial_cells[cell] = ablation_runs[cell]
     factorial_warn = _curve_warn(
         *[(cell, factorial_cells[cell]) for cell in _CALIB_FACTORIAL_CELLS])
-    print(f"\n[e1] H1d factorial main effect (concentration term): the "
-          f"average of full-vs-len_only and ent_only-vs-no_terms, i.e. the "
-          f"term's contribution averaged over both length-term levels (the "
-          f"LOO rows above are conditional on the other term being on):")
+    print("\n[e1] H1d factorial main effect (concentration term): the "
+          "average of full-vs-len_only and ent_only-vs-no_terms, i.e. the "
+          "term's contribution averaged over both length-term levels (the "
+          "LOO rows above are conditional on the other term being on):")
     for metric in ("accuracy", "gate_margin", "abs_gate_vs_entropy"):
         ci = _factorial_main_effect(factorial_cells, metric, "concentration")
         clog.print("concentration main effect (2x2)", "H1d", metric, ci,
@@ -1322,14 +1322,14 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
     # is admissible, but a practically negligible interaction supports the
     # additive reading while a large one says the "each term carries its own
     # contribution" story must be stated conditionally.
-    print(f"\n[e1] H1d factorial interaction (length x concentration, "
-          f"two-sided additivity check): (full - len_only) - "
-          f"(ent_only - no_terms), i.e. the concentration effect with the "
-          f"length term on minus the concentration effect with it off.  The "
-          f"term main effects above are averages over this interaction; a "
-          f"large interaction means the terms are not interchangeable and "
-          f"each component's contribution must be reported conditional on "
-          f"the other:")
+    print("\n[e1] H1d factorial interaction (length x concentration, "
+          "two-sided additivity check): (full - len_only) - "
+          "(ent_only - no_terms), i.e. the concentration effect with the "
+          "length term on minus the concentration effect with it off.  The "
+          "term main effects above are averages over this interaction; a "
+          "large interaction means the terms are not interchangeable and "
+          "each component's contribution must be reported conditional on "
+          "the other:")
     for metric in ("accuracy", "gate_margin", "abs_gate_vs_entropy"):
         ci = _paired_did(
             factorial_cells["full"], factorial_cells["calib_len_only"],
@@ -1338,12 +1338,12 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
         clog.print("length x concentration interaction (2x2)", "H1d", metric,
                    ci, direction_key=f"interaction_{metric}",
                    warn=factorial_warn)
-    print(f"\n[e1] H1f active-control (placebo) contrasts: full calib vs "
-          f"the shuffled-entropy arm (identical architecture/parameters/"
-          f"recipe; only the signal's link to the read row changes).  A "
-          f"supported accuracy/gate_margin read is the specificity test - "
-          f"the entropy *information* does the work; the mechanism leg "
-          f"validates that the placebo actually severed the pathway:")
+    print("\n[e1] H1f active-control (placebo) contrasts: full calib vs "
+          "the shuffled-entropy arm (identical architecture/parameters/"
+          "recipe; only the signal's link to the read row changes).  A "
+          "supported accuracy/gate_margin read is the specificity test - "
+          "the entropy *information* does the work; the mechanism leg "
+          "validates that the placebo actually severed the pathway:")
     placebo_warn = _curve_warn(("calib", by_gate["calib"]),
                                (_CALIB_PLACEBO_CELL, placebo_runs))
     placebo_pair = _design_pair("e1", "calib", _CALIB_PLACEBO_CELL,
@@ -1354,22 +1354,22 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
                    warn=placebo_warn)
     for metric in ("abs_gate_vs_entropy", "accuracy", "gate_margin"):
         ci = _paired_diff(placebo_runs, by_gate["query"], metric)
-        print(f"      exploratory (outside the FDR family): "
+        print("      exploratory (outside the FDR family): "
               f"{_CALIB_PLACEBO_CELL} - query ({metric}): {_fmt_ci(ci)} - "
-              f"a CI including 0 means the placebo's extra capacity alone "
-              f"buys no advantage over the query gate")
-    print(f"\n[e1] H1h position-conflation contrasts: the position-neutral "
-          f"arm vs the registered calib arm.  Exactly one resolved model "
-          f"factor differs (the normalisation switch), which the design "
-          f"certificate verified before the grid started.  The accuracy row "
-          f"is a one-sided non-inferiority test: the position-neutral arm "
-          f"must not be materially *worse* than the registered arm, so a loss "
-          f"beyond the registered SESOI refutes the position-neutral reading "
-          f"and forces the concentration claim to be stated conditionally on "
-          f"the position schedule the global divisor mixes in.  The "
-          f"mechanism row checks that the arm still reads the attention "
-          f"distribution, so the comparison is never between a working gate "
-          f"and a degenerate one:")
+              "a CI including 0 means the placebo's extra capacity alone "
+              "buys no advantage over the query gate")
+    print("\n[e1] H1h position-conflation contrasts: the position-neutral "
+          "arm vs the registered calib arm.  Exactly one resolved model "
+          "factor differs (the normalisation switch), which the design "
+          "certificate verified before the grid started.  The accuracy row "
+          "is a one-sided non-inferiority test: the position-neutral arm "
+          "must not be materially *worse* than the registered arm, so a loss "
+          "beyond the registered SESOI refutes the position-neutral reading "
+          "and forces the concentration claim to be stated conditionally on "
+          "the position schedule the global divisor mixes in.  The "
+          "mechanism row checks that the arm still reads the attention "
+          "distribution, so the comparison is never between a working gate "
+          "and a degenerate one:")
     position_warn = _curve_warn((_CALIB_POS_NORM_CELL, position_runs),
                                 ("calib", by_gate["calib"]))
     position_pair = _design_pair("e1", _CALIB_POS_NORM_CELL, "calib",
@@ -1387,12 +1387,12 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
                warn=position_warn)
     for metric in ("accuracy", "abs_gate_vs_entropy", "gate_margin"):
         ci = _paired_diff(position_runs, by_gate["query"], metric)
-        print(f"      exploratory (outside the FDR family): "
+        print("      exploratory (outside the FDR family): "
               f"{_CALIB_POS_NORM_CELL} - query ({metric}): {_fmt_ci(ci)} - "
-              f"this comparison changes the gate *and* the normalisation "
-              f"switch, so it is not a one-factor contrast; it only says "
-              f"whether the position-neutral gate still beats the query-only "
-              f"gate")
+              "this comparison changes the gate *and* the normalisation "
+              "switch, so it is not a one-factor contrast; it only says "
+              "whether the position-neutral gate still beats the query-only "
+              "gate")
     clog.finalize(out_dir, q=settings.fdr_q)
     _study_level_adjudication(out_dir, q=settings.fdr_q)
     metric_robustness = _class_frequency_companions(
@@ -1406,19 +1406,19 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
     per_variant_tuning = _e1_per_variant_tuning(
         settings, out_dir, lr, by_gate)
 
-    print(f"\n[e1] training curves (val monitored on fixed stream seed "
+    print("\n[e1] training curves (val monitored on fixed stream seed "
           f"{VAL_SEED}; verdict -> recommendation; gradmax = max pre-clip "
-          f"gradient norm; vreg = val loss regression past its best point; "
-          f"late = U-shaped val curves where the global slope hides the "
-          f"regression; overfit_sig = overfitting verdicts that also exceed "
-          f"the validation-noise tolerance (window-averaged train loss, see "
-          f"train_loss_window in e1_runs.jsonl); tail_train/tail_val = "
-          f"relative change over the last "
-          f"third (a falling tail under a plateau verdict means the step "
-          f"count, not the pipeline, is the limit); vse = last validation "
-          f"point's "
-          f"batch-sampling SE (vreg within ~2x vse is stream noise); "
-          f"lr = first->last logged learning rate):")
+          "gradient norm; vreg = val loss regression past its best point; "
+          "late = U-shaped val curves where the global slope hides the "
+          "regression; overfit_sig = overfitting verdicts that also exceed "
+          "the validation-noise tolerance (window-averaged train loss, see "
+          "train_loss_window in e1_runs.jsonl); tail_train/tail_val = "
+          "relative change over the last "
+          "third (a falling tail under a plateau verdict means the step "
+          "count, not the pipeline, is the limit); vse = last validation "
+          "point's "
+          "batch-sampling SE (vreg within ~2x vse is stream noise); "
+          "lr = first->last logged learning rate):")
     for gate in GATES:
         verdicts, invalid = _curve_health(by_gate[gate])
         late = sum(1 for r in by_gate[gate] if r.get("late_overfit"))
@@ -1457,9 +1457,9 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
                        if r["curve_verdict"] == label)
             print(f"       [{label} x{count}] {rec}")
 
-    print(f"[e1] accuracy delta vs none, each gate (exploratory and "
-          f"uncorrected - the pre-registered family above is FDR-controlled; "
-          f"a gain is only read as supported when the CI excludes 0):")
+    print("[e1] accuracy delta vs none, each gate (exploratory and "
+          "uncorrected - the pre-registered family above is FDR-controlled; "
+          "a gain is only read as supported when the CI excludes 0):")
     for gate in GATES:
         if gate == "none":
             continue
@@ -1470,7 +1470,7 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
 
     print(f"\n[e1] bad cases (stats seed {STATS_SEED}; train batch: "
           f"{settings.stats_batch}x{settings.stats_batches}; raw cases in"
-          f" e1_error_cases.jsonl):")
+          " e1_error_cases.jsonl):")
     print(f"{'gate':>6} {'err_rate':>9} {'high_conf':>10} {'key_miss':>9} "
           f"{'in_ctx':>7} {'naive':>6} {'mass_key_err':>13} {'mass_key_ok':>12}")
     for gate in GATES:
@@ -1488,11 +1488,11 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
               f"{ecell('err_attn_mass_on_key_error'):>13} "
               f"{ecell('err_attn_mass_on_key_correct'):>12}")
 
-    print(f"\n[e1] error taxonomy (share of errors; priority: label error > "
-          f"structural ambiguity (naive_confusable/value_repeats) > retrieval "
-          f"miss (attention mass < 0.5 on the correct key in every block) > "
-          f"found_then_lost (mass >= 0.5 in some block, < 0.5 in the last) > "
-          f"wrong readout; label_noise_rate is *measured* on these batches):")
+    print("\n[e1] error taxonomy (share of errors; priority: label error > "
+          "structural ambiguity (naive_confusable/value_repeats) > retrieval "
+          "miss (attention mass < 0.5 on the correct key in every block) > "
+          "found_then_lost (mass >= 0.5 in some block, < 0.5 in the last) > "
+          "wrong readout; label_noise_rate is *measured* on these batches):")
     print(f"{'gate':>6} {'label':>8} {'struct':>8} {'retrieval':>10} "
           f"{'lost':>8} {'readout':>8} {'label_noise':>12}")
     for gate in GATES:
@@ -1510,9 +1510,9 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
               f"{tcell('err_label_noise_rate'):>12}")
     _print_structural_decomposition(
         [(gate, by_gate[gate]) for gate in GATES], title="[e1]")
-    print(f"\n[e1] attention mass on the correct key by layer (mean over "
-          f"stats samples; the last-layer miss vs the per-layer profile tells "
-          f"'never found' apart from 'found mid-stack, lost again'):")
+    print("\n[e1] attention mass on the correct key by layer (mean over "
+          "stats samples; the last-layer miss vs the per-layer profile tells "
+          "'never found' apart from 'found mid-stack, lost again'):")
     def _layer_means(gate, key):
         rows = [r[key] for r in by_gate[gate]
                 if isinstance(r.get(key), list) and r[key]]

@@ -96,8 +96,8 @@ class ResultsLock:
             raise ResultsLockError(
                 f"results directory {self.directory.resolve()} is already "
                 f"locked by another process{detail}; concurrent writers "
-                f"would interleave JSONL records and could drop artifact-index "
-                f"entries, so this invocation does not start"
+                "would interleave JSONL records and could drop artifact-index "
+                "entries, so this invocation does not start"
             ) from exc
         except BaseException:  # pragma: no cover - defensive close
             handle.close()

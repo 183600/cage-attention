@@ -637,18 +637,18 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
     print(f"\n[{self.tag}] multiplicity control (Benjamini-Hochberg FDR, "
           f"q={q:g}): {len(surviving)}/{len(testable)} testable "
           f"contrasts survive, {len(supporting)} support a "
-          f"pre-registered decision "
-          f"(uncorrected p -> adjusted p; only 'SURVIVES'/'EQUIVALENT' "
-          f"supports a pre-registered decision; rel = effect relative "
-          f"to the control-side mean, dz = standardized effect (mean / "
-          f"paired SD), loo = jackknife mean range - read rel/dz for "
-          f"practical significance; a statistically significant effect "
-          f"below its SESOI is practically negligible and does NOT "
-          f"support the hypothesis; a null prediction is supported only "
-          f"when the 95% CI lies inside its equivalence bound; a "
-          f"positive verdict that flips when one seed is dropped, or "
-          f"dissents from the BCa interval, is flagged after the "
-          f"table):")
+          "pre-registered decision "
+          "(uncorrected p -> adjusted p; only 'SURVIVES'/'EQUIVALENT' "
+          "supports a pre-registered decision; rel = effect relative "
+          "to the control-side mean, dz = standardized effect (mean / "
+          "paired SD), loo = jackknife mean range - read rel/dz for "
+          "practical significance; a statistically significant effect "
+          "below its SESOI is practically negligible and does NOT "
+          "support the hypothesis; a null prediction is supported only "
+          "when the 95% CI lies inside its equivalence bound; a "
+          "positive verdict that flips when one seed is dropped, or "
+          "dissents from the BCa interval, is flagged after the "
+          "table):")
     for r in testable:
         rel_s = (f", rel={r['rel_effect']:+.2%}"
                  if math.isfinite(r["rel_effect"]) else "")
@@ -686,7 +686,7 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
         elif not r.get("claim_eligible", True):
             verdict = (f"INELIGIBLE (n={r['n']} < pre-registered "
                        f"minimum {self.min_seeds} seeds: too few "
-                       f"independent runs for a claim)")
+                       "independent runs for a claim)")
         elif equiv and r.get("equivalent") and r["fdr_reject"]:
             verdict = "EQUIVALENT (CI inside bound, null prediction holds)"
         elif noninf and r.get("noninferior") and r["fdr_reject"]:
@@ -783,187 +783,187 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
     if audited:
         print(f"[{self.tag}] controlled-variable audit: "
               f"{len(controlled_pass)}/{len(audited)} contrasts pass "
-              f"(paired seeds + identical training recipe across sides + "
-              f"a declared model factor varies)")
+              "(paired seeds + identical training recipe across sides + "
+              "a declared model factor varies)")
     if confounded:
         print(f"[{self.tag}] WARNING: {len(confounded)} contrast(s) "
-              f"failed the controlled-variable audit and were refused "
-              f"regardless of their p-values")
+              "failed the controlled-variable audit and were refused "
+              "regardless of their p-values")
     if reversed_effects:
         names = ", ".join(f"{r['hypothesis']}/{r['rule']} ({r['metric']})"
                           for r in reversed_effects)
         print(f"[{self.tag}] WARNING: {len(reversed_effects)} "
-              f"FDR-significant contrast(s) point in the opposite "
+              "FDR-significant contrast(s) point in the opposite "
               f"direction of their pre-registered prediction ({names}): "
-              f"each is read as a refutation, not as support, and never "
-              f"enters the supporting set")
+              "each is read as a refutation, not as support, and never "
+              "enters the supporting set")
     if below_sesoi:
         underpowered = [r for r in below_sesoi
                         if math.isfinite(r.get("n_seeds_for_sesoi", 0.0))
                         and r["n_seeds_for_sesoi"] > r["n"]]
         print(f"[{self.tag}] WARNING: {len(below_sesoi)} FDR-significant "
-              f"contrast(s) are smaller than their pre-registered SESOI: "
-              f"statistically detectable but practically negligible; "
+              "contrast(s) are smaller than their pre-registered SESOI: "
+              "statistically detectable but practically negligible; "
               f"{len(underpowered)} of them would need more seeds "
-              f"(listed per row above) to resolve the SESOI - do not "
-              f"read them as supporting the mechanism")
+              "(listed per row above) to resolve the SESOI - do not "
+              "read them as supporting the mechanism")
     if sesoi_point_only:
         names = ", ".join(
             f"{r['hypothesis']}/{r['rule']} ({r['metric']})"
             for r in sesoi_point_only)
         print(f"[{self.tag}] WARNING: {len(sesoi_point_only)}/"
               f"{len(supporting)} supported contrast(s) clear their SESOI "
-              f"on the point estimate but NOT at the interval level (the "
-              f"95% CI still includes effects below the practical "
+              "on the point estimate but NOT at the interval level (the "
+              "95% CI still includes effects below the practical "
               f"floor): {names}; report them as practically provisional "
-              f"(minimum-effect test), not as established practical "
-              f"effects, even though the pre-registered decision rule "
-              f"still reads them as SURVIVES")
+              "(minimum-effect test), not as established practical "
+              "effects, even though the pre-registered decision rule "
+              "still reads them as SURVIVES")
     if met_established:
         print(f"[{self.tag}] minimum-effect (SESOI) companion: "
               f"{len(met_established)}/{len(supporting)} supported "
-              f"contrast(s) also have their whole 95% CI above the "
-              f"registered practical bound (their practical size is "
-              f"established, not just their non-zero sign)")
+              "contrast(s) also have their whole 95% CI above the "
+              "registered practical bound (their practical size is "
+              "established, not just their non-zero sign)")
     if replication_uncertain:
         names = ", ".join(
             f"{r['hypothesis']}/{r['rule']} ({r['metric']})"
             for r in replication_uncertain)
         print(f"[{self.tag}] WARNING: {len(replication_uncertain)}/"
               f"{len(supporting)} supported contrast(s) have a 95% "
-              f"same-size replication interval that still crosses zero "
+              "same-size replication interval that still crosses zero "
               f"or their null-prediction bound: {names}; the average "
-              f"effect is supported, but a fresh run of the same size "
-              f"is NOT expected to reproduce its sign/bound at 95% - "
-              f"report these as replication-uncertain, not as robust "
-              f"effects")
+              "effect is supported, but a fresh run of the same size "
+              "is NOT expected to reproduce its sign/bound at 95% - "
+              "report these as replication-uncertain, not as robust "
+              "effects")
     if effect_size_unavailable:
         names = ", ".join(
             f"{r['hypothesis']}/{r['rule']} ({r['metric']})"
             for r in effect_size_unavailable)
         print(f"[{self.tag}] note: {len(effect_size_unavailable)}/"
               f"{len(supporting)} supported contrast(s) have no "
-              f"estimable standardized-effect CI (zero/non-finite "
-              f"paired SD or too few usable bootstrap resamples): "
+              "estimable standardized-effect CI (zero/non-finite "
+              "paired SD or too few usable bootstrap resamples): "
               f"{names}; report their raw-unit effect without a "
-              f"standardized magnitude")
+              "standardized magnitude")
     print(f"[{self.tag}] hypothesis-level synthesis (companion): "
           f"{len(synth_supported)} fully supported, "
           f"{len(synth_partial)} partial, {len(synth_refuted)} refuted, "
           f"{len(synth_inconclusive)} inconclusive, "
           f"{len(synth_undirected)} undirected-only, "
           f"{len(synth_no_contrast)} with no contrast; a hypothesis is "
-          f"'fully supported' only when every registered directional/"
-          f"null-prediction row supports it (row-level SURVIVES alone "
-          f"is not a confirmed conjunction)")
+          "'fully supported' only when every registered directional/"
+          "null-prediction row supports it (row-level SURVIVES alone "
+          "is not a confirmed conjunction)")
     if synth_partial:
         names = ", ".join(synth_partial)
         print(f"[{self.tag}] WARNING: {len(synth_partial)} hypothesis(es) "
               f"have only PARTIAL evidence: {names}; at least one "
-              f"registered prediction row is inconclusive, so the "
-              f"hypothesis as stated (a conjunction) is not confirmed")
+              "registered prediction row is inconclusive, so the "
+              "hypothesis as stated (a conjunction) is not confirmed")
     if synth_refuted:
         names = ", ".join(synth_refuted)
         print(f"[{self.tag}] WARNING: {len(synth_refuted)} hypothesis(es) "
-              f"are REFUTED by at least one registered prediction row: "
+              "are REFUTED by at least one registered prediction row: "
               f"{names}; supporting rows in the same hypothesis cannot "
-              f"overturn the refutation")
+              "overturn the refutation")
     if synth_rep_uncertain:
         names = ", ".join(synth_rep_uncertain)
         print(f"[{self.tag}] WARNING: {len(synth_rep_uncertain)} "
-              f"hypothesis(es) rest on supported effects that are "
+              "hypothesis(es) rest on supported effects that are "
               f"replication-uncertain at the same size: {names}; the "
-              f"direction is supported by the current run, but the "
-              f"replication interval says a repeat could reverse it")
+              "direction is supported by the current run, but the "
+              "replication interval says a repeat could reverse it")
     if synth_provisional:
         names = ", ".join(synth_provisional)
         print(f"[{self.tag}] note: {len(synth_provisional)} "
-              f"hypothesis(es) contain supported rows whose practical "
+              "hypothesis(es) contain supported rows whose practical "
               f"size is only point-estimate level ({names}); their "
-              f"practical significance remains provisional even where "
-              f"the conjunction is otherwise supported)")
+              "practical significance remains provisional even where "
+              "the conjunction is otherwise supported)")
     if synth_partial_registry:
         names = ", ".join(synth_partial_registry)
         print(f"[{self.tag}] WARNING: {len(synth_partial_registry)} "
-              f"hypothesis(es) are supported on the executed rows but "
-              f"have at least one registered decision metric with no "
+              "hypothesis(es) are supported on the executed rows but "
+              "have at least one registered decision metric with no "
               f"contrast at all ({names}); report them as partial-registry "
-              f"support, not as a complete pre-registered conjunction")
+              "support, not as a complete pre-registered conjunction")
     if synth_not_family_significant:
         names = ", ".join(synth_not_family_significant)
         print(f"[{self.tag}] WARNING: {len(synth_not_family_significant)} "
-              f"hypothesis(es) have every executed row supported, but the "
-              f"hypothesis-level intersection-union test does not survive "
+              "hypothesis(es) have every executed row supported, but the "
+              "hypothesis-level intersection-union test does not survive "
               f"the hypothesis family correction ({names}); treat them as "
-              f"not claim-level significant")
+              "not claim-level significant")
     if synth_claim_level:
         print(f"[{self.tag}] hypothesis-level multiplicity companion: "
               f"{len(synth_claim_level)}/{len(synthesis)} "
-              f"hypothesis(es) pass the conjunction test, complete "
-              f"registered-metric coverage and the hypothesis-family FDR "
-              f"screen; the row-level pre-registered decision remains the "
-              f"decision unit")
+              "hypothesis(es) pass the conjunction test, complete "
+              "registered-metric coverage and the hypothesis-family FDR "
+              "screen; the row-level pre-registered decision remains the "
+              "decision unit")
     if synth_claim_level_directional:
         print(f"[{self.tag}] directional hypothesis-level companion: "
               f"{len(synth_claim_level_directional)}/{len(synthesis)} "
-              f"hypothesis(es) pass the same conjunction test when every "
-              f"directional row is read through its registered one-sided "
-              f"alternative (the two-sided family above stays frozen and "
-              f"byte-for-byte unchanged)")
+              "hypothesis(es) pass the same conjunction test when every "
+              "directional row is read through its registered one-sided "
+              "alternative (the two-sided family above stays frozen and "
+              "byte-for-byte unchanged)")
     if synth_directional_rescued:
         names = ", ".join(synth_directional_rescued)
         print(f"[{self.tag}] note: {len(synth_directional_rescued)} "
               f"hypothesis(es) ({names}) reach claim-level support only "
-              f"under the registered-direction one-sided conjunction: their "
-              f"two-sided conjunction p-value sits just above the family "
-              f"threshold even though every registered directional leg "
-              f"points the predicted way; report them as directionally "
-              f"supported, not as family-null")
+              "under the registered-direction one-sided conjunction: their "
+              "two-sided conjunction p-value sits just above the family "
+              "threshold even though every registered directional leg "
+              "points the predicted way; report them as directionally "
+              "supported, not as family-null")
     if synth_dependence_sensitive:
         names = ", ".join(synth_dependence_sensitive)
         print(f"[{self.tag}] WARNING: {len(synth_dependence_sensitive)} "
-              f"claim-level hypothesis(es) fail at least one "
+              "claim-level hypothesis(es) fail at least one "
               f"dependence-robust companion ({names}); their conjunction "
-              f"support is multiplicity-model sensitive")
+              "support is multiplicity-model sensitive")
     if synth_directional_dependence_sensitive:
         names = ", ".join(synth_directional_dependence_sensitive)
         count = len(synth_directional_dependence_sensitive)
         print(f"[{self.tag}] WARNING: {count} directional claim-level "
-              f"hypothesis(es) fail at least one dependence-robust "
+              "hypothesis(es) fail at least one dependence-robust "
               f"companion ({names}); their one-sided conjunction support "
-              f"is multiplicity-model sensitive")
+              "is multiplicity-model sensitive")
     if equiv_rows:
         print(f"[{self.tag}] equivalence (null-prediction) tests: "
               f"{len(equivalent)}/{len(equiv_rows)} have their 95% CI "
-              f"inside the pre-registered bound")
+              "inside the pre-registered bound")
     if equiv_borderline:
         print(f"[{self.tag}] WARNING: {len(equiv_borderline)} "
-              f"equivalence contrast(s) pass the TOST FDR gate but their "
-              f"CI is not fully inside the bound (borderline); they do "
-              f"NOT count as confirming the null prediction")
+              "equivalence contrast(s) pass the TOST FDR gate but their "
+              "CI is not fully inside the bound (borderline); they do "
+              "NOT count as confirming the null prediction")
     if noninf_rows:
         print(f"[{self.tag}] non-inferiority (one-sided null-prediction) "
               f"tests: {len(noninferior)}/{len(noninf_rows)} have their "
-              f"95% CI lower bound above the negative pre-registered "
-              f"bound")
+              "95% CI lower bound above the negative pre-registered "
+              "bound")
     if noninf_borderline:
         print(f"[{self.tag}] WARNING: {len(noninf_borderline)} "
-              f"non-inferiority contrast(s) pass the one-sided FDR gate "
-              f"but their CI lower bound is not above the negative bound "
-              f"(borderline); they do NOT count as confirming the null "
-              f"prediction")
+              "non-inferiority contrast(s) pass the one-sided FDR gate "
+              "but their CI lower bound is not above the negative bound "
+              "(borderline); they do NOT count as confirming the null "
+              "prediction")
     competence_failed = [r for r in testable
                          if r.get("competence_passed") is False]
     if self.competence is not None and not self.competence.get("passed"):
         print(f"[{self.tag}] WARNING: HB0 competence prerequisite "
-              f"FAILED: no trained arm has a seed-clustered 95% lower "
+              "FAILED: no trained arm has a seed-clustered 95% lower "
               f"bound above chance {self.competence.get('chance', float('nan')):.4g} "
               f"(best: {self.competence.get('best_arm') or 'none'}), so "
-              f"the grid did not demonstrably solve the task at this "
+              "the grid did not demonstrably solve the task at this "
               f"step count: all {len(competence_failed)} contrast(s) are "
-              f"marked claim-ineligible and may not be read as mechanism "
-              f"statements; raise the step count and "
-              f"re-run before interpreting any contrast")
+              "marked claim-ineligible and may not be read as mechanism "
+              "statements; raise the step count and "
+              "re-run before interpreting any contrast")
     stream_conflict = [r for r in testable
                        if r.get("stream_sign_conflict")]
     if stream_conflict:
@@ -971,10 +971,10 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
             f"{r['hypothesis']}/{r['rule']} ({r['metric']})"
             for r in stream_conflict)
         print(f"[{self.tag}] WARNING: {len(stream_conflict)} "
-              f"contrast(s) have a seed-level effect whose sign "
-              f"disagrees with the item-level paired effect on the "
+              "contrast(s) have a seed-level effect whose sign "
+              "disagrees with the item-level paired effect on the "
               f"shared evaluation stream ({names}): marked "
-              f"claim-ineligible")
+              "claim-ineligible")
     stream_uncorroborated = [
         r for r in supporting
         if r.get("stream_direction_agrees") is not None
@@ -985,44 +985,44 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
         r for r in supporting if r.get("stream_crossed_stream_limited")]
     if stream_uncorroborated:
         print(f"[{self.tag}] WARNING: {len(stream_uncorroborated)} "
-              f"supported accuracy contrast(s) have per-seed item-level "
-              f"effects that do not all share the seed-level sign: the "
-              f"pooled McNemar p reuses the same sealed items across "
-              f"seeds and is descriptive only, so it cannot corroborate "
-              f"the claim; report the per-seed counts next to it")
+              "supported accuracy contrast(s) have per-seed item-level "
+              "effects that do not all share the seed-level sign: the "
+              "pooled McNemar p reuses the same sealed items across "
+              "seeds and is descriptive only, so it cannot corroborate "
+              "the claim; report the per-seed counts next to it")
     if stream_fold_fragile:
         names = ", ".join(
             f"{r['hypothesis']}/{r['rule']} ({r['metric']})"
             for r in stream_fold_fragile)
         print(f"[{self.tag}] WARNING: {len(stream_fold_fragile)} "
-              f"supported accuracy contrast(s) have an item-level "
-              f"effect that is fragile to one evaluation-stream fold "
-              f"(a leave-one-fold-out sign flip or one fold carrying "
+              "supported accuracy contrast(s) have an item-level "
+              "effect that is fragile to one evaluation-stream fold "
+              "(a leave-one-fold-out sign flip or one fold carrying "
               f"more than half of the absolute effect): {names}; the "
-              f"seed-level verdict stands, but the data-level "
-              f"generalisation of the effect needs a wider or "
-              f"independent evaluation stream")
+              "seed-level verdict stands, but the data-level "
+              "generalisation of the effect needs a wider or "
+              "independent evaluation stream")
     if stream_crossed_limited:
         names = ", ".join(
             f"{r['hypothesis']}/{r['rule']} ({r['metric']})"
             for r in stream_crossed_limited)
         print(f"[{self.tag}] WARNING: {len(stream_crossed_limited)} "
-              f"supported accuracy contrast(s) have a seed-level 95% CI "
-              f"that excludes 0 but a seed x evaluation-item bootstrap "
+              "supported accuracy contrast(s) have a seed-level 95% CI "
+              "that excludes 0 but a seed x evaluation-item bootstrap "
               f"CI that includes 0 ({names}): the effect is conditional "
-              f"on this realized evaluation stream, so report it as "
-              f"stream-limited and replicate on a wider or independent "
-              f"stream before claiming it generalises to the task")
+              "on this realized evaluation stream, so report it as "
+              "stream-limited and replicate on a wider or independent "
+              "stream before claiming it generalises to the task")
     curve_invalid_gated = [r for r in testable
                            if r.get("curve_invalid_removes_support")]
     balance_gated = [r for r in testable
                      if r.get("accuracy_balance_failed")]
     if balance_gated:
         print(f"[{self.tag}] WARNING: {len(balance_gated)} accuracy "
-              f"contrast(s) are marked claim-ineligible because the "
-              f"held-out answer-balance audit failed; accuracy is a "
-              f"class-prior reading on that stream, so only the "
-              f"macro/PR-AUC companions can support a mechanism claim")
+              "contrast(s) are marked claim-ineligible because the "
+              "held-out answer-balance audit failed; accuracy is a "
+              "class-prior reading on that stream, so only the "
+              "macro/PR-AUC companions can support a mechanism claim")
     single_factor_violations = [
         r for r in testable if r.get("single_factor_violation")]
     if single_factor_violations:
@@ -1030,10 +1030,10 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
             f"{r['hypothesis']}/{r['rule']} ({r['metric']})"
             for r in single_factor_violations)
         print(f"[{self.tag}] WARNING: {len(single_factor_violations)} "
-              f"controlled contrast(s) carry no single-factor certificate "
+              "controlled contrast(s) carry no single-factor certificate "
               f"and are marked claim-ineligible ({names}): without the "
-              f"certificate the row may not be read as a one-factor "
-              f"contrast, so it cannot support a hypothesis")
+              "certificate the row may not be read as a one-factor "
+              "contrast, so it cannot support a hypothesis")
     low_seed = [r for r in testable
                 if r.get("seed_floor_failed")
                 and r.get("competence_passed") is not False
@@ -1043,29 +1043,29 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
                 and not r.get("stream_sign_conflict")]
     if low_seed:
         print(f"[{self.tag}] WARNING: {len(low_seed)}/{len(testable)} "
-              f"testable contrast(s) rest on fewer than "
+              "testable contrast(s) rest on fewer than "
               f"{self.min_seeds} independent seeds and are marked "
-              f"claim-ineligible: the pre-registered minimum for a "
+              "claim-ineligible: the pre-registered minimum for a "
               f"seed-level claim is {self.min_seeds} seeds, so their "
-              f"p-values cannot support a decision (replicated runs "
-              f"with >=3 seeds needed)")
+              "p-values cannot support a decision (replicated runs "
+              "with >=3 seeds needed)")
     coverage_failed = [r for r in testable
                        if r.get("coverage_gate_failed")]
     if coverage_failed:
         print(f"[{self.tag}] WARNING: {len(coverage_failed)}/"
               f"{len(testable)} testable contrast(s) are marked "
-              f"claim-ineligible because the design coverage gate "
-              f"failed (missing or seed-unbalanced cells): the effect "
-              f"was not measured on the full planned grid")
+              "claim-ineligible because the design coverage gate "
+              "failed (missing or seed-unbalanced cells): the effect "
+              "was not measured on the full planned grid")
     if curve_invalid_gated:
         names = ", ".join(
             f"{r['hypothesis']}/{r['rule']}" for r in curve_invalid_gated)
         print(f"[{self.tag}] WARNING: {len(curve_invalid_gated)} "
-              f"supported contrast(s) lose support when curve-invalid "
+              "supported contrast(s) lose support when curve-invalid "
               f"seeds are dropped ({names}): they are marked "
-              f"claim-ineligible, because a difference produced by runs "
-              f"that never learned is not measured evidence for the "
-              f"mechanism")
+              "claim-ineligible, because a difference produced by runs "
+              "that never learned is not measured evidence for the "
+              "mechanism")
     coverage_loss = [r for r in self.rows if r.get("seeds_dropped")]
     unpaired_rows = [r for r in coverage_loss if r.get("seeds_unpaired")]
     undefined_rows = [r for r in coverage_loss if r.get("seeds_undefined")]
@@ -1075,51 +1075,52 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
         parts = []
         if unpaired_rows:
             parts.append(f"{len(unpaired_rows)} with a value present on "
-                         f"only one side (pairing failure)")
+                         "only one side (pairing failure)")
         if undefined_rows:
             parts.append(f"{len(undefined_rows)} where the metric is "
-                         f"undefined on both sides (e.g. no "
-                         f"false-concentration cases)")
+                         "undefined on both sides (e.g. no "
+                         "false-concentration cases)")
         print(f"[{self.tag}] WARNING: {len(coverage_loss)} contrast(s) "
-              f"could not use the full planned seed set: "
+              "could not use the full planned seed set: "
               f"{'; '.join(parts) or 'seed coverage loss'}; "
               f"{len(weakened)} fell below the {self.min_seeds}-seed "
-              f"claim floor; seeds_used/seeds_dropped are recorded per "
-              f"row for the audit")
+              "claim floor; seeds_used/seeds_dropped are recorded per "
+              "row for the audit")
     if loo_flips:
         names = ", ".join(f"{r['hypothesis']}/{r['rule']}"
                           for r in loo_flips)
         print(f"[{self.tag}] WARNING: {len(loo_flips)} positive "
-              f"decision(s) flip when any single seed is dropped "
+              "decision(s) flip when any single seed is dropped "
               f"(jackknife): {names}; the effect rests on one "
-              f"influential seed, so replicate at more seeds before "
-              f"reading it as a mechanism")
+              "influential seed, so replicate at more seeds before "
+              "reading it as a mechanism")
     if bca_differs:
         names = ", ".join(f"{r['hypothesis']}/{r['rule']}"
                           for r in bca_differs)
         print(f"[{self.tag}] WARNING: {len(bca_differs)} testable "
-              f"contrast(s) where the bias-corrected (BCa) interval "
-              f"reaches the opposite decision from the pre-registered "
+              "contrast(s) where the bias-corrected (BCa) interval "
+              "reaches the opposite decision from the pre-registered "
               f"percentile interval: {names}; at these seed counts the "
-              f"readout is sensitive to the interval construction, so "
-              f"treat either verdict as provisional until more seeds "
-              f"settle the disagreement")
+              "readout is sensitive to the interval construction, so "
+              "treat either verdict as provisional until more seeds "
+              "settle the disagreement")
     if low_resolution:
         print(f"[{self.tag}] note: {len(low_resolution)}/{len(testable)} "
-              f"testable contrast(s) rest on <=5 seeds; an exact "
-              f"two-sided sign test cannot reach p<0.05 below n=6, so "
-              f"direction reads rest on the bootstrap's moment "
-              f"assumptions - the exact sign-flip p/floor, jackknife and "
-              f"BCa annotations above show the exposure")
+              "testable contrast(s) rest on <=5 seeds; an exact "
+              "two-sided sign test cannot reach p<0.05 below n=6, so "
+              # NOTE: Consider if 0.05 threshold is appropriate for this context
+              "direction reads rest on the bootstrap's moment "
+              "assumptions - the exact sign-flip p/floor, jackknife and "
+              "BCa annotations above show the exposure")
     if sign_flip_supporting or sign_flip_conflicts or sign_flip_below_floor:
         below = (f"; {len(sign_flip_below_floor)} bootstrap p-value(s) "
-                 f"fall below the exact test's attainable floor, so the "
-                 f"bootstrap number overstates the design's resolution"
+                 "fall below the exact test's attainable floor, so the "
+                 "bootstrap number overstates the design's resolution"
                  if sign_flip_below_floor else "")
         print(f"[{self.tag}] exact sign-flip family (companion, not the "
-              f"pre-registered bootstrap decision): "
+              "pre-registered bootstrap decision): "
               f"{len(sign_flip_supporting)}/{len(testable)} testable "
-              f"contrast(s) support their prediction under the exact "
+              "contrast(s) support their prediction under the exact "
               f"test; {len(sign_flip_conflicts)} disagree with the "
               f"bootstrap verdict{below}")
     if sign_flip_conflicts:
@@ -1132,10 +1133,10 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
         if len(sign_flip_conflicts) > len(shown):
             names += f", ... (+{len(sign_flip_conflicts) - len(shown)})"
         print(f"[{self.tag}] WARNING: {len(sign_flip_conflicts)} "
-              f"contrast(s) change verdict between the pre-registered "
-              f"bootstrap rule and the exact sign-flip companion "
+              "contrast(s) change verdict between the pre-registered "
+              "bootstrap rule and the exact sign-flip companion "
               f"({names}): treat the bootstrap-only verdict as "
-              f"provisional and replicate at more seeds")
+              "provisional and replicate at more seeds")
     if sign_flip_unfalsifiable:
         shown = sign_flip_unfalsifiable[:5]
         names = ", ".join(
@@ -1143,14 +1144,14 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
             for r in shown)
         if len(sign_flip_unfalsifiable) > len(shown):
             names += (f", ... (+{len(sign_flip_unfalsifiable) - len(shown)}"
-                      f" more)")
+                      " more)")
         print(f"[{self.tag}] WARNING: {len(sign_flip_unfalsifiable)} "
-              f"contrast(s) cannot be rejected by their exact sign-flip "
-              f"test even in principle after BH across this family at "
+              "contrast(s) cannot be rejected by their exact sign-flip "
+              "test even in principle after BH across this family at "
               f"q={q:g} (min attainable p > q; "
               f"{names}): their direction is not falsifiable with the "
-              f"current seed count, so add seeds rather than reading the "
-              f"bootstrap p as confirmation")
+              "current seed count, so add seeds rather than reading the "
+              "bootstrap p as confirmation")
     if testable:
         simes_s = (f"global Simes p={float(family_simes['p']):.4f}"
                    if family_simes.get("valid") else
@@ -1161,7 +1162,7 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
               f"{len(testable)} supports, Holm-FWER "
               f"{len(holm_supporting)}/{len(testable)} supports; "
               f"{len(by_conflicts)} BY and {len(holm_conflicts)} Holm "
-              f"verdict(s) disagree with BH")
+              "verdict(s) disagree with BH")
     if dependence_weaker:
         shown = dependence_weaker[:5]
         names = ", ".join(
@@ -1169,14 +1170,14 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
             for r in shown)
         if len(dependence_weaker) > len(shown):
             names += (f", ... (+{len(dependence_weaker) - len(shown)}"
-                      f" more)")
+                      " more)")
         print(f"[{self.tag}] WARNING: {len(dependence_weaker)}/"
               f"{len(supporting)} BH-supported contrast(s) do NOT "
               f"survive both dependence-robust companions ({names}): "
-              f"the family reuses seeds and a shared evaluation stream, "
-              f"so the BH-only support is conditional on an "
-              f"independence/PRDS premise; report these as "
-              f"multiplicity-model sensitive, not as robust claims")
+              "the family reuses seeds and a shared evaluation stream, "
+              "so the BH-only support is conditional on an "
+              "independence/PRDS premise; report these as "
+              "multiplicity-model sensitive, not as robust claims")
     if selected:
         fcr_level = (1.0 - q * n_selected / max(n_tests, 1)
                      if n_tests else float("nan"))
@@ -1184,34 +1185,34 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
               f"{n_selected}/{n_tests} BH-selected contrast(s); the "
               f"PRDS interval level is {fcr_level:.4f} "
               f"(1 - q*R/m); {len(fcr_sensitive)} supported claim(s) "
-              f"lose their interval decision after selection adjustment "
+              "lose their interval decision after selection adjustment "
               f"and {len(fcr_by_sensitive)} lose it under the "
-              f"arbitrary-dependence (BY) variant")
+              "arbitrary-dependence (BY) variant")
     if fcr_unavailable or fcr_by_unavailable:
         print(f"[{self.tag}] note: {len(fcr_unavailable)} selected "
-              f"contrast(s) have no PRDS FCR interval and "
+              "contrast(s) have no PRDS FCR interval and "
               f"{len(fcr_by_unavailable)} have no arbitrary-dependence "
-              f"FCR interval (too few paired seeds or a degenerate "
-              f"bootstrap); their ordinary CI is not selection-adjusted")
+              "FCR interval (too few paired seeds or a degenerate "
+              "bootstrap); their ordinary CI is not selection-adjusted")
     if fcr_sensitive:
         names = ", ".join(
             f"{r['hypothesis']}/{r['rule']} ({r['metric']})"
             for r in fcr_sensitive)
         print(f"[{self.tag}] WARNING: {len(fcr_sensitive)}/"
               f"{len(supporting)} supported contrast(s) do NOT keep "
-              f"their interval decision after false-coverage-rate "
+              "their interval decision after false-coverage-rate "
               f"adjustment for the BH-selected set ({names}): their "
-              f"ordinary 95% CI is conditional on selection; report "
-              f"them as selection-sensitive, not as robust effects")
+              "ordinary 95% CI is conditional on selection; report "
+              "them as selection-sensitive, not as robust effects")
     if fcr_by_sensitive:
         names = ", ".join(
             f"{r['hypothesis']}/{r['rule']} ({r['metric']})"
             for r in fcr_by_sensitive)
         print(f"[{self.tag}] WARNING: {len(fcr_by_sensitive)}/"
               f"{len(supporting)} supported contrast(s) lose the "
-              f"interval decision under the arbitrary-dependence FCR "
+              "interval decision under the arbitrary-dependence FCR "
               f"variant ({names}); the selected-set interval needs the "
-              f"PRDS premise to clear zero")
+              "PRDS premise to clear zero")
     registered = list(self.hypotheses)
     covered = sorted({r["hypothesis"] for r in self.rows})
     uncovered = [h for h in registered if h not in covered]
@@ -1223,15 +1224,15 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
         hit = len([h for h in registered if h in covered])
         print(f"[{self.tag}] pre-registration coverage: {hit}/"
               f"{len(registered)} registered hypotheses have at least "
-              f"one contrast in this family")
+              "one contrast in this family")
     if uncovered:
         print(f"[{self.tag}] WARNING: pre-registered hypothesis(es) "
               f"{', '.join(uncovered)} have NO contrast in this family; "
-              f"their pre-registered decision cannot be evaluated")
+              "their pre-registered decision cannot be evaluated")
     if unknown:
         print(f"[{self.tag}] WARNING: contrast row(s) cite unknown "
               f"hypothesis id(s) {', '.join(unknown)} (not in the "
-              f"hashed registry)")
+              "hashed registry)")
     if misplaced:
         for h in misplaced:
             print(f"[{self.tag}] WARNING: hypothesis {h} is registered "

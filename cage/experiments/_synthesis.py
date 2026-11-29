@@ -156,7 +156,7 @@ def _counterfactual_companion(out_dir, tag, by_arm, lengths=None,
     }
     _write_json(out_dir / f"{tag}_counterfactual.json", payload)
     print(f"\n[{tag}] counterfactual retrieval probes (data-level minimal "
-          f"edits; means over training seeds, outside the FDR family):")
+          "edits; means over training seeds, outside the FDR family):")
     print(f"{'arm':>22} {'clean_acc':>11} {'value_cf_acc':>13} "
           f"{'value_follow':>13} {'distractor_acc':>15} "
           f"{'relocation_acc':>15}")
@@ -264,7 +264,7 @@ def _factorial_main_effect(cells, metric, factor):
                 for s in used for c in spec["off"]]
     ci["arms"] = {"a": _mean_std(on_vals), "b": _mean_std(off_vals)}
     ci["arms_note"] = (f"pooled {factor}-on vs {factor}-off cells on the "
-                       f"paired seeds")
+                       "paired seeds")
     ci["baseline_mean"] = ci["arms"]["b"]["mean"]
     ci["diffs"] = list(diffs)
     ci["curve_invalid_seeds"] = _curve_invalid_seeds_for(
@@ -285,7 +285,7 @@ def _factorial_main_effect(cells, metric, factor):
                 or len(clean_right) != len(cells[right]):
             audit["mismatches"].append(
                 f"{left} vs {right}: run(s) without a usable training "
-                f"seed cannot be paired")
+                "seed cannot be paired")
             audit["controlled"] = False
         mismatches.extend(audit.get("mismatches", []))
         factors.update(audit.get("varying_factors", {}))
@@ -299,7 +299,7 @@ def _factorial_main_effect(cells, metric, factor):
         elif spec["model_key"] not in (audit.get("varying_factors") or {}):
             mismatches.append(
                 f"{left} vs {right}: no audited {spec['model_key']} "
-                f"difference between the cells")
+                "difference between the cells")
     seed_sets = {c: frozenset(by_cell[c]) for c in required}
     if len(set(seed_sets.values())) != 1:
         mismatches.append(
@@ -458,7 +458,7 @@ def _grid_level_main_effect(metric, level_cells, baseline_cells):
         if diff_keys and diff_keys != {"norm"}:
             mismatches.append(
                 f"norm level pair varies {sorted(diff_keys)} rather than "
-                f"only the norm factor")
+                "only the norm factor")
         elif not diff_keys and "norm" not in (
                 audit.get("varying_factors") or {}):
             mismatches.append(
@@ -570,7 +570,7 @@ def _fmt_ci(ci) -> str:
         verdict = "CI excludes 0"
     elif math.isfinite(mde) and abs(ci["mean"]) < mde:
         verdict = (f"inconclusive: |effect| < MDE80={mde:.4f} "
-                   f"(design cannot resolve it)")
+                   "(design cannot resolve it)")
     else:
         verdict = "CI includes 0"
     return (f"{ci['mean']:+.4f} [{ci['lo']:+.4f}, {ci['hi']:+.4f}] "
@@ -1043,7 +1043,7 @@ def _project_evidence_synthesis(out_dir, tags=("e1", "e2", "e3"),
                 rows.append(copied)
     if not rows:
         print(f"[project] no usable contrast rows in {root}; nothing to "
-              f"synthesize")
+              "synthesize")
         return None
     p_values = []
     testable_indices = []
@@ -1163,43 +1163,43 @@ def _project_evidence_synthesis(out_dir, tags=("e1", "e2", "e3"),
                  "erased."),
     }
     _write_json(root / "project_evidence.json", payload)
-    print(f"\n[project] cross-experiment evidence synthesis "
+    print("\n[project] cross-experiment evidence synthesis "
           f"(q={q:g}, tags={','.join(str(tag) for tag in tags)}): "
           f"{len(family_supporting)}/{len(testable_indices)} testable "
-          f"within-family row(s) support a pre-registered decision; "
+          "within-family row(s) support a pre-registered decision; "
           f"{len(project_supporting)} survive the pooled BH family, "
           f"{len(lost)} are project-level uncertain; "
           f"{len(claim_level)}/{len(hypothesis_payload)} hypothesis(es) "
-          f"reach claim-level support with complete registered-metric "
-          f"coverage "
+          "reach claim-level support with complete registered-metric "
+          "coverage "
           f"({len(claim_level_directional)} under the registered-direction "
-          f"one-sided conjunction)")
+          "one-sided conjunction)")
     if directional_only:
         print(f"[project] note: {len(directional_only)} hypothesis(es) "
               f"({', '.join(directional_only)}) reach claim-level support "
-              f"under their registered one-sided alternatives but not under "
-              f"the two-sided conjunction that froze the family; report them "
-              f"as directionally supported, not as family-null")
+              "under their registered one-sided alternatives but not under "
+              "the two-sided conjunction that froze the family; report them "
+              "as directionally supported, not as family-null")
     if invalid_sources:
-        print(f"[project] WARNING: source family(ies) "
+        print("[project] WARNING: source family(ies) "
               f"{', '.join(invalid_sources)} are unusable and were excluded "
-              f"from the pooled ledger")
+              "from the pooled ledger")
     if q_mismatches:
-        print(f"[project] WARNING: source family(ies) "
+        print("[project] WARNING: source family(ies) "
               f"{', '.join(q_mismatches)} were finalized at a different q "
               f"than the requested project q={q:g}; the pooled p-values are "
               f"recomputed at q={q:g}, but source-family support flags are "
-              f"not directly comparable")
+              "not directly comparable")
     if mixed_source_q:
-        print(f"[project] WARNING: sources were finalized at mixed q levels "
+        print("[project] WARNING: sources were finalized at mixed q levels "
               f"({', '.join(sorted(valid_source_q))}); the project ledger "
-              f"records this instead of treating the families as one "
-              f"pre-specified family")
+              "records this instead of treating the families as one "
+              "pre-specified family")
     if registry_incomplete:
         print(f"[project] WARNING: {len(registry_incomplete)} "
-              f"hypothesis(es) have missing registered decision metrics: "
+              "hypothesis(es) have missing registered decision metrics: "
               f"{', '.join(registry_incomplete)}; their support is partial "
-              f"on the executed rows and is not counted as claim-level")
+              "on the executed rows and is not counted as claim-level")
     if lost:
         shown = ", ".join(
             f"{row.get('experiment')}/{row.get('hypothesis')}/"
@@ -1208,12 +1208,12 @@ def _project_evidence_synthesis(out_dir, tags=("e1", "e2", "e3"),
             shown += f", ... (+{len(lost) - 5})"
         print(f"[project] WARNING: {len(lost)} within-family claim(s) do "
               f"not survive the pooled BH family ({shown}): report them as "
-              f"project-level uncertain rather than portable discoveries")
+              "project-level uncertain rather than portable discoveries")
     if model_sensitive:
         print(f"[project] WARNING: {len(model_sensitive)} project-level "
-              f"claim(s) fail at least one dependence-robust companion "
-              f"(BY/Holm); the pooled family reuses seeds and streams, so "
-              f"their support is multiplicity-model sensitive")
+              "claim(s) fail at least one dependence-robust companion "
+              "(BY/Holm); the pooled family reuses seeds and streams, so "
+              "their support is multiplicity-model sensitive")
     return payload
 
 
@@ -1401,7 +1401,7 @@ def _selection_reliability(rows, metric="val_accuracy_mean",
         n = _positive_integer(row.get(n_key))
         if (_finite(std) and float(std) >= 0.0
                 and n is not None and n >= 2):
-            return float(std) / math.sqrt(float(n))
+            return float(std) / math.sqrt(max(float(n), 0.0))
         return float("nan")
 
     se_best, se_second = _se(r_best), _se(r_second)
@@ -1532,15 +1532,15 @@ def _selection_warn(label, selection) -> str:
         at = [k for k, v in axes.items() if v]
         suffix = f" ({', '.join(at)})" if at else ""
         reasons.append(f"optimum at grid boundary{suffix} - range may "
-                       f"exclude it")
+                       "exclude it")
     if selection.get("within_noise"):
         reasons.append(f"margin {selection['margin']:.4f} < "
                        f"seed-gap SE {selection['margin_se']:.4f}")
     if selection.get("diverged_runs_best"):
         reasons.append(f"{selection['diverged_runs_best']} diverged runs in "
-                       f"winning row (statistic over survivors only)")
+                       "winning row (statistic over survivors only)")
     if selection.get("curve_invalid_best"):
         reasons.append(f"{selection['curve_invalid_best']} curve-invalid "
-                       f"runs in winning row (underfit/broken, not the "
-                       f"baseline)")
+                       "runs in winning row (underfit/broken, not the "
+                       "baseline)")
     return f"WARN {label}: selection not resolved ({'; '.join(reasons)})"

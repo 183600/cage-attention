@@ -182,7 +182,7 @@ _PRIMARY_CONTRASTS = (
         "kind": "one_factor",
         "claim": "C1",
         "text": "the calibrated gate keeps its behaviour when the position "
-                "information that the global log(T) normalisation mixes into "
+                "information that the global log(max(T, 1e-300)) normalisation mixes into "
                 "it is removed (the position-neutral arm is not materially "
                 "worse than the registered arm; a one-sided "
                 "non-inferiority test, not a superiority claim)",
@@ -301,7 +301,7 @@ def _analysis_plan_audit(legs=None, claims=None):
         if entry is None:
             issues.append(
                 f"{lid}: hypothesis {hypothesis!r} is not in the registered "
-                f"hypothesis registry")
+                "hypothesis registry")
             continue
         if entry.get("experiment") != experiment:
             issues.append(
@@ -318,7 +318,7 @@ def _analysis_plan_audit(legs=None, claims=None):
         if metric not in directions and metric not in null_tests:
             issues.append(
                 f"{lid}: metric {metric!r} has neither a registered "
-                f"direction nor a registered null-prediction test under "
+                "direction nor a registered null-prediction test under "
                 f"{hypothesis!r}")
         rule = leg.get("rule")
         if not isinstance(rule, str) or not rule.strip():
@@ -337,11 +337,11 @@ def _analysis_plan_audit(legs=None, claims=None):
             labels = list(arms)
             if not labels:
                 issues.append(f"{lid}: a contrast with no arms adjudicates "
-                              f"nothing")
+                              "nothing")
             elif any(not isinstance(label, str) or not label.strip()
                      for label in labels):
                 issues.append(f"{lid}: every arm label must be a non-empty "
-                              f"string")
+                              "string")
             elif len(set(labels)) != len(labels):
                 issues.append(f"{lid}: the same arm is listed twice")
             elif kind in _PRIMARY_CONTRAST_ARITY and \
@@ -370,12 +370,12 @@ def _analysis_plan_audit(legs=None, claims=None):
             continue
         if not claim_legs:
             issues.append(f"{cid}: a study claim without legs adjudicates "
-                          f"nothing")
+                          "nothing")
         for leg_id in claim_legs:
             if leg_id not in leg_ids:
                 issues.append(
                     f"{cid}: leg {leg_id!r} is not a registered primary "
-                    f"contrast")
+                    "contrast")
             elif leg_id in used_legs:
                 issues.append(
                     f"{cid}: leg {leg_id!r} is already used by another claim")
@@ -388,7 +388,7 @@ def _analysis_plan_audit(legs=None, claims=None):
         if isinstance(lid, str) and lid not in used_legs:
             issues.append(
                 f"{lid}: primary contrast belongs to no study claim, so it "
-                f"would enter the pooled family without a claim to support")
+                "would enter the pooled family without a claim to support")
     return {
         "ok": not issues,
         "issues": issues,
@@ -595,8 +595,8 @@ def _publish_analysis_plan(settings, out_dir) -> dict:
     if path.exists() and not path.is_file():
         raise DesignPlanError(
             f"the existing analysis-plan path {path} is not a regular file, "
-            f"so it cannot be verified or replaced; restore the registered "
-            f"plan or use a fresh --out directory")
+            "so it cannot be verified or replaced; restore the registered "
+            "plan or use a fresh --out directory")
     old = None
     if path.exists():
         try:
@@ -619,12 +619,12 @@ def _publish_analysis_plan(settings, out_dir) -> dict:
                 "plan or use a fresh --out directory")
         if old_hash != new_hash:
             raise DesignPlanError(
-                f"refusing to revise the registered analysis plan "
+                "refusing to revise the registered analysis plan "
                 f"{old_hash} -> {new_hash} after outcome rows exist; "
-                f"changing the confirmatory contrasts, their multiplicity "
-                f"level, the claim floor or the planned seed count after the "
-                f"data were seen is a post-hoc redesign, so use a fresh "
-                f"--out directory and report it as a separate study")
+                "changing the confirmatory contrasts, their multiplicity "
+                "level, the claim floor or the planned seed count after the "
+                "data were seen is a post-hoc redesign, so use a fresh "
+                "--out directory and report it as a separate study")
     if path.exists() and old_hash is not None and old_hash != new_hash:
         payload["supersedes_analysis_plan_sha256"] = old_hash
         _record_analysis_plan_event(settings, out_dir, "amended", new_hash,
@@ -1078,15 +1078,15 @@ def _study_level_adjudication(out_dir, q: float = 0.05) -> dict:
             f"study families not present: {', '.join(missing_experiments)}")
     if invalid_sources:
         deviations.append(
-            f"study families present but unusable: "
+            "study families present but unusable: "
             f"{', '.join(invalid_sources)}")
     if missing_legs:
         deviations.append(
-            f"registered primary contrasts without a row: "
+            "registered primary contrasts without a row: "
             f"{', '.join(missing_legs)}")
     if ambiguous_legs:
         deviations.append(
-            f"registered primary contrasts matched by more than one row: "
+            "registered primary contrasts matched by more than one row: "
             f"{', '.join(ambiguous_legs)}")
     if plan_state.get("present") and plan_state.get("matches_registry") \
             is False:
@@ -1180,22 +1180,41 @@ def _study_level_adjudication(out_dir, q: float = 0.05) -> dict:
           f"{payload['n_claims_not_adjudicable']} not adjudicable; study "
           f"status: {study_status}")
     if missing_experiments:
-        print(f"[study] WARNING: study famil(y/ies) "
+        print("[study] WARNING: study famil(y/ies) "
               f"{', '.join(missing_experiments)} are missing; the study is "
-              f"INCOMPLETE and must not be reported as a whole-study result")
+              "INCOMPLETE and must not be reported as a whole-study result")
     if deviations:
         print(f"[study] WARNING: {len(deviations)} deviation(s) from the "
               f"registered analysis plan: {'; '.join(deviations)}")
     if payload["n_family_inflated_legs"]:
         print(f"[study] WARNING: {payload['n_family_inflated_legs']} "
-              f"primary contrast(s) are supported inside their own family "
-              f"but not inside the pooled study family "
+              "primary contrast(s) are supported inside their own family "
+              "but not inside the pooled study family "
               f"({', '.join(payload['family_inflated_legs'])}); report them "
-              f"as study-level uncertain")
+              "as study-level uncertain")
     if payload["family_inflated_claims"]:
         print(f"[study] WARNING: {len(payload['family_inflated_claims'])} "
               f"claim(s) ({', '.join(payload['family_inflated_claims'])}) "
-              f"are supported inside their own families but not inside the "
-              f"pooled study family; the study-level reading of these "
+              "are supported inside their own families but not inside the "
+              "pooled study family; the study-level reading of these "
               f"claims is '{study_status_pooled}'")
     return payload
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

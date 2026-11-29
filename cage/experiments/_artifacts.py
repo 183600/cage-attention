@@ -41,8 +41,8 @@ def _print_conf_by_error_type(named_runs, title="[e1]"):
     architecture fix will remove.
     """
     print(f"\n{title} mean answer confidence inside each error bucket "
-          f"(high = confident blind spot; low = ambiguous sample); 'n/a' "
-          f"where the bucket is empty:")
+          "(high = confident blind spot; low = ambiguous sample); 'n/a' "
+          "where the bucket is empty:")
     width = max(16, max(len(t) for t in _ERROR_TYPES) + 1)
     print(f"{'arm':>{width}}" + "".join(f"{t:>{width}}" for t in _ERROR_TYPES))
     for item in _materialize_runs(named_runs):
@@ -75,8 +75,8 @@ def _print_structural_decomposition(named_runs, title="[e1]"):
     repeat-only / both shares so one source cannot hide behind the other.
     """
     print(f"\n{title} hard-structural decomposition (share of errors; "
-          f"disjoint components of the unchanged ``hard_structural`` "
-          f"bucket):")
+          "disjoint components of the unchanged ``hard_structural`` "
+          "bucket):")
     print(f"{'arm':>23} {'naive_only':>12} {'repeat_only':>12} "
           f"{'both':>12}")
     for item in _materialize_runs(named_runs):
@@ -115,25 +115,25 @@ def _announce(hyp_ids):
                     terms.append(f"{k} <= -{v:g}")
                 else:
                     terms.append(f"|{k}| >= {v:g} (undirected)")
-            print(f"    SESOI (smallest effect size of interest): "
+            print("    SESOI (smallest effect size of interest): "
                   f"{', '.join(terms)} - statistical significance below "
-                  f"this is reported as practically negligible, not as "
-                  f"support; a significant effect opposite to a registered "
-                  f"direction is a refutation, whatever its size")
+                  "this is reported as practically negligible, not as "
+                  "support; a significant effect opposite to a registered "
+                  "direction is a refutation, whatever its size")
         for k in sorted(equiv):
             if k not in sesoi:
                 continue
             if equiv[k] == "noninferior":
-                print(f"    non-inferiority bound (one-sided null "
+                print("    non-inferiority bound (one-sided null "
                       f"prediction, bootstrap): {k} >= -{sesoi[k]:g} - "
-                      f"supported only when the 95% CI's lower bound lies "
-                      f"above the negative bound; a CI entirely below it is "
-                      f"a refutation, not an inconclusive result")
+                      "supported only when the 95% CI's lower bound lies "
+                      "above the negative bound; a CI entirely below it is "
+                      "a refutation, not an inconclusive result")
             else:
-                print(f"    equivalence bound (null prediction, bootstrap "
+                print("    equivalence bound (null prediction, bootstrap "
                       f"TOST): |{k}| <= {sesoi[k]:g} - supported only when "
-                      f"the 95% CI of the effect lies inside this bound; a "
-                      f"CI that merely includes 0 is not enough")
+                      "the 95% CI of the effect lies inside this bound; a "
+                      "CI that merely includes 0 is not enough")
 
 
 def _run_event(settings: Settings, experiment: str, event: str, **details) -> None:
@@ -179,7 +179,7 @@ def _run_event(settings: Settings, experiment: str, event: str, **details) -> No
                 import logging as _logging; _logging.warning("Suppressed exception in _artifacts.py:178", exc_info=True)
         _register_artifact(path)
     except Exception as e:  # noqa: BLE001 - tracking must not kill a run
-        print(f"[runner] WARNING: could not write run_index event "
+        print("[runner] WARNING: could not write run_index event "
               f"{event}: {e}")
 
 
@@ -213,8 +213,8 @@ def _validate_result_record(record) -> None:
     if missing:
         raise TrackingError(
             f"result record is missing provenance {missing}; stamp it with "
-            f"**_run_context(settings) or **_stamp(settings) so it can be "
-            f"joined to its manifest")
+            "**_run_context(settings) or **_stamp(settings) so it can be "
+            "joined to its manifest")
     try:
         json.dumps(record, ensure_ascii=False, sort_keys=True)
     except (TypeError, ValueError) as exc:
@@ -518,9 +518,9 @@ def _assert_append_target_intact(path) -> None:
         if problem is not None:
             raise TrackingError(
                 f"refusing to append to {path}: {problem}; the previous "
-                f"writer may have crashed mid-record, and appending would "
-                f"splice a new row onto a torn line. Restore the file or "
-                f"rebuild the results directory deliberately")
+                "writer may have crashed mid-record, and appending would "
+                "splice a new row onto a torn line. Restore the file or "
+                "rebuild the results directory deliberately")
     root = _find_artifact_root(path)
     if root is None:
         return
@@ -529,7 +529,7 @@ def _assert_append_target_intact(path) -> None:
         raise TrackingError(
             f"refusing to append to {path}: the previous artifact index in "
             f"{root} is unreadable ({error}); the cumulative chain of "
-            f"custody cannot be checked")
+            "custody cannot be checked")
     try:
         relative = path.resolve().relative_to(root.resolve()).as_posix()
     except ValueError:
@@ -541,9 +541,9 @@ def _assert_append_target_intact(path) -> None:
         raise TrackingError(
             f"refusing to recreate {path}: the artifact index certifies it "
             f"({entry['bytes']} bytes, {entry['sha256'][:12]}) but the file "
-            f"is missing; restore it or rebuild the results directory "
-            f"deliberately instead of letting a new run overwrite the "
-            f"missing history")
+            "is missing; restore it or rebuild the results directory "
+            "deliberately instead of letting a new run overwrite the "
+            "missing history")
     try:
         data = path.read_bytes()
     except OSError as exc:
@@ -557,7 +557,7 @@ def _assert_append_target_intact(path) -> None:
             f"({len(data)} bytes, {digest[:12]}) does not match the "
             f"certified entry ({entry['bytes']} bytes, "
             f"{entry['sha256'][:12]}); re-run ``--verify-artifacts`` and "
-            f"restore the file instead of extending a tampered history")
+            "restore the file instead of extending a tampered history")
 
 
 def _write_artifact_index(out_dir: pathlib.Path, settings: Settings,
@@ -652,14 +652,14 @@ def _verify_artifacts(out_dir) -> int:
     # still be verified, but it no longer certifies the whole results
     # directory, so failing closed is the only honest verdict.
     if payload.get("previous_index_error") is not None:
-        print(f"[verify] FAILED: artifact history is incomplete: "
+        print("[verify] FAILED: artifact history is incomplete: "
               f"{payload.get('previous_index_error')}")
         return 1
     failures = []
     seen = set()
     for entry in artifacts:
         if not isinstance(entry, dict):
-            failures.append(f"<malformed entry>: not an object")
+            failures.append("<malformed entry>: not an object")
             continue
         name = entry.get("file")
         if not isinstance(name, str) or not name:
@@ -742,7 +742,7 @@ def _read_jsonl_objects(path: pathlib.Path):
                 continue
             if not isinstance(row, Mapping):
                 rows.append((line_number, None,
-                             f"row is not a JSON object "
+                             "row is not a JSON object "
                              f"({type(row).__name__})"))
                 continue
             rows.append((line_number, row, None))
@@ -807,12 +807,12 @@ def _verify_runs(out_dir) -> int:
         if not isinstance(run_id, str) or not run_id:
             problems.append(
                 f"run_index.jsonl:{line_number}: run_id must be a non-empty "
-                f"string")
+                "string")
             continue
         if not isinstance(event, str) or not event:
             problems.append(
                 f"run_index.jsonl:{line_number}: event must be a non-empty "
-                f"string")
+                "string")
             continue
         events_by_run.setdefault(run_id, []).append(
             (line_number, event, row))
@@ -835,7 +835,7 @@ def _verify_runs(out_dir) -> int:
             first = started[0][0] if started else events[0][0]
             problems.append(
                 f"run {run_id}: started at run_index.jsonl:{first} but has "
-                f"no completed/aborted/failed terminal event")
+                "no completed/aborted/failed terminal event")
             continue
         if started and terminals[0][0] < started[0][0]:
             problems.append(
@@ -855,7 +855,7 @@ def _verify_runs(out_dir) -> int:
             problems.append(
                 f"run {run_id}: {event} at run_index.jsonl:{line_number}"
                 f"{detail}; a non-completed invocation cannot be cited as "
-                f"evidence")
+                "evidence")
 
     if not completed_runs:
         problems.append("run_index.jsonl contains no completed run")
@@ -881,7 +881,7 @@ def _verify_runs(out_dir) -> int:
             if "compatible" not in row:
                 problems.append(
                     f"{where}: missing compatible verdict; a history row "
-                    f"must state true, false or null explicitly")
+                    "must state true, false or null explicitly")
                 continue
             compatible = row["compatible"]
             if compatible is not None and not isinstance(compatible, bool):
@@ -903,7 +903,7 @@ def _verify_runs(out_dir) -> int:
             if malformed:
                 problems.append(
                     f"{where}: every difference must be an object with "
-                    f"severity critical or advisory")
+                    "severity critical or advisory")
                 continue
             if compatible is False:
                 reason = row.get("reason") or "critical environment drift"
@@ -913,7 +913,7 @@ def _verify_runs(out_dir) -> int:
             elif compatible is None and differences:
                 problems.append(
                     f"{where}: a first-run null verdict cannot carry "
-                    f"environment differences")
+                    "environment differences")
             elif compatible is True and critical:
                 fields = ", ".join(
                     str(difference.get("field")) for difference in critical)
@@ -935,14 +935,14 @@ def _verify_runs(out_dir) -> int:
             payload = json.loads(index_path.read_text(encoding="utf-8"))
         except (OSError, UnicodeError, ValueError, TypeError) as exc:
             problems.append(
-                f"artifact_index.json: unreadable "
+                "artifact_index.json: unreadable "
                 f"({type(exc).__name__}: {exc})")
         else:
             if not isinstance(payload, Mapping):
                 problems.append("artifact_index.json: not a JSON object")
             elif payload.get("completed") is not True:
                 problems.append(
-                    f"artifact_index.json: last run "
+                    "artifact_index.json: last run "
                     f"{payload.get('run_id')} is marked "
                     f"completed={payload.get('completed')!r}")
             else:
@@ -956,7 +956,7 @@ def _verify_runs(out_dir) -> int:
                         and index_run not in completed_runs:
                     problems.append(
                         f"artifact_index.json: last run {index_run} has no "
-                        f"completed lifecycle event in run_index.jsonl")
+                        "completed lifecycle event in run_index.jsonl")
     else:
         warnings.append(
             "artifact_index.json is missing; artifact integrity is not "
@@ -1061,7 +1061,7 @@ def _provenance_record_errors(record) -> list[str]:
     if present and len(present) != 3:
         problems.append(
             f"incomplete full-context block: has {present} but needs "
-            f"hypotheses_sha256, config and data_fingerprints")
+            "hypotheses_sha256, config and data_fingerprints")
     elif present:
         # The full-context block is itself typed provenance: a string/list
         # where a mapping belongs cannot be silently hashed as if it were a
@@ -1310,7 +1310,7 @@ def _audit_provenance(out_dir, require_homogeneous: bool = False) -> int:
         if run_id not in anchored_runs:
             _warning(
                 f"{where}: compact row for run {run_id} has no full-context "
-                f"anchor in this directory")
+                "anchor in this directory")
 
     # ---- cross-file run consistency -----------------------------------
     for run_id, variants in sorted(run_base.items()):
@@ -1353,5 +1353,5 @@ def _audit_provenance(out_dir, require_homogeneous: bool = False) -> int:
           "setup and environment")
     if warnings:
         print(f"[provenance] note: {len(warnings)} warning(s) above; use "
-              f"--require-homogeneous to make mixed-protocol files an error")
+              "--require-homogeneous to make mixed-protocol files an error")
     return 0

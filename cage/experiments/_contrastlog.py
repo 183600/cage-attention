@@ -495,7 +495,7 @@ class ContrastLog:
             else:
                 line += f"  [SESOI={sesoi:g}]"
         if not null_test and direction is not None:
-            line += (f"  [prediction: effect "
+            line += ("  [prediction: effect "
                      f"{'>' if direction == '+' else '<'} 0]")
         dropped = ci.get("seeds_dropped") or []
         if dropped:
@@ -515,7 +515,7 @@ class ContrastLog:
                 f"{s['seed']}:{s['b']}/{s['c']}" for s in per_seed)
             sign_p = stream.get("seed_sign_test_p")
             sign_p_s = f"{sign_p:.4g}" if _finite(sign_p) else "n/a"
-            line += (f"  [finite-stream McNemar (pooled, descriptive only: "
+            line += ("  [finite-stream McNemar (pooled, descriptive only: "
                      f"repeated sealed items): b={stream['b']}, "
                      f"c={stream['c']}, p={stream['p_exact']:.4g}, "
                      f"n_items={stream['n']}; per-seed discordant b/c="
@@ -536,7 +536,7 @@ class ContrastLog:
                 f"{fold['fold_effect_max']:+.4f}], "
                 f"LOO sign flip={loo}, dominant fold share="
                 f"{fold['dominant_fold_share']:.2f}; "
-                f"per-seed fold sign flips="
+                "per-seed fold sign flips="
                 f"{fold['n_unit_fold_sign_flips']}; "
                 f"digest verified={stream.get('digest_verified')}]"
                 f"{fragile}")
@@ -554,11 +554,11 @@ class ContrastLog:
                        "the seed x item CI includes 0]"
                        if crossed.get("stream_limited") else "")
             line += (
-                f"  [seed x item bootstrap: 95% CI="
+                "  [seed x item bootstrap: 95% CI="
                 f"{_crossed_ci(crossed.get('lo'), crossed.get('hi'))} "
-                f"(seed-only "
+                "(seed-only "
                 f"{_crossed_ci(crossed.get('seed_lo'), crossed.get('seed_hi'))}"
-                f", item-only "
+                ", item-only "
                 f"{_crossed_ci(crossed.get('item_lo'), crossed.get('item_hi'))}"
                 f", seed variance share={share_s})]"
                 f"{limited}")
@@ -573,16 +573,16 @@ class ContrastLog:
             if null_test:
                 rep_note = ("inside bound" if rep.get("replicates")
                             else "NOT inside bound")
-                line += (f"  [same-size replication 95% interval="
+                line += ("  [same-size replication 95% interval="
                          f"[{rep['lo']:+.4f}, {rep['hi']:+.4f}], "
                          f"{rep_note}]")
             elif direction in ("+", "-"):
-                line += (f"  [same-size replication 95% interval="
+                line += ("  [same-size replication 95% interval="
                          f"[{rep['lo']:+.4f}, {rep['hi']:+.4f}], "
                          f"P(repeat {'>' if direction == '+' else '<'} 0)="
                          f"{rep['prob_replicates']:.2f}]")
             else:
-                line += (f"  [same-size replication 95% interval="
+                line += ("  [same-size replication 95% interval="
                          f"[{rep['lo']:+.4f}, {rep['hi']:+.4f}], "
                          f"P(same sign)={rep['prob_replicates']:.2f}]")
         flags = small_n_flags(ci)
@@ -617,8 +617,8 @@ class ContrastLog:
         if mode not in ("equivalence", "noninferior") or bound is None:
             raise ValueError(
                 f"{hyp}/{key} has no pre-registered equivalence or "
-                f"non-inferiority bound in HYPOTHESES; register it under "
-                f"'sesoi_test' first")
+                "non-inferiority bound in HYPOTHESES; register it under "
+                "'sesoi_test' first")
         ci = (noninferiority_test(diffs, bound) if mode == "noninferior"
               else equivalence_test(diffs, bound))
         # Keep the paired sample on the row: the replication companion is
@@ -642,7 +642,7 @@ class ContrastLog:
         if ci.get("test") not in ("equivalence", "noninferiority"):
             raise ValueError(
                 f"{hyp}/{metric}: print_equivalence_ci needs a CI from "
-                f"equivalence_test or noninferiority_test "
+                "equivalence_test or noninferiority_test "
                 f"(got test={ci.get('test')!r})")
         self.print(rule, hyp, metric, ci, warn=warn,
                    registry_key=registry_key)

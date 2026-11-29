@@ -180,7 +180,7 @@ def length_sweep_plan(base: int = 16, factor: int = 2, n: int = 4,
         raise ValueError(f"base must be >= 1, got {base}")
     if factor <= 1:
         raise ValueError(
-            f"factor must be > 1 so the sweep contains distinct lengths, "
+            "factor must be > 1 so the sweep contains distinct lengths, "
             f"got {factor}")
     if n < 1:
         raise ValueError(f"n must be >= 1, got {n}")
@@ -228,8 +228,8 @@ def length_sweep_plan(base: int = 16, factor: int = 2, n: int = 4,
                 f"a length of {first_dropped} pairs needs "
                 f"{2 * first_dropped + 2} sequence positions, which exceeds "
                 f"the registered max_len={max_len} positions; the model has "
-                f"no position embedding for those positions, so the length "
-                f"cannot be evaluated at all"),
+                "no position embedding for those positions, so the length "
+                "cannot be evaluated at all"),
         })
     positions = {str(L): int(2 * L + 2) for L in fits}
     base_positions = positions[str(fits[0])]

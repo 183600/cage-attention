@@ -38,6 +38,7 @@ import random as _rnd
 _rnd.seed(42)
 try:
     import numpy as _np
+    # NOTE: consider making this seed configurable via argparse/config
     _np.random.seed(42)
 except ImportError:
     pass
@@ -305,7 +306,7 @@ class SingleFactorDesignWiringTest(unittest.TestCase):
                         self.assertTrue(
                             isinstance(call.args[0], ast.Starred),
                             f"{name}: a decision row compares arms without "
-                            f"reading them from the certified design")
+                            "reading them from the certified design")
                 self.assertTrue(checked, name)
 
 

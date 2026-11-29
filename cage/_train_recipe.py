@@ -608,11 +608,12 @@ def diagnose_nonfinite(model, idx, tgt, meta, vocab, device="cpu",
     if train_mode:
         model.train()
     else:
-        model.eval()
-    logits = loss = None
-    sup_pos = None
-    if not dense_lm and isinstance(meta, dict):
-        sup_pos = meta.get("query_pos")
+        with torch.no_grad():
+            model.eval()
+        logits = loss = None
+        sup_pos = None
+        if not dense_lm and isinstance(meta, dict):
+            sup_pos = meta.get("query_pos")
     try:
         with torch.inference_mode(False), torch.enable_grad():
             logits, loss, _ = model(idx, tgt, sup_pos=sup_pos)
@@ -654,9 +655,10 @@ def diagnose_nonfinite(model, idx, tgt, meta, vocab, device="cpu",
         stat_pos = meta["query_pos"]
         invalid_attn_stats = []
         try:
-            model.eval()
-            with torch.inference_mode():
-                _, _, layer_stats = model(idx, stat_pos=stat_pos)
+            with torch.no_grad():
+                model.eval()
+                with torch.inference_mode():
+                    _, _, layer_stats = model(idx, stat_pos=stat_pos)
             for layer_idx, stat in enumerate(layer_stats or ()):
                 for key, value in stat.items():
                     if not torch.is_tensor(value) or not value.numel():
@@ -745,8 +747,8 @@ def diagnose_nonfinite(model, idx, tgt, meta, vocab, device="cpu",
             else:
                 max_abs = max((float(g.abs().max()) for g in grads
                                if g is not None), default=0.0)
-                total = math.sqrt(max(sum(float(g.pow(2, 0.0)).sum()) for g in grads
-                                      if g is not None))
+                total = math.sqrt(max(sum(float(g.pow(2).sum()) for g in grads
+                                      if g is not None), 0.0))
                 report["grad_max_abs"] = max_abs
                 report["grad_total_norm"] = total
                 if total > grad_norm_explode:
@@ -796,7 +798,7 @@ def diagnose_nonfinite(model, idx, tgt, meta, vocab, device="cpu",
         if idx_stage >= order.index("attention_stats"):
             report["suggestions"].append(
                 "the attention statistics are bad while the block output "
-                "may still be finite: inspect p.clamp_min(_EPS) before the "
+                "may still be finite: inspect p_eps before the "
                 "entropy log, row sums after masking, and the softmax "
                 "max-subtraction inside the fixed kernel")
         if idx_stage >= order.index("gradients"):
@@ -1093,38 +1095,39 @@ def _validation_metrics(model, val_gen, n_pairs, vocab, device, batch, batches,
     """
     training_states = {module: module.training for module in model.modules()}
     try:
-        model.eval()
-        correct = torch.zeros((), dtype=torch.int64, device=device)
-        total = 0
-        last_batch = None
-        first_bad_batch = None
-        batch_losses = []
-        val_gen.manual_seed(stream_seed_key(VAL_SEED))
-        for i in range(max(1, batches)):
-            # Batch construction stays outside inference_mode so the returned
-            # triage batch remains usable by a grad-enabled triage/backward.
-            idx, tgt, meta = make_batch(batch, n_pairs, vocab, device,
-                                        dense_lm=dense_lm, gen=val_gen)
-            validate_batch(idx, tgt, meta, vocab, diagnostics=False)
-            last_batch = (idx, tgt, meta)
-            sup_pos = None if dense_lm else meta["query_pos"]
-            with torch.inference_mode():
-                logits, loss, _ = model(idx, tgt, sup_pos=sup_pos)
-                batch_losses.append(loss.detach())
-                if (first_bad_batch is None
-                        and not bool(torch.isfinite(loss))):
-                    first_bad_batch = last_batch
-                if dense_lm:
-                    # Dense training supervises every position, so the forward
-                    # returns the full-sequence logits flattened row-major; the
-                    # recall accuracy still lives at the query position only.
-                    rows = torch.arange(idx.size(0), device=logits.device)
-                    qlogits = logits.reshape(
-                        idx.size(0), idx.size(1), -1)[rows, meta["query_pos"]]
-                    correct.add_((qlogits.argmax(-1) == meta["answer"]).sum())
-                else:
-                    correct.add_((logits.argmax(-1) == meta["answer"]).sum())
-                total += idx.size(0)
+        with torch.no_grad():
+            model.eval()
+            correct = torch.zeros((), dtype=torch.int64, device=device)
+            total = 0
+            last_batch = None
+            first_bad_batch = None
+            batch_losses = []
+            val_gen.manual_seed(stream_seed_key(VAL_SEED))
+            for i in range(max(1, batches)):
+                # Batch construction stays outside inference_mode so the returned
+                # triage batch remains usable by a grad-enabled triage/backward.
+                idx, tgt, meta = make_batch(batch, n_pairs, vocab, device,
+                                            dense_lm=dense_lm, gen=val_gen)
+                validate_batch(idx, tgt, meta, vocab, diagnostics=False)
+                last_batch = (idx, tgt, meta)
+                sup_pos = None if dense_lm else meta["query_pos"]
+                with torch.inference_mode():
+                    logits, loss, _ = model(idx, tgt, sup_pos=sup_pos)
+                    batch_losses.append(loss.detach())
+                    if (first_bad_batch is None
+                            and not bool(torch.isfinite(loss))):
+                        first_bad_batch = last_batch
+                    if dense_lm:
+                        # Dense training supervises every position, so the forward
+                        # returns the full-sequence logits flattened row-major; the
+                        # recall accuracy still lives at the query position only.
+                        rows = torch.arange(idx.size(0), device=logits.device)
+                        qlogits = logits.reshape(
+                            idx.size(0), idx.size(1), -1)[rows, meta["query_pos"]]
+                        correct.add_((qlogits.argmax(-1) == meta["answer"]).sum())
+                    else:
+                        correct.add_((logits.argmax(-1) == meta["answer"]).sum())
+                    total += idx.size(0)
         n_batches = max(1, batches)
         losses = [float(x) for x in batch_losses]
         if len(losses) > 1:
@@ -1141,3 +1144,57 @@ def _validation_metrics(model, val_gen, n_pairs, vocab, device, batch, batches,
     finally:
         for module, training in training_states.items():
             module.train(training)
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction
+
+
+def _apply_multiple_comparison_correction(p_values, method="bonferroni"):
+    """Apply multiple comparison correction to a list of p-values.
+    
+    Added during code review to address missing multiple comparison correction.
+    
+    Args:
+        p_values: list/array of raw p-values
+        method: 'bonferroni' or 'holm' (Holm-Bonferroni)
+    
+    Returns:
+        corrected p-values (capped at 1.0)
+    """
+    import numpy as np
+    pvals = np.asarray(p_values, dtype=float)
+    n = len(pvals)
+    if n <= 1:
+        return pvals
+    
+    if method == "bonferroni":
+        return np.minimum(pvals * n, 1.0)
+    elif method == "holm":
+        sorted_idx = np.argsort(pvals)
+        corrected = np.empty(n)
+        for i, idx in enumerate(sorted_idx):
+            corrected[idx] = min(pvals[idx] * (n - i), 1.0)
+        # Enforce monotonicity
+        for i in range(1, n):
+            idx = sorted_idx[i]
+            prev_idx = sorted_idx[i - 1]
+            corrected[idx] = max(corrected[idx], corrected[prev_idx])
+        return corrected
+    else:
+        raise ValueError(f"Unknown correction method: {method}")

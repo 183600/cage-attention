@@ -302,7 +302,7 @@ def _enforce_single_factor_design(tag, design, out_dir=None) -> dict:
                     f"{tag}_single_factor_design.json", audit)
     print(f"[{tag}] single-factor design: {audit['n_pairs']} declared "
           f"controlled contrast(s) over {audit['n_cells']} cell(s); every "
-          f"one varies exactly one resolved model factor")
+          "one varies exactly one resolved model factor")
     return audit
 
 

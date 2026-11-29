@@ -480,7 +480,7 @@ def _record_environment_history(out_dir, context: Mapping) -> dict:
         drift = {
             "compatible": False,
             "identical": False,
-            "reason": f"previous environment record is unreadable: "
+            "reason": "previous environment record is unreadable: "
                       f"{previous_error}",
             "differences": [], "critical_differences": [],
             "advisory_differences": [],
@@ -568,7 +568,7 @@ def _check_environment(out_dir) -> int:
         candidates.extend(sorted(root.glob("*_manifest.json")))
     if not candidates:
         print(f"[env-check] no environment.json or run manifest under {root}; "
-              f"nothing to check")
+              "nothing to check")
         return 2
     path = candidates[0]
     recorded, payload, error = _read_environment_file(path)
@@ -585,7 +585,7 @@ def _check_environment(out_dir) -> int:
             Settings(device=device, deterministic=deterministic),
             git_dirty=None)
     except Exception as exc:  # noqa: BLE001 - a bad record is a check error
-        print(f"[env-check] cannot build the current environment record: "
+        print("[env-check] cannot build the current environment record: "
               f"{type(exc).__name__}: {exc}")
         return 2
     drift = _environment_drift(recorded, current)
@@ -849,13 +849,13 @@ def _check_source(out_dir) -> int:
                     checked += 1
                     problems.append(
                         f"{where}: code-provenance record has no "
-                        f"source_tree_sha256")
+                        "source_tree_sha256")
                 continue
             checked += 1
             if nested_declares and "source_tree_sha256" not in provenance:
                 problems.append(
                     f"{where}: nested provenance has no "
-                    f"source_tree_sha256")
+                    "source_tree_sha256")
             valid = []
             for value in values:
                 if not _is_short_sha(value):
@@ -881,7 +881,7 @@ def _check_source(out_dir) -> int:
     print(f"[source-check] current source_tree_sha256={current} "
           f"git_sha={git_sha} dirty={git_dirty}")
     if not checked and not problems:
-        print(f"[source-check] no archived code-provenance records under "
+        print("[source-check] no archived code-provenance records under "
               f"{root}")
         return 2
     print(f"[source-check] scanned {checked} code-provenance record(s) "
@@ -1106,9 +1106,9 @@ def _verdict_provenance_note(verdict: dict, settings: Settings) -> str | None:
     current = _protocol_sha256(_run_context(settings))
     if stored != current:
         return (f"baselines verdict protocol {stored} != current {current}; "
-                f"it was produced under a different config/data protocol, so "
-                f"its HB marks do not describe this run - re-run "
-                f"`--only baselines`")
+                "it was produced under a different config/data protocol, so "
+                "its HB marks do not describe this run - re-run "
+                "`--only baselines`")
     stored_source = verdict.get("source_tree_sha256")
     current_source = _source_tree_sha256()
     if stored_source is None:
@@ -1118,8 +1118,8 @@ def _verdict_provenance_note(verdict: dict, settings: Settings) -> str | None:
     if stored_source != current_source:
         return (f"baselines verdict source {stored_source} != current "
                 f"{current_source}; it was produced by older gate code, so "
-                f"its HB marks do not certify this run - re-run "
-                f"`--only baselines`")
+                "its HB marks do not certify this run - re-run "
+                "`--only baselines`")
     return None
 
 
@@ -1168,11 +1168,11 @@ def _replay_settings(config) -> Settings:
     if unknown:
         raise ReplayManifestError(
             f"manifest config has unknown field(s) {unknown}; this checkout's "
-            f"Settings schema is different")
+            "Settings schema is different")
     if missing:
         raise ReplayManifestError(
             f"manifest config is missing field(s) {missing}; a partial "
-            f"manifest cannot define the frozen recipe")
+            "manifest cannot define the frozen recipe")
     try:
         return Settings(**dict(config))
     except (TypeError, ValueError) as exc:
@@ -1242,8 +1242,8 @@ def _load_replay_manifest(path, *, allow_environment_drift=False):
         raise ReplayManifestError(
             f"manifest was produced by source {recorded_source}, current "
             f"source is {context['source_tree_sha256']}; replaying it would "
-            f"not reproduce the recorded code - check out the recorded "
-            f"revision or rebuild the manifest")
+            "not reproduce the recorded code - check out the recorded "
+            "revision or rebuild the manifest")
     recorded_hypotheses = manifest.get("hypotheses_sha256")
     if not _is_short_sha(recorded_hypotheses):
         raise ReplayManifestError("manifest has no valid hypotheses_sha256")
@@ -1251,7 +1251,7 @@ def _load_replay_manifest(path, *, allow_environment_drift=False):
         raise ReplayManifestError(
             f"manifest hypothesis registry {recorded_hypotheses} != current "
             f"{context['hypotheses_sha256']}; the pre-registered decision "
-            f"rules changed")
+            "rules changed")
     recorded_fingerprints = manifest.get("data_fingerprints")
     if not isinstance(recorded_fingerprints, Mapping):
         raise ReplayManifestError(
@@ -1270,9 +1270,9 @@ def _load_replay_manifest(path, *, allow_environment_drift=False):
         fields = ", ".join(
             str(item.get("field")) for item in drift["critical_differences"])
         raise ReplayManifestError(
-            f"manifest environment is not compatible with this process "
+            "manifest environment is not compatible with this process "
             f"(critical: {fields or drift.get('reason')}); pass "
-            f"--allow-environment-drift to run a non-identical replay")
+            "--allow-environment-drift to run a non-identical replay")
     return settings, dict(manifest), drift, hashlib.sha256(raw).hexdigest()
 
 
@@ -1345,11 +1345,11 @@ def _inherit_replay_baseline_verdict(source_dir, out_dir, settings,
     if not isinstance(verdict, Mapping):
         raise BaselineVerdictError(
             f"source baselines_verdict.json at {source} is not a JSON "
-            f"object")
+            "object")
     stale = _verdict_provenance_note(dict(verdict), settings)
     if stale:
         raise BaselineVerdictError(
-            f"source baselines_verdict.json cannot certify this replay: "
+            "source baselines_verdict.json cannot certify this replay: "
             f"{stale}")
     target = pathlib.Path(out_dir) / "baselines_verdict.json"
     if target.exists():
@@ -1361,13 +1361,13 @@ def _inherit_replay_baseline_verdict(source_dir, out_dir, settings,
                 f"verdict ({exc})") from exc
         if existing != raw:
             raise BaselineVerdictError(
-                f"replay output already contains a different "
+                "replay output already contains a different "
                 f"baselines_verdict.json at {target}; choose a fresh --out "
-                f"directory")
+                "directory")
     _atomic_write_bytes(target, raw)
     _register_artifact(target)
     digest = hashlib.sha256(raw).hexdigest()
-    print(f"[runner] inherited source baseline verdict "
+    print("[runner] inherited source baseline verdict "
           f"{source} (sha256={digest[:12]})")
     return {
         "source": str(source.resolve()),
@@ -1540,7 +1540,7 @@ def _verify_replay(source_dir, replay_dir) -> int:
         return 2
     if not isinstance(replay, Mapping):
         print(f"[replay] replay provenance at {replay_path} is not a JSON "
-              f"object")
+              "object")
         return 2
     source_run = replay.get("source_run_id")
     manifest_sha = replay.get("manifest_sha256")
@@ -1577,11 +1577,11 @@ def _verify_replay(source_dir, replay_dir) -> int:
     ]
     if not digest_matches:
         problems.append(
-            f"source manifest digest does not match replay provenance "
+            "source manifest digest does not match replay provenance "
             f"(expected {manifest_sha[:12]})")
     experiment = (digest_matches or matches)[0][1].get("experiment")
     if experiment not in _REPLAY_EXPERIMENTS:
-        print(f"[replay] FAILED: source manifest names unknown experiment "
+        print("[replay] FAILED: source manifest names unknown experiment "
               f"{experiment!r}")
         return 1
 
@@ -1591,7 +1591,7 @@ def _verify_replay(source_dir, replay_dir) -> int:
             index = json.loads(index_path.read_text(encoding="utf-8"))
         except (OSError, UnicodeError, ValueError, TypeError) as exc:
             problems.append(
-                f"replay artifact_index.json is unreadable "
+                "replay artifact_index.json is unreadable "
                 f"({type(exc).__name__}: {exc})")
         else:
             if not isinstance(index, Mapping):
@@ -1599,7 +1599,7 @@ def _verify_replay(source_dir, replay_dir) -> int:
             else:
                 if index.get("completed") is not True:
                     problems.append(
-                        f"replay artifact index is marked "
+                        "replay artifact index is marked "
                         f"completed={index.get('completed')!r}")
                 if index.get("experiment") != experiment:
                     problems.append(
@@ -1639,7 +1639,7 @@ def _verify_replay(source_dir, replay_dir) -> int:
             print(f"    warning: {warning}")
         return 1
     print(f"[replay] ok: {compared} artifact(s) payload-identical after "
-          f"stripping invocation metadata")
+          "stripping invocation metadata")
     for warning in warnings:
         print(f"[replay] warning: {warning}")
     return 0

@@ -87,7 +87,7 @@ def capture_environment(root=None) -> dict:
     """
     if root is not None and pathlib.Path(root).resolve() != _default_root():
         raise ValueError(
-            f"the environment record describes this checkout "
+            "the environment record describes this checkout "
             f"({_default_root()}); it cannot be captured for {root!r}")
     return experiments._environment_record(Settings(device="cpu"),
                                            git_dirty=None)
@@ -131,7 +131,7 @@ def main(argv=None) -> int:
             current = experiments._environment_record(
                 _settings_from_record(recorded), git_dirty=None)
         except Exception as exc:  # noqa: BLE001 - a bad record is an error
-            print(f"[env-capture] cannot build the current environment "
+            print("[env-capture] cannot build the current environment "
                   f"record: {type(exc).__name__}: {exc}")
             return 2
         drift = compare_environments(recorded, current)

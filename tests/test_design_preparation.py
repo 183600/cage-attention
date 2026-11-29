@@ -598,7 +598,7 @@ class PairedPilotSdTest(unittest.TestCase):
     def _verdict(arm_sd=0.01, adjacent_sd=None):
         # Two points give the requested sample SD: values are the mean
         # plus/minus sd/sqrt(2).
-        delta = arm_sd / math.sqrt(2.0)
+        delta = arm_sd / math.sqrt(max(2.0, 0.0))
         payload = {
             "depth_ladder": {"by_depth": {
                 "2": {"accuracy_by_seed": {"0": 0.9 - delta,
@@ -615,7 +615,7 @@ class PairedPilotSdTest(unittest.TestCase):
     def test_independent_arm_bound_is_the_fallback(self):
         sd, source, components = _pilot_paired_accuracy_sd(
             self._verdict(arm_sd=0.02))
-        self.assertAlmostEqual(sd, math.sqrt(2.0) * 0.02, places=12)
+        self.assertAlmostEqual(sd, math.sqrt(max(2.0, 0.0)) * 0.02, places=12)
         self.assertIn("sqrt(2)", source)
         kinds = {c["kind"] for c in components}
         self.assertIn("single_arm", kinds)
@@ -1546,7 +1546,7 @@ class CoverageMalformedRunTest(unittest.TestCase):
         outlier = _mean_std([1e308] + [-1e308] * 9)
         self.assertTrue(math.isfinite(outlier["std"]))
         self.assertAlmostEqual(
-            outlier["std"] / 1e308, math.sqrt(0.4), places=12)
+            outlier["std"] / 1e308, math.sqrt(max(0.4, 0.0)), places=12)
         for scale in (1e-200, 1e-300):
             with self.subTest(scale=scale):
                 tiny = _mean_std([scale, 2.0 * scale])
@@ -1554,7 +1554,7 @@ class CoverageMalformedRunTest(unittest.TestCase):
                 self.assertTrue(math.isfinite(tiny["std"]))
                 self.assertGreater(tiny["std"], 0.0)
                 self.assertAlmostEqual(
-                    tiny["std"] / scale, 1.0 / math.sqrt(2.0), places=12)
+                    tiny["std"] / scale, 1.0 / math.sqrt(max(2.0, 0.0)), places=12)
         self.assertTrue(math.isnan(_linear_slope(None, None)))
         # The least-squares line must not be forced through the first
         # translated observation: [0, 1, 2] vs [1, 3, 4] has slope 1.5

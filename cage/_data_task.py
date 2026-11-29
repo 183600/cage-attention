@@ -101,7 +101,7 @@ def check_train_seed(seed) -> None:
         raise ValueError(
             f"seed {seed} is reserved for held-out evaluation "
             f"{RESERVED_EVAL_SEEDS}; training on it would fit the model on "
-            f"the validation/test data itself. Choose a different seed."
+            "the validation/test data itself. Choose a different seed."
         )
 
 
@@ -122,8 +122,8 @@ def check_eval_seed(seed, selection: bool = False) -> None:
         raise ValueError(
             f"stream seed {seed} is sealed (TEST_SEED={TEST_SEED} or "
             f"STATS_SEED={STATS_SEED}): it may be read only for the final "
-            f"reported evaluation / pre-registered gate rules / mechanism "
-            f"statistics, never for model selection. Use VAL_SEED="
+            "reported evaluation / pre-registered gate rules / mechanism "
+            "statistics, never for model selection. Use VAL_SEED="
             f"{VAL_SEED} for selection."
         )
 
@@ -163,7 +163,7 @@ def time_ordered_split(n_samples: int, train_frac: float = 0.7,
             f"n_samples must be an integer, got {n_samples!r}") from exc
     if n < 3:
         raise ValueError(
-            f"time_ordered_split needs at least 3 samples for three "
+            "time_ordered_split needs at least 3 samples for three "
             f"non-empty blocks, got {n_samples!r}")
     if n > _MAX_TORCH_INDEX:
         raise ValueError(
@@ -173,7 +173,7 @@ def time_ordered_split(n_samples: int, train_frac: float = 0.7,
         val_frac = float(val_frac)
     except (TypeError, ValueError, RuntimeError, OverflowError) as exc:
         raise ValueError(
-            f"train_frac and val_frac must be numbers in (0, 1), got "
+            "train_frac and val_frac must be numbers in (0, 1), got "
             f"{train_frac!r} and {val_frac!r}") from exc
     if not (0.0 < train_frac < 1.0):
         raise ValueError(f"train_frac must be in (0, 1), got {train_frac!r}")
@@ -181,7 +181,7 @@ def time_ordered_split(n_samples: int, train_frac: float = 0.7,
         raise ValueError(f"val_frac must be in (0, 1), got {val_frac!r}")
     if train_frac + val_frac >= 1.0:
         raise ValueError(
-            f"train_frac + val_frac must leave a test block, got "
+            "train_frac + val_frac must leave a test block, got "
             f"{train_frac!r} + {val_frac!r}")
     n_val = max(1, int(n * val_frac))
     n_test = max(1, n - int(n * (train_frac + val_frac)))
@@ -214,7 +214,7 @@ def _group_codes(groups) -> torch.Tensor:
             raise ValueError(
                 "groups must be one-dimensional (one id per sample), got "
                 f"shape {tuple(groups.shape)}; a 2-D matrix would be "
-                f"flattened into the wrong number of samples")
+                "flattened into the wrong number of samples")
         g = groups.reshape(-1)
         if g.is_complex():
             raise ValueError("group ids must not be complex")
@@ -225,7 +225,7 @@ def _group_codes(groups) -> torch.Tensor:
         iterator = iter(groups)
     except TypeError as exc:
         raise ValueError(
-            f"groups must be an iterable of ids, got "
+            "groups must be an iterable of ids, got "
             f"{type(groups).__name__}") from exc
     mapping, codes = {}, []
     for value in iterator:
@@ -241,7 +241,7 @@ def _group_codes(groups) -> torch.Tensor:
                 codes.append(mapping[value])
         except TypeError as exc:
             raise ValueError(
-                f"group ids must be hashable, got "
+                "group ids must be hashable, got "
                 f"{type(value).__name__}") from exc
         if isinstance(value, float) and not math.isfinite(value):
             raise ValueError("group ids must be finite (no NaN/Inf)")
@@ -269,12 +269,12 @@ def group_disjoint_split(groups, train_frac: float = 0.7,
         val_frac = float(val_frac)
     except (TypeError, ValueError, RuntimeError, OverflowError) as exc:
         raise ValueError(
-            f"need 0 < train_frac, 0 < val_frac and train_frac + val_frac "
+            "need 0 < train_frac, 0 < val_frac and train_frac + val_frac "
             f"< 1, got {train_frac!r}, {val_frac!r}") from exc
     if not (0.0 < train_frac < 1.0) or not (0.0 < val_frac < 1.0) or (
             train_frac + val_frac >= 1.0):
         raise ValueError(
-            f"need 0 < train_frac, 0 < val_frac and train_frac + val_frac "
+            "need 0 < train_frac, 0 < val_frac and train_frac + val_frac "
             f"< 1, got {train_frac!r}, {val_frac!r}")
     g = _group_codes(groups)
     n = int(g.numel())
@@ -284,7 +284,7 @@ def group_disjoint_split(groups, train_frac: float = 0.7,
     n_groups = int(uniq.numel())
     if n_groups < 3:
         raise ValueError(
-            f"group_disjoint_split needs at least 3 groups for three "
+            "group_disjoint_split needs at least 3 groups for three "
             f"non-empty splits, got {n_groups}")
     # First-appearance order keeps the allocation deterministic across runs
     # and independent of tensor hashing / dtype.
@@ -478,14 +478,14 @@ def _as_indices(index, n: int) -> torch.Tensor:
             t = torch.as_tensor(index)
         except (TypeError, ValueError, RuntimeError, OverflowError) as exc:
             raise ValueError(
-                f"split indices must be integers or a boolean mask, got "
+                "split indices must be integers or a boolean mask, got "
                 f"{type(index).__name__}") from exc
         if t.dtype == torch.bool:
             if t.dim() != 1:
                 raise ValueError(
                     "boolean split masks must be one-dimensional (one flag "
                     f"per sample), got shape {tuple(t.shape)}; flattening a "
-                    f"matrix would select the wrong samples")
+                    "matrix would select the wrong samples")
             m = t.reshape(-1)
             if int(m.numel()) != n:
                 raise ValueError(
@@ -506,7 +506,7 @@ def _as_indices(index, n: int) -> torch.Tensor:
                 raise ValueError(
                     "split indices must be one-dimensional (one index per "
                     f"sample), got shape {tuple(t.shape)}; flattening a "
-                    f"matrix would select the wrong samples")
+                    "matrix would select the wrong samples")
             idx = t.reshape(-1).to(torch.long)
     if idx.numel() and (bool((idx < 0).any()) or bool((idx >= n).any())):
         raise ValueError(
@@ -627,21 +627,21 @@ def _assert_sparse_partition(n: int, splits, require_all: bool) -> None:
         if idx.numel() != idx.unique().numel():
             raise ValueError(
                 f"split {name!r} contains repeated row indices; an index "
-                f"split is a set and duplicates would silently over-weight "
-                f"those rows")
+                "split is a set and duplicates would silently over-weight "
+                "those rows")
         for value in idx.tolist():
             value = int(value)
             if value in points:
                 raise ValueError(
                     f"split {name!r} repeats a sample already assigned to "
-                    f"another split: splits must be disjoint")
+                    "another split: splits must be disjoint")
             points[value] = name
     for i, left in enumerate(progressions):
         for right in progressions[i + 1:]:
             if _progressions_overlap(left, right):
                 raise ValueError(
                     f"split {right[3]!r} repeats a sample already assigned "
-                    f"to another split: splits must be disjoint")
+                    "to another split: splits must be disjoint")
     covered = sum(item[1] for item in progressions)
     for value, name in points.items():
         for start, count, step, _ in progressions:
@@ -649,7 +649,7 @@ def _assert_sparse_partition(n: int, splits, require_all: bool) -> None:
             if start <= value <= last and (value - start) % step == 0:
                 raise ValueError(
                     f"split {name!r} repeats a sample already assigned to "
-                    f"another split: splits must be disjoint")
+                    "another split: splits must be disjoint")
     if require_all and covered + len(points) != n:
         missing = n - covered - len(points)
         raise ValueError(
@@ -691,12 +691,12 @@ def assert_split_partition(n_samples: int, splits, require_all: bool = True) -> 
         if idx.numel() != idx.unique().numel():
             raise ValueError(
                 f"split {name!r} contains repeated row indices; an index "
-                f"split is a set and duplicates would silently over-weight "
-                f"those rows")
+                "split is a set and duplicates would silently over-weight "
+                "those rows")
         if bool(seen[idx].any()):
             raise ValueError(
                 f"split {name!r} repeats a sample already assigned to "
-                f"another split: splits must be disjoint")
+                "another split: splits must be disjoint")
         seen[idx] = True
     if require_all and not bool(seen.all()):
         missing = int((~seen).sum())
@@ -739,11 +739,11 @@ def assert_time_ordered(times, splits) -> None:
         raise ValueError(
             "time values must be one-dimensional (one timestamp per "
             f"sample), got shape {tuple(raw.shape)}; flattening a matrix "
-            f"would audit the wrong samples")
+            "would audit the wrong samples")
     raw = raw.reshape(-1)
     if raw.is_complex() or raw.dtype == torch.bool:
         raise ValueError(
-            f"time values must be real numeric timestamps, got dtype "
+            "time values must be real numeric timestamps, got dtype "
             f"{raw.dtype}")
     if raw.is_floating_point() and not torch.is_tensor(times):
         # ``torch.as_tensor`` captures a Python float list as float32 by
@@ -761,7 +761,7 @@ def assert_time_ordered(times, splits) -> None:
             raise ValueError(
                 "time values must be one-dimensional (one timestamp per "
                 f"sample), got shape {tuple(raw.shape)}; flattening a matrix "
-                f"would audit the wrong samples")
+                "would audit the wrong samples")
         raw = raw.reshape(-1)
     # Keep integer timestamps in their integer dtype: nanosecond Unix
     # timestamps exceed 2**53, so casting int64 to float64 collapses
@@ -780,8 +780,8 @@ def assert_time_ordered(times, splits) -> None:
         # while still looking like a valid split container.
         raise ValueError(
             f"unknown split name(s) {unknown!r}: time-ordered splits must "
-            f"use the canonical train/val/test names so every block is "
-            f"checked in past -> future order")
+            "use the canonical train/val/test names so every block is "
+            "checked in past -> future order")
     assert_split_partition(int(t.numel()), splits, require_all=False)
     spans = []
     for name in ("train", "val", "test"):
@@ -821,8 +821,8 @@ def _sample_keys(batch: int, n_pairs: int, vocab: int, gen, device) -> torch.Ten
             f"n_pairs={n_pairs} needs {n_pairs} distinct keys per sequence but "
             f"vocab={vocab} only offers {n_avail} (ids 0=PAD and 1=SEP are "
             f"reserved); use vocab >= {n_pairs + 2} or n_pairs <= {n_avail}. "
-            f"Sampling keys with replacement instead would make the recall "
-            f"target ambiguous and cap the measured accuracy."
+            "Sampling keys with replacement instead would make the recall "
+            "target ambiguous and cap the measured accuracy."
         )
     noise = torch.rand(batch, n_avail, generator=gen, device=device)
     return noise.topk(n_pairs, dim=1).indices.add_(2)
@@ -854,7 +854,7 @@ def check_data_geometry(n_pairs, vocab, max_len=None) -> None:
     if n_pairs > _MAX_TORCH_INDEX or vocab > _MAX_TORCH_INDEX:
         raise ValueError(
             f"n_pairs={n_pairs} and vocab={vocab} must fit torch's signed "
-            f"64-bit index range")
+            "64-bit index range")
     tensor_width = 2 * n_pairs + 3
     if tensor_width > _MAX_TORCH_INDEX:
         raise ValueError(
@@ -862,7 +862,7 @@ def check_data_geometry(n_pairs, vocab, max_len=None) -> None:
             f"{tensor_width}, exceeding torch's signed 64-bit index range")
     if vocab < 4:
         raise ValueError(
-            f"vocab must be >= 4 (two reserved ids plus at least two "
+            "vocab must be >= 4 (two reserved ids plus at least two "
             f"selectable ids), got {vocab}")
     if n_pairs > vocab - 2:
         raise ValueError(
@@ -1024,14 +1024,14 @@ def association_reference_counts(counts) -> dict:
         if isinstance(raw_count, float):
             if not math.isfinite(raw_count) or not raw_count.is_integer():
                 raise ValueError(
-                    f"association counts must be integers, got "
+                    "association counts must be integers, got "
                     f"{raw_count!r}")
             raw_count = int(raw_count)
         try:
             count = operator.index(raw_count)
         except TypeError as exc:
             raise ValueError(
-                f"association counts must be integers, got "
+                "association counts must be integers, got "
                 f"{raw_count!r}") from exc
         if count < 1:
             raise ValueError(
@@ -1039,7 +1039,7 @@ def association_reference_counts(counts) -> dict:
         if count > _MAX_TORCH_INDEX:
             raise ValueError(
                 f"association count={count} exceeds torch's signed 64-bit "
-                f"index range")
+                "index range")
         out[code] = int(count)
     return out
 
@@ -1069,7 +1069,7 @@ def _batch_vocab_int(vocab) -> int:
     it is checking.
     """
     if isinstance(vocab, bool):
-        raise ValueError(f"vocab must be an integer, not bool")
+        raise ValueError("vocab must be an integer, not bool")
     try:
         value = operator.index(vocab)
     except TypeError as exc:
@@ -1173,7 +1173,7 @@ def make_length_linked_batch(idx, meta, n_pairs, target_pairs, vocab,
     check_data_geometry(target_pairs, vocab)
     if not _is_integer_tensor(idx) or idx.dim() != 2:
         raise ValueError(
-            f"idx must be a (batch, 2*n_pairs + 2) integer tensor, got "
+            "idx must be a (batch, 2*n_pairs + 2) integer tensor, got "
             f"{type(idx)}")
     # The model and target contract use long token ids.  Accepting another
     # integer dtype but then assigning long draws/targets into it would
@@ -1337,7 +1337,7 @@ def _validate_batch_strict(idx, targets, meta, vocab) -> dict:
     # catchable by callers that handle the cleaning gate's ValueError.
     if not isinstance(meta, Mapping):
         raise ValueError(
-            f"meta must be a mapping with 'query_pos' and 'answer', got "
+            "meta must be a mapping with 'query_pos' and 'answer', got "
             f"{type(meta).__name__}")
     missing = [key for key in ("query_pos", "answer") if key not in meta]
     if missing:
@@ -1359,7 +1359,7 @@ def _validate_batch_strict(idx, targets, meta, vocab) -> dict:
     # trained/evaluated as if it were valid task data.
     if not bool((idx[:, :-2] >= 2).all()) or not bool((idx[:, -1] >= 2).all()):
         raise ValueError(
-            "structure: ids 0=PAD and 1=SEP are reserved; all key/value "
+            "structure: ids 0=PAD and 1=SEP are reserved; all key/value"
             f"positions and the query must be selectable ids in [2, {vocab})"
         )
     query = idx.gather(1, qp.unsqueeze(1)).squeeze(1)
@@ -1464,7 +1464,7 @@ def _metadata_signature(meta) -> str:
         raise ValueError(
             f"batch meta must be a mapping, got {type(meta).__name__}")
     parts = []
-    for key in sorted(meta, key=lambda k: (0, k) if isinstance(k, (int, float)) else (1, str(k))):
+    for key in sorted(meta, key=str):
         value = meta[key]
         if torch.is_tensor(value):
             parts.append((str(key), value.detach().cpu().tolist()))
@@ -1531,7 +1531,7 @@ def stream_content_digest(batches) -> dict:
                 if not _is_integer_tensor(value) or value.shape != (batch_size,):
                     raise ValueError(
                         f"stream batch {name} must be a 1-D integer tensor "
-                        f"with one entry per row")
+                        "with one entry per row")
         shape = (int(batch_size), int(idx.size(1)))
         h.update(
             (f"{n_batches}:{shape}:{batch_fingerprint(idx, tgt, meta)}:"

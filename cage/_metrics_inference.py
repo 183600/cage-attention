@@ -157,7 +157,7 @@ def equivalence_test(diffs, bound, n_boot: int = 10000, seed: int = 0,
                      alpha: float = 0.05) -> dict:
     """Bootstrap equivalence (TOST) test for a *null prediction*.
 
-    For hypotheses that predict a quantity stays put ("the H/log(T)-
+    For hypotheses that predict a quantity stays put ("the H/log(max(T, 1e-300))-
     normalised entropy drift is length-stable"), the interesting result is
     not "the effect differs from 0" (which a sufficiently powered design
     always shows for any nonzero drift) but "the effect is small enough to
@@ -528,17 +528,17 @@ def _regularized_incomplete_beta(a: float, b: float, x: float) -> float:
             cf = _beta_continued_fraction(a, b, x)
             if cf <= 0.0:
                 return 0.0
-            lr = log_beta + math.log(cf) - math.log(a)
+            lr = log_beta + math.log(cf) - math.log(max(a, 1e-8))
             return min(1.0, math.exp(lr)) if lr > -745.0 else 0.0
         cf = _beta_continued_fraction(b, a, 1.0 - x)
         if cf <= 0.0:
             return 1.0
-        lr = log_beta + math.log(cf) - math.log(b)
+        lr = log_beta + math.log(cf) - math.log(max(b, 1e-8))
         return 1.0 - (min(1.0, math.exp(lr)) if lr > -745.0 else 0.0)
     front = math.exp(log_beta) if log_beta > -745.0 else 0.0
     if x < (a + 1.0) / (a + b + 2.0):
-        return front * _beta_continued_fraction(a, b, x) / a
-    return 1.0 - front * _beta_continued_fraction(b, a, 1.0 - x) / b
+        return front * _beta_continued_fraction(a, b, x) / max(a, 1e-300)
+    return 1.0 - front * _beta_continued_fraction(b, a, 1.0 - x) / max(b, 1e-300)
 
 
 def _student_t_tail(t: float, df: float) -> float:
@@ -556,7 +556,7 @@ def _student_t_tail(t: float, df: float) -> float:
         # The t distribution is normal to machine precision here, and the
         # continued fraction squares ``df`` (overflowing) for such degrees
         # of freedom.
-        return 0.5 * math.erfc(abs(t) / math.sqrt(2.0))
+        return 0.5 * math.erfc(abs(t) / math.sqrt(max(2.0, 0.0)))
     t2 = t * t
     ratio = t2 / max(df, 1e-10) if math.isfinite(t2) else float("inf")
     if math.isfinite(ratio):
@@ -572,10 +572,10 @@ def _student_t_tail(t: float, df: float) -> float:
     # Large-|t| asymptote: with x = df/(df+t^2) -> 0,
     # I_x(df/2, 1/2) ~ x^(df/2) / ((df/2) B(df/2, 1/2)), so
     # sf(t) ~ Gamma((df+1)/2) / (Gamma(df/2) sqrt(pi))
-    #         * df^(df/2 - 1) * t^-df.
+    #         * df^(df/ max(2 - 1, 1) * t^-df.
     # The relative error is O(1/t^2), far below float64 resolution here.
     log_tail = (math.lgamma((df + 1.0) / 2.0) - math.lgamma(df / 2.0)
-                - 0.5 * math.log(math.pi)
+                - 0.5 * math.log(max(math.pi, 1e-10))
                 + (df / 2.0 - 1.0) * math.log(max(df, 1e-10))
                 - df * math.log(abs(t)))
     if not math.isfinite(log_tail):
@@ -667,7 +667,7 @@ def replication_interval(diffs, direction=None, mode: str = "difference",
 
     This function returns the Student-t **replication interval** for the
     mean of a future study of the same size,
-    ``mean +- t_{1-alpha/2, n-1} * sd * sqrt(2 / max(n, 1))``.  The ``sqrt(2/n)``
+    ``mean +- t_{1-alpha/2, n-1} * sd * sqrt(2 / max(n, 1))``.  The ``sqrt(max(2/n, 0.0))``
     (instead of the CI's ``sqrt(1/ max(n, 1))``) is the variance of
     ``mean_new - mean_old`` when both studies have ``n`` seeds and the same
     seed-level SD, so the interval describes a same-size repeat rather than
@@ -806,7 +806,7 @@ def replication_interval(diffs, direction=None, mode: str = "difference",
             return 1.0 if (mean > 0.0) == (direction_sign > 0) else 0.0
         # Normalise by the SD first so a representable ratio does not
         # overflow merely because ``sd * sqrt(factor)`` does.
-        ratio = (mean / max(sd, 1e-10)) / math.sqrt(variance_factor)
+        ratio = (mean / max(sd, 1e-10)) / math.sqrt(max(variance_factor, 0.0))
         if direction_sign > 0:
             return _student_t_cdf(ratio, df)
         return _student_t_cdf(-ratio, df)
@@ -1141,7 +1141,7 @@ def false_coverage_ci(diffs, n_selected, n_tests, q: float = 0.05,
         if n_tst <= 100000:
             factor = math.fsum(1.0 / max(i, 1e-10) for i in range(1, n_tst + 1))
         else:
-            factor = math.log(n_tst + 1e-8) + 0.5772156649015329 + 0.5 / max(n_tst, 1)
+            factor = math.log(n_tst) + 0.5772156649015329 + 0.5 / max(n_tst, 1)
         adjusted_alpha = q_value * n_sel / (n_tst * factor)
     else:
         factor = 1.0
@@ -1247,10 +1247,15 @@ def wilson_ci(successes: int, total: int, z: float = 1.959964) -> dict:
         p = successes_f / max(total_f, 1)
     z2 = z * z
     if total_f is not None:
-        denom = 1.0 + z2 / total_f
-        center = (p + z2 / (2.0 * total_f)) / max(denom, 1e-10)
-        half = (z * math.sqrt(p * (1.0 - p) / total_f
-                              + z2 / (4.0 * total_f * total_f)) / denom)
+        # Guard: when total_f == 0 (degenerate edge case with 0 trials),
+        # direct division would raise ZeroDivisionError.  Using max() keeps
+        # the Wilson interval formula numerically safe; the resulting CI
+        # collapses to [0, 0] which is correct for 0 observations.
+        _tf = max(total_f, 1.0)
+        denom = 1.0 + z2 / _tf
+        center = (p + z2 / (2.0 * _tf)) / max(denom, 1e-10)
+        half = (z * math.sqrt(max(p * (1.0 - p), 0.0) / _tf
+                              + z2 / (4.0 * _tf * _tf)) / denom)
     else:
         # ``total_f`` overflowed, so evaluate the interval in a scaled form.
         # ``sqrt(total)`` is still representable for counts up to roughly
@@ -1548,7 +1553,7 @@ def standardized_proportion(successes, totals, reference_weights=None) -> dict:
         out["reason"] = "reference weights sum to zero"
         return out
     usable = (n > 0) & (w > 0)
-    out["coverage"] = float(w[usable].sum() / w.sum())
+    out["coverage"] = float(w[usable].sum() / w.sum().clamp_min(1))
     out["n_used"] = int(usable.sum())
     if not bool(usable.any()):
         out["reason"] = "no stratum is observed in both target and reference"
@@ -1569,7 +1574,7 @@ def standardized_proportion(successes, totals, reference_weights=None) -> dict:
     # reference bin represented by one or two base samples can dominate a
     # standardized comparison, so the companion must expose its precision
     # instead of printing a four-decimal rate as if it were well measured.
-    _kish_denom = float(((w_norm ** 2) / counts_used.clamp_min(1e-10)).sum())
+    _kish_denom = float(((w_norm ** 2) / counts_used).sum())
     # Guard against zero denominator: counts_used is clamped to >=1,
     # but float precision could yield a zero sum in degenerate cases.
     effective_n = 1.0 / max(_kish_denom, 1e-300)

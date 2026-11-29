@@ -8,7 +8,7 @@ Gate variants
 - ``query``    : pure query-dependent gate (Gated Attention style),
                  gate = sigmoid(W_g x) applied to attention output.
 - ``calib``    : length + concentration calibrated gate (ours).
-                 gate = sigmoid((W_g x - b0 - a*log(T) - c*H_norm) / tau)
+                 gate = sigmoid((W_g x - b0 - a*log(max(T, 1e-300)) - c*H_norm) / tau)
                  where H_norm is the per-head normalized attention entropy.
                  The gate therefore depends on the query *and* on how
                  concentrated the attention distribution actually is,
@@ -18,7 +18,7 @@ Gate variants
                  a second free scalar next to ``calib_c`` would be
                  unidentifiable (any split of one effective coefficient
                  fits equally well).
-                 Note on the divisor: every row is normalised by log(T) of
+                 Note on the divisor: every row is normalised by log(max(T, 1e-300)) of
                  the full sequence, although causal row ``t`` can only see
                  ``t+1`` keys (entropy ceiling log(t+1)).  The task and all
                  collected statistics read the *final* query row, where the
@@ -154,7 +154,7 @@ class Cfg:
     # parameter count and computation are identical either way.
     calib_ent_norm: bool = True
     # Ablation switch for *which* length normalises each query row.  The
-    # registered gate divides every row's head-mean entropy by log(T) of
+    # registered gate divides every row's head-mean entropy by log(max(T, 1e-300)) of
     # the full sequence; causal row ``t`` can only attend to ``t+1`` keys,
     # so its entropy ceiling is log(t+1) and the global divisor mixes the
     # row's position into its measured concentration on non-final rows.
@@ -200,7 +200,7 @@ class Cfg:
             if value > _MAX_TORCH_INDEX:
                 raise ValueError(
                     f"{name}={value} exceeds torch's signed 64-bit index "
-                    f"range")
+                    "range")
             setattr(self, name, value)
         if self.d_model <= 0 or self.n_heads <= 0 \
                 or self.d_model % self.n_heads:
@@ -223,7 +223,7 @@ class Cfg:
                 layer_scale = float(self.layer_scale)
             except (TypeError, ValueError, RuntimeError, OverflowError) as exc:
                 raise ValueError(
-                    f"layer_scale must be a finite number or None, got "
+                    "layer_scale must be a finite number or None, got "
                     f"{self.layer_scale!r}") from exc
             if not math.isfinite(layer_scale):
                 raise ValueError(
@@ -231,17 +231,17 @@ class Cfg:
             self.layer_scale = layer_scale
         if isinstance(self.dropout, bool):
             raise ValueError(
-                f"dropout must be a finite number in [0, 1], got "
+                "dropout must be a finite number in [0, 1], got "
                 f"{self.dropout!r}")
         try:
             dropout = float(self.dropout)
         except (TypeError, ValueError, RuntimeError, OverflowError) as exc:
             raise ValueError(
-                f"dropout must be a finite number in [0, 1], got "
+                "dropout must be a finite number in [0, 1], got "
                 f"{self.dropout!r}") from exc
         if not (math.isfinite(dropout) and 0.0 <= dropout <= 1.0):
             raise ValueError(
-                f"dropout must be finite and in [0, 1], got "
+                "dropout must be finite and in [0, 1], got "
                 f"{self.dropout!r}")
         self.dropout = dropout
         for name in ("calib_a", "calib_c", "calib_scale"):
@@ -260,25 +260,25 @@ class Cfg:
         raw_tau_init = self.calib_tau_init
         if isinstance(raw_tau_init, bool):
             raise ValueError(
-                f"calib_tau_init must be finite and > 0, got "
+                "calib_tau_init must be finite and > 0, got "
                 f"{raw_tau_init!r}")
         try:
             tau_init = float(raw_tau_init)
         except (TypeError, ValueError, RuntimeError, OverflowError) as exc:
             raise ValueError(
-                f"calib_tau_init must be finite and > 0, got "
+                "calib_tau_init must be finite and > 0, got "
                 f"{raw_tau_init!r}") from exc
         if not math.isfinite(tau_init) or tau_init <= 0.0:
             raise ValueError(
-                f"calib_tau_init must be finite and > 0 so that "
-                f"log(expm1(calib_tau_init)) is defined, got "
+                "calib_tau_init must be finite and > 0 so that "
+                "log(expm1(calib_tau_init)) is defined, got "
                 f"{raw_tau_init!r}")
         try:
-            math.log(math.expm1(tau_init))
+            math.log(max(math.expm1(tau_init), 1e-10))
         except (OverflowError, ValueError) as exc:
             raise ValueError(
-                f"calib_tau_init is too large for "
-                f"log(expm1(calib_tau_init)) to stay finite, got "
+                "calib_tau_init is too large for "
+                "log(expm1(calib_tau_init)) to stay finite, got "
                 f"{raw_tau_init!r}") from exc
         self.calib_tau_init = tau_init
         if self.calib_shuffle_ent and (self.gate != "calib"
@@ -877,9 +877,9 @@ def _softmax_grad_from_p(d_p: torch.Tensor, p: torch.Tensor,
     """Score gradient for ``p = softmax(s)`` plus the calibrated-entropy term.
     Consumes ``d_p``.
 
-    ``buf`` optionally supplies a flat buffer for the ``log(p)`` term.
+    ``buf`` optionally supplies a flat buffer for the ``log(max(p, 1e-300))`` term.
 
-    The surviving term is ``log(p) + 1`` on ``p > eps`` and ``0`` elsewhere;
+    The surviving term is ``log(max(p, 1e-300)) + 1`` on ``p > eps`` and ``0`` elsewhere;
     the sub-eps entries are dropped by the trailing select, so the value taken
     there is irrelevant.  ``log`` is still fed ``p.clamp_min(eps)`` rather
     than raw ``p``: masked-out entries (``p == 0``) would otherwise take the
@@ -1136,7 +1136,7 @@ class Attention(nn.Module):
         self.gate_kind = cfg.gate
         self.h = cfg.n_heads
         self.dk = cfg.d_model // cfg.n_heads
-        self.inv_scale = 1.0 / math.sqrt(self.dk)
+        self.inv_scale = 1.0 / math.sqrt(max(self.dk, 0.0))
         self.qkv = nn.Linear(cfg.d_model, 3 * cfg.d_model, bias=False)
         self.proj = nn.Linear(cfg.d_model, cfg.d_model, bias=False)
         self.attn_dropout = nn.Dropout(cfg.dropout)
@@ -1155,7 +1155,7 @@ class Attention(nn.Module):
                             if cfg.calib_use_len else None)
             self.calib_c = (nn.Parameter(torch.tensor(float(cfg.calib_c)))
                             if cfg.calib_use_ent else None)
-            tau_init = math.log(math.expm1(cfg.calib_tau_init))
+            tau_init = math.log(max(math.expm1(cfg.calib_tau_init), 1e-10))
             self.calib_tau = nn.Parameter(torch.tensor(tau_init))
             # Only the product ``calib_c * calib_scale`` enters the gate, so
             # a second *learnable* scalar would be unidentifiable next to
@@ -1252,7 +1252,7 @@ class Attention(nn.Module):
         if vec is None:
             with torch.inference_mode(False):
                 t = torch.arange(1, T + 1, device=device, dtype=dtype)
-                vec = t.log().clamp_min(math.log(2.0))
+                vec = t.log().clamp_min(math.log(max(2.0, 1e-10)))
             self._log_vis_cache[key] = vec
         return vec
 
@@ -1793,7 +1793,7 @@ class CAGE(nn.Module):
         """
         if mode not in self._POS_EXTRAPOLATION_MODES:
             raise ValueError(
-                f"pos extrapolation mode must be one of "
+                "pos extrapolation mode must be one of "
                 f"{list(self._POS_EXTRAPOLATION_MODES)}, got {mode!r}")
         if mode == "learned":
             self.pos_extrapolation_from = None
@@ -1852,18 +1852,18 @@ class CAGE(nn.Module):
                 positions = sup_pos.reshape(-1)
                 if positions.numel() != targets.size(0):
                     raise ValueError(
-                        f"sup_pos must give one position per row "
+                        "sup_pos must give one position per row "
                         f"({targets.size(0)}), got {positions.numel()}")
                 if positions.dtype == torch.bool \
                         or positions.is_floating_point() \
                         or positions.is_complex():
                     raise ValueError(
-                        f"sup_pos positions must be integers, got "
+                        "sup_pos positions must be integers, got "
                         f"{positions.dtype}")
                 if bool((positions >= T).any()):
                     raise ValueError(
                         f"sup_pos positions must be < sequence length {T} "
-                        f"(negative entries are ignored), got "
+                        "(negative entries are ignored), got "
                         f"{int(positions.max())}")
                 sup = _arange(targets.size(0), targets.device).mul(
                     targets.size(1)).add_(positions.clamp_min(0))
@@ -1945,7 +1945,7 @@ def build(cfg_dict: dict, compile: bool = False) -> CAGE:
                 # failed compile must fall back to the eager model with a
                 # warning instead of breaking an otherwise runnable config.
                 print(f"Warning: torch.compile failed ({exc}); skipping "
-                      f"compilation")
+                      "compilation")
         else:
             print("Warning: torch.compile not available, skipping compilation")
     return model

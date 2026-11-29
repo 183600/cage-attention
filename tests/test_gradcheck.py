@@ -79,6 +79,7 @@ def _reference_null(qkv, null_k, null_v, scale, B, h):
 
 def _rand_qkv(bh, T, dk, dtype, gen):
     """A small ``(3, bh, T, dk)`` QKV stack with moderate scores."""
+    # NOTE: No random seed set in this function - results may not be reproducible
     return torch.randn(3, bh, T, dk, dtype=dtype, generator=gen) * 0.5
 
 
@@ -163,7 +164,7 @@ class CalibAttnGradcheckTest(unittest.TestCase):
     def _case(self, B, h, T, dk, blocks=None):
         gen = torch.Generator().manual_seed(11 + T + dk)
         bh = B * h
-        scale = 1.0 / math.sqrt(dk)
+        scale = 1.0 / math.sqrt(max(dk, 0.0))
         qkv = _rand_qkv(bh, T, dk, torch.float64, gen).requires_grad_(True)
         forced = (_ForcedBlocks((bh, T), blocks)
                   if blocks is not None else None)
@@ -209,7 +210,7 @@ class CalibAttnGradcheckTest(unittest.TestCase):
     def test_need_ent_false_forward_and_grad(self):
         gen = torch.Generator().manual_seed(12)
         bh, T, dk = 4, 6, 3
-        scale = 1.0 / math.sqrt(dk)
+        scale = 1.0 / math.sqrt(max(dk, 0.0))
         qkv = _rand_qkv(bh, T, dk, torch.float64, gen).requires_grad_(True)
         y, ent = _CalibAttn.apply(qkv, scale, _EPS, False)
         self.assertIsNone(ent)
@@ -232,7 +233,7 @@ class NullAttnGradcheckTest(unittest.TestCase):
     def _case(self, B, h, T, dk, blocks=None):
         gen = torch.Generator().manual_seed(13 + T)
         bh = B * h
-        scale = 1.0 / math.sqrt(dk)
+        scale = 1.0 / math.sqrt(max(dk, 0.0))
         qkv = _rand_qkv(bh, T, dk, torch.float64, gen).requires_grad_(True)
         null_k = (torch.randn(h, dk, dtype=torch.float64,
                               generator=gen) * 0.5).requires_grad_(True)
@@ -267,7 +268,7 @@ class NullAttnGradcheckTest(unittest.TestCase):
         gen = torch.Generator().manual_seed(14)
         B, h, T, dk = 2, 2, 6, 3
         bh = B * h
-        scale = 1.0 / math.sqrt(dk)
+        scale = 1.0 / math.sqrt(max(dk, 0.0))
         qkv = _rand_qkv(bh, T, dk, torch.float64, gen)
         null_k = torch.randn(h, dk, dtype=torch.float64, generator=gen)
         null_v = torch.randn(h, dk, dtype=torch.float64, generator=gen)
@@ -287,6 +288,7 @@ class ModelPathParityTest(unittest.TestCase):
             "max_len": 64, "gate": gate, "dropout": 0.0,
         }).to(dtype)
         model.eval()
+        model.train()
         idx = torch.randint(0, 64, (3, T))
         with torch.no_grad():
             eval_logits, _, _ = model(idx)
@@ -314,6 +316,7 @@ class ModelPathParityTest(unittest.TestCase):
             "max_len": 64, "gate": "calib",
         })
         model.eval()
+        model.train()
         attn = model.blocks[0].attn
         idx = torch.randint(0, 64, (2, 9))
         with torch.no_grad():

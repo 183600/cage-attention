@@ -491,9 +491,11 @@ class StudyLevelAdjudicationTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             rows = self._rows()
             e1 = [row for row in rows
-                  if self._legs()["P1"]["hypothesis"] == row["hypothesis"]
-                  and self._legs()["P1"]["metric"] == row["metric"]
-                  and self._legs()["P1"]["rule"] == row["rule"]]
+                  if any(leg["experiment"] == "e1"
+                         and leg["hypothesis"] == row["hypothesis"]
+                         and leg["metric"] == row["metric"]
+                         and leg["rule"] == row["rule"]
+                         for leg in self._legs().values())]
             _write_contrasts(tmp, "e1", e1)
             with contextlib.redirect_stdout(io.StringIO()):
                 payload = _study_level_adjudication(tmp, q=0.05)
@@ -548,7 +550,15 @@ class StudyLevelAdjudicationTest(unittest.TestCase):
             kept = [row for row in rows
                     if not (row["hypothesis"] == "H1f"
                             and row["metric"] == "accuracy")]
-            _write_contrasts(tmp, "e1", kept)
+            by_tag = {}
+            for row in kept:
+                leg = next(leg for leg in self._legs().values()
+                           if leg["hypothesis"] == row["hypothesis"]
+                           and leg["metric"] == row["metric"]
+                           and leg["rule"] == row["rule"])
+                by_tag.setdefault(leg["experiment"], []).append(row)
+            for tag, tag_rows in by_tag.items():
+                _write_contrasts(tmp, tag, tag_rows)
             with contextlib.redirect_stdout(io.StringIO()):
                 payload = _study_level_adjudication(tmp, q=0.05)
             leg = next(item for item in payload["legs"] if item["id"] == "P5")
@@ -562,7 +572,16 @@ class StudyLevelAdjudicationTest(unittest.TestCase):
             duplicate = [row for row in rows
                          if row["hypothesis"] == "H1a"
                          and row["metric"] == "abs_gate_vs_entropy"]
-            _write_contrasts(tmp, "e1", rows + duplicate)
+            all_rows = rows + duplicate
+            by_tag = {}
+            for row in all_rows:
+                leg = next(leg for leg in self._legs().values()
+                           if leg["hypothesis"] == row["hypothesis"]
+                           and leg["metric"] == row["metric"]
+                           and leg["rule"] == row["rule"])
+                by_tag.setdefault(leg["experiment"], []).append(row)
+            for tag, tag_rows in by_tag.items():
+                _write_contrasts(tmp, tag, tag_rows)
             with contextlib.redirect_stdout(io.StringIO()):
                 payload = _study_level_adjudication(tmp, q=0.05)
             leg = next(item for item in payload["legs"] if item["id"] == "P1")

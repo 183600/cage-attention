@@ -347,7 +347,7 @@ def _pilot_paired_accuracy_sd(verdict) -> tuple[float, str | None, list]:
                      "paired SD only when the two arms are correlated"),
         })
         components.append({
-            "value": math.sqrt(2.0) * float(single),
+            "value": math.sqrt(max(2.0, 0.0)) * float(single),
             "source": f"sqrt(2) * {single_source}",
             "kind": "independent_arms",
             "note": ("paired SD under independent arm effects, "
@@ -472,7 +472,7 @@ def _power_at_effect(mode: str, effect, sd, n: int, alpha: float,
         # bound would make the "CI inside the bound" event impossible (or
         # invert it) while still returning an apparently usable number.
         return float("nan")
-    se = float(sd) / math.sqrt(n)
+    se = float(sd) / math.sqrt(max(n, 0.0))
     if se <= 0.0:
         return float("nan")
     nd = NormalDist()
@@ -656,7 +656,7 @@ def _publish_design_plan(settings: Settings, out_dir: pathlib.Path,
     if new_hash is None:
         raise DesignPlanError(
             f"{tag}: refusing to publish a design plan with no readable "
-            f"design fingerprint")
+            "design fingerprint")
     payload["design_sha256"] = new_hash
     if path.exists() and not path.is_file():
         # A directory/socket/FIFO at the plan path cannot be a registered
@@ -665,8 +665,8 @@ def _publish_design_plan(settings: Settings, out_dir: pathlib.Path,
         # design id has been attached to Settings.
         raise DesignPlanError(
             f"{tag}: the existing design-plan path {path} is not a regular "
-            f"file, so it cannot be verified or replaced; restore the "
-            f"registered plan or use a fresh --out directory")
+            "file, so it cannot be verified or replaced; restore the "
+            "registered plan or use a fresh --out directory")
     old = None
     if path.exists():
         try:
@@ -690,27 +690,27 @@ def _publish_design_plan(settings: Settings, out_dir: pathlib.Path,
     if outcomes and not path.exists():
         raise DesignPlanError(
             f"{tag}: outcome rows already exist but no registered design "
-            f"plan does; a plan written now would be post-hoc, so restore "
-            f"the original plan or start the study in a fresh --out "
-            f"directory")
+            "plan does; a plan written now would be post-hoc, so restore "
+            "the original plan or start the study in a fresh --out "
+            "directory")
     if path.exists() and outcomes:
         if old_hash is None:
             raise DesignPlanError(
                 f"{tag}: an unreadable existing design plan cannot be "
-                f"verified after outcome rows were written; restore the "
-                f"registered plan or use a fresh --out directory")
+                "verified after outcome rows were written; restore the "
+                "registered plan or use a fresh --out directory")
         if old_hash != new_hash and legacy_hash is None:
             raise DesignPlanError(
                 f"{tag}: refusing to revise the registered design "
                 f"{old_hash} -> {new_hash} after outcome rows exist; a "
-                f"changed sample size/SESOI/test mode is a post-hoc "
-                f"redesign, so use a fresh --out directory and report it "
-                f"as a separate study")
+                "changed sample size/SESOI/test mode is a post-hoc "
+                "redesign, so use a fresh --out directory and report it "
+                "as a separate study")
     if legacy_hash is not None and outcomes:
         print(f"[{tag}] WARNING: the registered design plan predates fdr_q; "
               f"q={float(settings.fdr_q):g} is being added to the frozen "
-              f"record now, so it was not part of the original "
-              f"pre-registration")
+              "record now, so it was not part of the original "
+              "pre-registration")
     # Link every subsequent run record (and the manifest) to the accepted
     # pre-registration.  Do this only after the freeze checks pass: a
     # refused revision must not leave a rejected design id on the Settings
@@ -780,7 +780,7 @@ def _design_sensitivity_plan(settings: Settings, verdict, out_dir,
     floor = _positive_integer(settings.min_seeds_for_claim)
     if floor is None:
         raise ValueError(
-            f"min_seeds_for_claim must be a positive integer, got "
+            "min_seeds_for_claim must be a positive integer, got "
             f"{settings.min_seeds_for_claim!r}")
     meets_floor = n >= floor
     try:
@@ -805,11 +805,11 @@ def _design_sensitivity_plan(settings: Settings, verdict, out_dir,
         fdr_q = float(settings.fdr_q)
     except (TypeError, ValueError, RuntimeError, OverflowError) as exc:
         raise ValueError(
-            f"fdr_q must be a finite number strictly between 0 and 1, got "
+            "fdr_q must be a finite number strictly between 0 and 1, got "
             f"{settings.fdr_q!r}") from exc
     if not (_finite(fdr_q) and 0.0 < fdr_q < 1.0):
         raise ValueError(
-            f"fdr_q must be a finite number strictly between 0 and 1, got "
+            "fdr_q must be a finite number strictly between 0 and 1, got "
             f"{settings.fdr_q!r}")
     # Two different pilot quantities answer two different questions:
     #   * the single-arm SD is the legacy, optimistic scale (it assumes
@@ -1373,7 +1373,7 @@ def _design_sensitivity_plan(settings: Settings, verdict, out_dir,
               "tolerable SD but cannot certify power; run `--only "
               "baselines` first")
     if _finite(stream_item_sd):
-        print(f"  finite-stream floor (worst case, independent arm errors): "
+        print("  finite-stream floor (worst case, independent arm errors): "
               f"items={planned_items}, p={p_level:.3f}, SE="
               f"{stream_item_sd:.4f}")
     if attrition_known:
@@ -1382,21 +1382,21 @@ def _design_sensitivity_plan(settings: Settings, verdict, out_dir,
               f"usable seeds={expected_usable_floor}/{n} "
               f"(P(usable>={floor})={float(retention_probability):.2f})")
         if not claim_floor_after_attrition:
-            print(f"  WARNING: at the pilot attrition rate the expected "
+            print("  WARNING: at the pilot attrition rate the expected "
                   f"usable sample ({expected_usable_floor}) is below the "
                   f"pre-registered min_seeds_for_claim={floor}; the full-N "
-                  f"plan does not survive the project's own curve-validity "
-                  f"exclusion rule.  Pre-register more seeds (about "
+                  "plan does not survive the project's own curve-validity "
+                  "exclusion rule.  Pre-register more seeds (about "
                   f"{seeds_for_claim_floor_after_attrition}) or a larger "
-                  f"SESOI before running the grid.")
+                  "SESOI before running the grid.")
         elif attrition_underpowered:
-            print(f"  WARNING: at the pilot attrition rate the expected "
+            print("  WARNING: at the pilot attrition rate the expected "
                   f"usable sample ({expected_usable_floor}) is below the "
-                  f"paired-variance requirement for "
+                  "paired-variance requirement for "
                   f"{', '.join(attrition_underpowered)}; the full-N power "
-                  f"certificate is not attrition-robust")
+                  "certificate is not attrition-robust")
         if attrition_exact_unfalsifiable:
-            print(f"  WARNING: at the pilot attrition rate the expected "
+            print("  WARNING: at the pilot attrition rate the expected "
                   f"usable sample ({expected_usable_floor}) cannot clear "
                   f"the exact sign-flip floor at q={fdr_q:g} for "
                   f"{', '.join(attrition_exact_unfalsifiable)}")
@@ -1407,9 +1407,9 @@ def _design_sensitivity_plan(settings: Settings, verdict, out_dir,
     if not meets_floor:
         print(f"  WARNING: planned n={n} is below the pre-registered "
               f"min_seeds_for_claim={floor}; every contrast will be "
-              f"INELIGIBLE for a claim at this sample size "
+              "INELIGIBLE for a claim at this sample size "
               f"(shortfall={max(0, floor - n)} seed(s)).  Use this plan "
-              f"for a pipeline check, not for reported evidence.")
+              "for a pipeline check, not for reported evidence.")
     print(f"  {'metric':>34} {'mode':>12} {'SESOI':>8} {'maxSD':>8} "
           f"{'armSD':>8} {'pairSD':>8} {'need_n':>7} {'power':>7} "
           f"{'status':>16}")
@@ -1430,19 +1430,19 @@ def _design_sensitivity_plan(settings: Settings, verdict, out_dir,
         names = ", ".join(underpowered + unpowerable)
         print(f"  WARNING: planned n={n} does not clear the paired-variance "
               f"requirement for {names}: add seeds or pre-register a larger "
-              f"SESOI before claiming a null; the grid still runs under the "
-              f"pre-registered rule")
+              "SESOI before claiming a null; the grid still runs under the "
+              "pre-registered rule")
     elif accuracy_rows:
         print("  accuracy contrasts: the planned seed count clears the "
               "paired-variance requirement at the registered SESOI")
     if stream_limited:
-        print(f"  WARNING: the planned evaluation stream "
+        print("  WARNING: the planned evaluation stream "
               f"({planned_items} items) is below the worst-case "
-              f"independent-arm item requirement for "
+              "independent-arm item requirement for "
               f"{', '.join(stream_limited)}; more training seeds cannot "
-              f"remove this finite-stream floor, so widen the evaluation "
-              f"stream (eval_batch x eval_batches) if the realized "
-              f"seed x item bootstrap also shows item variance dominating")
+              "remove this finite-stream floor, so widen the evaluation "
+              "stream (eval_batch x eval_batches) if the realized "
+              "seed x item bootstrap also shows item variance dominating")
     one_sided_floor = sign_flip_resolution(n, "greater")[
         "min_attainable_p"]
     two_sided_floor = sign_flip_resolution(n, "two-sided")[
@@ -1464,9 +1464,9 @@ def _design_sensitivity_plan(settings: Settings, verdict, out_dir,
                            f"need>={required_s})")
         print(f"  WARNING: at n={n} the exact paired sign-flip test cannot "
               f"reach q={fdr_q:g} for {', '.join(details)}; the bootstrap "
-              f"may appear significant while the design cannot confirm it. "
-              f"Add seeds before claiming these rows (or register a "
-              f"direction where the hypothesis is directional)")
+              "may appear significant while the design cannot confirm it. "
+              "Add seeds before claiming these rows (or register a "
+              "direction where the hypothesis is directional)")
     elif rows:
         print("  exact sign-flip resolution: every registered alternative "
               "is falsifiable at the planned seed count")
@@ -1490,7 +1490,7 @@ def _print_project_family_plan(project_family, n) -> None:
         return
     print(f"  study-level primary family: {len(legs)} pre-registered "
           f"contrast(s) in {project_family.get('n_claims')} claim(s); the "
-          f"pooled worst-case BH level is q/m="
+          "pooled worst-case BH level is q/m="
           f"{float(project_family.get('alpha_pooled_family_worst_case', 0.0)):.4g}")
     print(f"  {'leg':>6} {'experiment':>10} {'hypothesis':>10} "
           f"{'metric':>24} {'need_n':>7} {'power':>7} {'status':>12}")
@@ -1513,15 +1513,15 @@ def _print_project_family_plan(project_family, n) -> None:
     if underpowered:
         print(f"  WARNING: the planned n={n} does not resolve the "
               f"study-level SESOI of {', '.join(underpowered)}; the "
-              f"per-experiment families may each be powered while the "
-              f"pooled study family cannot deliver the claim.  Add seeds "
-              f"before the grid if the study-level claim is the one that "
-              f"matters.")
+              "per-experiment families may each be powered while the "
+              "pooled study family cannot deliver the claim.  Add seeds "
+              "before the grid if the study-level claim is the one that "
+              "matters.")
     unpiloted = project_family.get("legs_without_pilot") or []
     if unpiloted:
         print(f"  NOTE: {len(unpiloted)} primary contrast(s) "
               f"({', '.join(unpiloted)}) have no empirical pilot variance, "
-              f"so their study-level power is not certified")
+              "so their study-level power is not certified")
 
 
 def _recipe_view(run):
@@ -1573,3 +1573,22 @@ def _recipe_view(run):
         for key, val in recipe.items():
             view[f"training_recipe.{key}"] = val
     return view
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

@@ -441,7 +441,7 @@ def collect_stats_and_errors(model, n_pairs, vocab, device, batch=128,
         "error_rate_lo": err_ci["lo"],
         "error_rate_hi": err_ci["hi"],
         "n_label_errors": int(n_label_err),
-        "label_noise_rate": (n_label_err / n_total) if n_total else float("nan"),
+        "label_noise_rate": (n_label_err / max(n_total, 1)) if n_total else float("nan"),
         "label_noise_rate_lo": label_ci["lo"],
         "label_noise_rate_hi": label_ci["hi"],
         "conf_by_error_type": dict(type_conf_mean),
@@ -461,7 +461,7 @@ def collect_stats_and_errors(model, n_pairs, vocab, device, batch=128,
         "error_rate_key_early": (tertile_err[0] / tertile_n[0]) if tertile_n[0] else float("nan"),
         "error_rate_key_mid": (tertile_err[1] / tertile_n[1]) if tertile_n[1] else float("nan"),
         "error_rate_key_late": (tertile_err[2] / tertile_n[2]) if tertile_n[2] else float("nan"),
-        "errors_key_missed_share": ((key_wrong_n) / n_err) if n_err and n_err > 0 else float("nan"),
+        "errors_key_missed_share": (key_wrong_n / max(n_err, 1)) if n_err else float("nan"),
         "attn_mass_on_key_error_key_hit": (
             key_right_total / key_right_n) if key_right_n else float("nan"),
         "attn_mass_on_key_error_key_missed": (
@@ -492,6 +492,8 @@ def collect_stats_and_errors(model, n_pairs, vocab, device, batch=128,
             c - e for c, e in zip(summary["attn_mass_on_key_correct_by_layer"],
                                   summary["attn_mass_on_key_error_by_layer"])]
         summary["n_layers_seen"] = int(n_layers_seen)
+    for module, training in training_states.items():
+        module.train(training)
     return stats, {"cases": cases, "summary": summary}
 
 
@@ -704,27 +706,28 @@ def eval_linked_lengths(model, n_pairs, vocab, device, lengths, batch=256,
 
     training_states = {module: module.training for module in model.modules()}
     try:
-        model.eval()
-        gen = torch.Generator(device=device).manual_seed(
-            stream_seed_key(seed))
-        correct = {length: [] for length in parsed}
-        for i in range(batches):
-            idx, tgt, meta = make_batch(batch, n_pairs, vocab, device,
-                                        gen=gen)
-            validate_batch(idx, tgt, meta, vocab, diagnostics=False)
-            cur_idx, cur_meta, cur_pairs = idx, meta, n_pairs
-            for length in parsed:
-                if length != cur_pairs:
-                    link_gen = torch.Generator(device=device).manual_seed(
-                        stream_seed_key(link_seed + 1000003 * length + i))
-                    cur_idx, _, cur_meta = make_length_linked_batch(
-                        cur_idx, cur_meta, cur_pairs, length, vocab,
-                        gen=link_gen)
-                    cur_pairs = length
-                logits, _, _ = model(cur_idx)
-                pred = logits.squeeze(1).argmax(-1)
-                correct[length].append(
-                    pred.eq(cur_meta["answer"]).detach().cpu())
+        with torch.no_grad():
+            model.eval()
+            gen = torch.Generator(device=device).manual_seed(
+                stream_seed_key(seed))
+            correct = {length: [] for length in parsed}
+            for i in range(batches):
+                idx, tgt, meta = make_batch(batch, n_pairs, vocab, device,
+                                            gen=gen)
+                validate_batch(idx, tgt, meta, vocab, diagnostics=False)
+                cur_idx, cur_meta, cur_pairs = idx, meta, n_pairs
+                for length in parsed:
+                    if length != cur_pairs:
+                        link_gen = torch.Generator(device=device).manual_seed(
+                            stream_seed_key(link_seed + 1000003 * length + i))
+                        cur_idx, _, cur_meta = make_length_linked_batch(
+                            cur_idx, cur_meta, cur_pairs, length, vocab,
+                            gen=link_gen)
+                        cur_pairs = length
+                    logits, _, _ = model(cur_idx)
+                    pred = logits.squeeze(1).argmax(-1)
+                    correct[length].append(
+                        pred.eq(cur_meta["answer"]).detach().cpu())
         cat = {}
         for length in parsed:
             parts = correct[length]
@@ -824,7 +827,7 @@ def encode_correct_mask(correct: torch.Tensor) -> str:
             "correctness values must be real booleans/0-1, got "
             f"{type(correct).__name__}") from exc
     if raw.is_complex():
-        raise ValueError("correctness values must be real booleans/0-1")
+        raise ValueError("correctness values must be real booleans/ max(0 - 1, 1)")
     if raw.is_floating_point() and (
             not bool(torch.isfinite(raw).all())
             or not bool(raw.eq(raw.round()).all())):

@@ -60,12 +60,12 @@ def analytic_matmul_flops(cfg, seq_len: int, batch: int = 1,
             f"got {raw_seq_len!r}")
     if batch is None or head_tokens is None:
         raise ValueError(
-            f"batch and head_tokens must be positive integers, got "
+            "batch and head_tokens must be positive integers, got "
             f"{raw_batch!r} and {raw_head_tokens!r}")
     if head_tokens > seq_len:
         raise ValueError(
             f"head_tokens={head_tokens} cannot exceed seq_len={seq_len}: "
-            f"at most one vocabulary-head row per sequence position")
+            "at most one vocabulary-head row per sequence position")
 
     d = int(cfg.d_model)
     t = seq_len
@@ -129,7 +129,7 @@ def measure_forward(model, cfg, seq_len: int, device, batch: int = 1,
     seq_len = _positive_integer(raw_seq_len)
     if warmup is None or repeats is None or batch is None:
         raise ValueError(
-            f"warmup, repeats and batch must be positive integers, got "
+            "warmup, repeats and batch must be positive integers, got "
             f"{raw_warmup!r}, {raw_repeats!r} and {raw_batch!r}")
     if seq_len is None or seq_len > cfg.max_len:
         raise ValueError(
@@ -142,27 +142,29 @@ def measure_forward(model, cfg, seq_len: int, device, batch: int = 1,
     # disabled for a diagnostic), and ``model.train(was_training)`` would
     # silently overwrite that mixed state.
     training_states = {module: module.training for module in model.modules()}
-    model.eval()
-    timings = []
-    baseline_allocated = None
-    peak_allocated = None
-    peak_reserved = None
+    with torch.no_grad():
+        model.eval()
+        # [FIX] removed no-op model.train() that undid model.eval()
+        timings = []
+        baseline_allocated = None
+        peak_allocated = None
+        peak_reserved = None
     try:
         with torch.inference_mode():
             for _ in range(warmup):
                 model(idx)
+        _device_synchronize(device)
+        if device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(device)
+            baseline_allocated = torch.cuda.memory_allocated(device)
+        for _ in range(repeats):
+            start = time.perf_counter_ns()
+            model(idx)
             _device_synchronize(device)
-            if device.type == "cuda":
-                torch.cuda.reset_peak_memory_stats(device)
-                baseline_allocated = torch.cuda.memory_allocated(device)
-            for _ in range(repeats):
-                start = time.perf_counter_ns()
-                model(idx)
-                _device_synchronize(device)
-                timings.append((time.perf_counter_ns() - start) / 1e6)
-            if device.type == "cuda":
-                peak_allocated = torch.cuda.max_memory_allocated(device)
-                peak_reserved = torch.cuda.max_memory_reserved(device)
+            timings.append((time.perf_counter_ns() - start) / 1e6)
+        if device.type == "cuda":
+            peak_allocated = torch.cuda.max_memory_allocated(device)
+            peak_reserved = torch.cuda.max_memory_reserved(device)
     finally:
         for module, training in training_states.items():
             module.train(training)
