@@ -1,0 +1,866 @@
+# Code Review Report: cage-attention
+**Date:** 2026-11-28 23:02
+**Reviewer:** Automated Code Review Agent
+
+## Summary
+- **Total Issues:** 423
+  - Errors: 0
+  - Warnings: 1
+  - Info: 422
+- **Auto-fixes Applied:** 0
+
+## Bug Risk Issues (2)
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_artifacts.py:270** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/cage-attention/cage/runlock.py:83** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+
+## Methodology Issues (173)
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_audit.py:1253** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:42** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:47** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:61** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:65** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:118** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:123** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:127** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:200** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:209** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:220** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:225** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:269** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:275** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:284** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:292** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:296** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:311** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:743** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:744** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:748** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:750** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:766** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:771** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_task.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_task.py:19** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_loop.py:628** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/baselines.py:161** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/baselines.py:170** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/baselines.py:179** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/baselines.py:202** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/baselines.py:286** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/baselines.py:304** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/data.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/cage-attention/cage/efficiency.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_audits.py:75** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_design.py:658** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_design.py:921** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_environment.py:0** — Data splitting found without explicit stratification or random_state
+  - Suggestion: Use stratify parameter and fixed random_state for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_gates.py:0** — Data splitting found without explicit stratification or random_state
+  - Suggestion: Use stratify parameter and fixed random_state for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_training.py:411** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:222** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:269** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:276** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:286** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:293** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:311** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:317** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:321** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:329** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:334** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:349** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:355** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:362** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:367** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:647** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:651** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:716** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:722** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:725** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:728** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:731** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:783** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:791** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:799** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:865** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:888** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:898** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/model.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/cage-attention/cage/repro.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/cage-attention/cage/train.py:129** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/cage/train.py:341** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/ci_gate.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/cage-attention/ci_gate.py:139** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_ablation_dose_response.py:31** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_ablation_dose_response.py:47** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_ablation_dose_response.py:75** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_ablation_dose_response.py:88** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_ablation_dose_response.py:111** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_ablation_dose_response.py:119** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_ablation_dose_response.py:123** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_ablation_dose_response.py:144** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_ablation_dose_response.py:147** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_association_audit.py:254** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_association_audit.py:288** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_association_audit.py:324** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_association_audit.py:333** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_association_audit.py:347** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_association_audit.py:357** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_association_audit.py:367** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_association_audit.py:383** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_counterfactual_eval.py:465** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_counterfactual_eval.py:473** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_curve_points.py:62** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_data_contract.py:214** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_data_contract.py:496** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_data_contract.py:497** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_data_contract.py:503** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_data_contract.py:504** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_decision_rule_calibration.py:25** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_design_preparation.py:1888** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_design_preparation.py:1903** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_design_preparation.py:1915** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_design_preparation.py:1931** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_design_preparation.py:1973** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_difficulty_eval.py:44** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_difficulty_eval.py:594** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_generator_calibration.py:17** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_generator_calibration.py:32** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_generator_calibration.py:62** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_generator_calibration.py:89** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_generator_calibration.py:121** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_generator_calibration.py:131** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_generator_calibration.py:133** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_generator_calibration.py:142** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_generator_calibration.py:146** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_gradcheck.py:311** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_linked_length.py:56** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_linked_length.py:114** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_linked_length.py:124** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_linked_length.py:125** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_linked_length.py:126** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:41** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:69** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:71** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:90** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:108** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:141** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:158** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:180** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:206** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:281** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:296** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:316** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:337** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:351** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:366** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:380** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:389** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:403** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:405** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:420** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:434** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:451** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:470** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:483** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:503** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_methodology_controls.py:527** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_multiplicity_models.py:66** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_multiplicity_models.py:70** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_position_conflation_ablation.py:57** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_position_conflation_ablation.py:284** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_position_conflation_ablation.py:294** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_selfchecks.py:54** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_selfchecks.py:430** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_selfchecks.py:442** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_selfchecks.py:457** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_selfchecks.py:467** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_selfchecks.py:469** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_selfchecks.py:494** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_selfchecks.py:500** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_selfchecks.py:886** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_selfchecks.py:1544** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_selfchecks.py:1566** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_sign_flip.py:83** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_sign_flip.py:85** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_sign_flip.py:97** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_single_factor_contract.py:34** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_single_factor_design.py:41** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_stream_folds.py:237** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_stream_folds.py:251** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_stream_folds.py:262** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_stream_folds.py:265** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+
+## Security Issues (1)
+- 🟡 **/root/userdata/workspace/cage-attention/cage/_fragments.py:40** — Use of exec() is a security risk
+  - Suggestion: Avoid eval/exec; use safer alternatives
+
+## Quality Issues (4)
+- 🔵 **/root/userdata/workspace/cage-attention/cage/data.py:0** — Multiple potentially unused imports: Mapping, annotations, bisect, hashlib, math
+  - Suggestion: Review and remove unused imports
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/__init__.py:0** — Multiple potentially unused imports: Cfg, GATES, LOCK_EXIT_CODE, Mapping, NORMS...
+  - Suggestion: Review and remove unused imports
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:0** — Multiple potentially unused imports: Mapping, NormalDist, StatisticsError, annotations, operator
+  - Suggestion: Review and remove unused imports
+- 🔵 **/root/userdata/workspace/cage-attention/cage/train.py:0** — Multiple potentially unused imports: DEFAULT_DIFFICULTY_KEY_BINS, F, _bootstrap_args_ok, _bootstrap_seed, _finite_moments...
+  - Suggestion: Review and remove unused imports
+
+## Style Issues (243)
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_audit.py:427** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_audit.py:889** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_audit.py:1521** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_audit.py:1573** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:134** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:138** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:173** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:527** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:610** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:618** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:632** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:646** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:647** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:823** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_selfcheck.py:890** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_task.py:213** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_task.py:281** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_task.py:404** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_task.py:484** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_task.py:499** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_task.py:596** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_task.py:625** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_task.py:649** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_task.py:689** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_task.py:714** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_task.py:738** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_task.py:760** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_task.py:791** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_data_task.py:1056** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_calibration.py:72** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_calibration.py:488** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:56** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:124** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:125** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:125** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:139** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:141** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:218** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:304** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:351** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:423** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:444** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:445** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:445** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:756** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:759** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:803** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:804** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:823** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:872** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:1263** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_inference.py:1337** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:91** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:91** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:234** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:264** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:264** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:286** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:326** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:361** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:404** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:410** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:410** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:431** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:431** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:449** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:454** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:474** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:500** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:535** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:535** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:538** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:557** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:563** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:567** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:591** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:659** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:759** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:769** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:775** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:872** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:900** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:1004** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:1018** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:1018** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:1051** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:1057** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:1057** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:1108** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:1122** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:1122** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:1186** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_ranking.py:1294** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:81** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:83** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:85** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:87** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:89** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:248** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:252** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:256** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:256** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:405** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:405** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:411** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:426** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:426** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:455** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:481** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:489** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:492** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:512** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:527** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:621** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_metrics_robustness.py:873** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_eval.py:508** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_eval.py:570** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_eval.py:634** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_eval.py:634** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_eval.py:640** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_eval.py:640** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_eval.py:663** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_eval.py:863** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_eval.py:1378** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_eval.py:1380** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_eval.py:1382** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_eval.py:1405** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_loop.py:838** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_loop.py:838** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_loop.py:845** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_loop.py:994** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_loop.py:1148** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_loop.py:1404** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_loop.py:1479** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_recipe.py:351** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_recipe.py:355** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_recipe.py:358** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/_train_recipe.py:363** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/baselines.py:275** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_analysis_plan.py:661** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_artifacts.py:483** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_artifacts.py:1333** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_audits.py:532** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_baselines.py:145** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_baselines.py:352** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_contrastlog_finalize.py:49** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_contrasts.py:245** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_contrasts.py:245** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_contrasts.py:485** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_contrasts.py:646** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_contrasts.py:672** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_contrasts.py:692** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_contrasts.py:692** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_contrasts.py:696** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_contrasts.py:699** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_contrasts.py:1144** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_contrasts.py:1144** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_design.py:277** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_design.py:324** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_design.py:1019** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_design.py:1084** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_design.py:1087** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_design.py:1093** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_design.py:1095** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_design.py:1113** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_e1.py:685** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_e2.py:462** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_e2.py:475** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_e3_cli.py:64** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_e3_cli.py:70** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_e3_cli.py:70** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_e3_cli.py:411** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_e3_cli.py:1185** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_e3_cli.py:1366** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_gates.py:436** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_gates.py:440** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_gates.py:510** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_gates.py:1017** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_planning.py:291** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_single_factor.py:101** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_single_factor.py:104** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_single_factor.py:126** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_study_design.py:167** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_study_design.py:216** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_synthesis.py:304** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_synthesis.py:376** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_synthesis.py:467** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_synthesis.py:535** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_synthesis.py:1464** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_synthesis.py:1466** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_training.py:233** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_training.py:809** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/experiments/_training.py:810** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:377** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:442** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:486** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:511** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:515** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:521** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:529** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:554** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:557** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:561** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:566** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:630** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:657** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:692** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:693** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:735** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:760** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:785** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:786** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:787** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:788** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:826** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:835** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/metrics.py:895** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/model.py:448** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/model.py:752** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/model.py:798** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/model.py:993** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/model.py:1875** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/repro.py:408** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/repro.py:489** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/repro.py:491** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/train.py:404** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/train.py:420** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/train.py:423** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/train.py:823** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/cage/train.py:916** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/run_experiment.py:153** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/run_experiment.py:158** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/run_experiment.py:195** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_association_audit.py:271** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_association_audit.py:273** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_design_preparation.py:100** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_design_preparation.py:165** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_difficulty_eval.py:301** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_difficulty_eval.py:304** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_difficulty_eval.py:325** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_difficulty_eval.py:465** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_e1_comparison_design.py:278** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/cage-attention/tests/test_stream_folds.py:302** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
