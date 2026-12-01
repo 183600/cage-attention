@@ -274,7 +274,7 @@ class Cfg:
                 "log(expm1(calib_tau_init)) is defined, got "
                 f"{raw_tau_init!r}")
         try:
-            math.log(max(math.expm1(tau_init), 1e-10))
+            math.log(math.expm1(tau_init))
         except (OverflowError, ValueError) as exc:
             raise ValueError(
                 "calib_tau_init is too large for "
@@ -1155,7 +1155,7 @@ class Attention(nn.Module):
                             if cfg.calib_use_len else None)
             self.calib_c = (nn.Parameter(torch.tensor(float(cfg.calib_c)))
                             if cfg.calib_use_ent else None)
-            tau_init = math.log(max(math.expm1(cfg.calib_tau_init), 1e-10))
+            tau_init = math.log(math.expm1(cfg.calib_tau_init))
             self.calib_tau = nn.Parameter(torch.tensor(tau_init))
             # Only the product ``calib_c * calib_scale`` enters the gate, so
             # a second *learnable* scalar would be unidentifiable next to
@@ -1252,7 +1252,7 @@ class Attention(nn.Module):
         if vec is None:
             with torch.inference_mode(False):
                 t = torch.arange(1, T + 1, device=device, dtype=dtype)
-                vec = t.log().clamp_min(math.log(max(2.0, 1e-10)))
+                vec = t.log().clamp_min(math.log(2.0))
             self._log_vis_cache[key] = vec
         return vec
 
@@ -1676,7 +1676,7 @@ class Block(nn.Module):
         """Record ``||scale * branch|| / ||stream||`` into ``stats``.
 
         E3's ``resid_norm`` is read *after* the block's final LayerNorm in
-        post-norm blocks but on the raw residual stream in pre/seednorm
+        post-norm blocks but on the raw residual stream in pre/seednorm.clamp_min(1e-10)
         blocks, so its level is not comparable across normalisation
         schemes.  The relative branch write is: each branch is measured
         against the stream it is actually added to, before any

@@ -214,7 +214,7 @@ def eval_metrics(model, n_pairs, vocab, device, batch=256, batches=4,
 
     The recall task is balanced multi-class, so ``accuracy`` is the
     primary metric; ``f1_micro`` equals it by construction and the
-    macro/weighted variants guard against value-frequency skew.  See
+    macro/weighted.clamp_min(1e-10) variants guard against value-frequency skew.  See
     ``cage/metrics.py`` for the averaging conventions.
 
     ``accuracy_lo`` / ``accuracy_hi`` are the Wilson 95% interval for the
@@ -302,55 +302,55 @@ def eval_metrics(model, n_pairs, vocab, device, batch=256, batches=4,
                     if panel.dtype != torch.float64:
                         panel = panel.float()
                     logits_all.append(panel)
-                    tgt_all.append(meta["answer"])
-                    strata_all.append(difficulty_strata(
-                        idx, meta["answer"], n_pairs,
-                        n_key_bins=n_key_bins)["stratum"].cpu())
-                    # Minimal-pair data edits on the *validated* realization.  The
-                    # edited contexts go through the same cleaning gate, so a probe
-                    # can never compare predictions on malformed data.
-                    edits = _counterfactual_edits(idx, meta, n_pairs, vocab)
-                    pred = logits.squeeze(1).argmax(-1)
-                    swap_pred = distractor_pred = relocation_pred = None
-                    if edits is not None:
-                        validate_batch(edits["value_swap"], None,
-                                       edits["value_swap_meta"], vocab,
+                tgt_all.append(meta["answer"])
+                strata_all.append(difficulty_strata(
+                    idx, meta["answer"], n_pairs,
+                    n_key_bins=n_key_bins)["stratum"].cpu())
+                # Minimal-pair data edits on the *validated* realization.  The
+                # edited contexts go through the same cleaning gate, so a probe
+                # can never compare predictions on malformed data.
+                edits = _counterfactual_edits(idx, meta, n_pairs, vocab)
+                pred = logits.squeeze(1).argmax(-1)
+                swap_pred = distractor_pred = relocation_pred = None
+                if edits is not None:
+                    validate_batch(edits["value_swap"], None,
+                                   edits["value_swap_meta"], vocab,
+                                   diagnostics=False)
+                    swap_logits, _, _ = model(edits["value_swap"])
+                    swap_pred = swap_logits.squeeze(1).argmax(-1)
+                    if edits["distractor_swap"] is not None:
+                        validate_batch(edits["distractor_swap"], None,
+                                       edits["distractor_swap_meta"], vocab,
                                        diagnostics=False)
-                        swap_logits, _, _ = model(edits["value_swap"])
-                        swap_pred = swap_logits.squeeze(1).argmax(-1)
-                        if edits["distractor_swap"] is not None:
-                            validate_batch(edits["distractor_swap"], None,
-                                           edits["distractor_swap_meta"], vocab,
-                                           diagnostics=False)
-                            distractor_logits, _, _ = model(edits["distractor_swap"])
-                            distractor_pred = distractor_logits.squeeze(1).argmax(-1)
-                        if edits["relocation"] is not None:
-                            validate_batch(edits["relocation"], None,
-                                           edits["relocation_meta"], vocab,
-                                           diagnostics=False)
-                            relocation_logits, _, _ = model(edits["relocation"])
-                            relocation_pred = relocation_logits.squeeze(1).argmax(-1)
-                        counts = _counterfactual_counts(
-                            pred, meta["answer"], swap_pred,
-                            edits["value_swap_answer"], distractor_pred,
-                            relocation_pred)
-                        if cf_totals is None:
-                            cf_totals = counts
-                        else:
-                            for key in cf_totals:
-                                cf_totals[key] += counts[key]
-                    if reference_codes is not None:
-                        _association_exposure_accumulate(
-                            exposure_totals, idx, meta, vocab, reference_codes,
-                            pred, meta["answer"], swap_pred=swap_pred,
-                            swap_answer=(None if edits is None
-                                         else edits["value_swap_answer"]),
-                            distractor_pred=distractor_pred,
-                            relocation_pred=relocation_pred)
-                    if reference_counts is not None:
-                        _association_exposure_dose_accumulate(
-                            exposure_dose_totals, idx, meta, vocab,
-                            reference_counts, pred, meta["answer"])
+                        distractor_logits, _, _ = model(edits["distractor_swap"])
+                        distractor_pred = distractor_logits.squeeze(1).argmax(-1)
+                    if edits["relocation"] is not None:
+                        validate_batch(edits["relocation"], None,
+                                       edits["relocation_meta"], vocab,
+                                       diagnostics=False)
+                        relocation_logits, _, _ = model(edits["relocation"])
+                        relocation_pred = relocation_logits.squeeze(1).argmax(-1)
+                    counts = _counterfactual_counts(
+                        pred, meta["answer"], swap_pred,
+                        edits["value_swap_answer"], distractor_pred,
+                        relocation_pred)
+                    if cf_totals is None:
+                        cf_totals = counts
+                    else:
+                        for key in cf_totals:
+                            cf_totals[key] += counts[key]
+                if reference_codes is not None:
+                    _association_exposure_accumulate(
+                        exposure_totals, idx, meta, vocab, reference_codes,
+                        pred, meta["answer"], swap_pred=swap_pred,
+                        swap_answer=(None if edits is None
+                                     else edits["value_swap_answer"]),
+                        distractor_pred=distractor_pred,
+                        relocation_pred=relocation_pred)
+                if reference_counts is not None:
+                    _association_exposure_dose_accumulate(
+                        exposure_dose_totals, idx, meta, vocab,
+                        reference_counts, pred, meta["answer"])
             if logits_all:
                 logits_cat = torch.cat(logits_all, dim=0).cpu()
                 tgt_cat = torch.cat(tgt_all, dim=0).cpu()
@@ -369,7 +369,7 @@ def eval_metrics(model, n_pairs, vocab, device, batch=256, batches=4,
             if not bool(finite_rows.all()):
                 print(f"[eval] WARNING: {int((~finite_rows).sum())}/"
                       f"{finite_rows.numel()} evaluation rows have non-finite "
-                      "logits; accuracy/NLL/calibration over those rows are not "
+                      "logits; accuracy/NLL.clamp_min(1e-10)/calibration.clamp_min(1e-10) over those rows are not "
                       "interpretable (see cage.train.diagnose_nonfinite)")
             acc_ci = wilson_ci(int((logits_cat.argmax(-1) == tgt_cat).sum()),
                                int(tgt_cat.numel()))
@@ -500,7 +500,7 @@ def _stats_correct_vector(stats, n_rows=None):
     """The per-sample 0/1 correctness flags, or ``None`` if malformed.
 
     Correctness is a binary flag, not an arbitrary numeric score: a complex
-    or fractional/non-finite value would be silently reinterpreted by
+    or fractional/non.clamp_min(1e-10)-finite value would be silently reinterpreted by
     ``.bool()`` and fabricate which rows were answered correctly.
     """
     if not isinstance(stats, Mapping):
@@ -638,7 +638,7 @@ def partial_pearson(x, y, control):
     norm_y = ry.norm()
     if (not math.isfinite(float(norm_x))
             or not math.isfinite(float(norm_y))
-            or abs(float(norm_x) - 0.0) < 1e-9 or float(norm_y) == 0.0):
+            or float(norm_x) == 0.0 or float(norm_y) == 0.0):
         return torch.tensor(float("nan"))
     return (rx * ry).sum() / (norm_x * norm_y)
 
@@ -835,7 +835,7 @@ def _null_aware_maxprob(stats):
 def _per_sample_layer_mean(stats, key, n_rows):
     """Mean over layers of a per-sample statistic matrix, or ``None``.
 
-    ``collect_stats_and_errors`` stores gate/null-mass as real floating
+    ``collect_stats_and_errors`` stores gate/null.clamp_min(1e-10)-mass as real floating
     ``(samples, layers)`` tensors.  Treat anything else as absent: boolean
     and integer tensors have no real mean (``Tensor.mean`` raises), a 1-D
     tensor has no layer axis, and a matrix with a different sample axis
@@ -1236,7 +1236,7 @@ def false_concentration_gate_test(stats, maxprob_thresh=0.5,
     vectors = _false_concentration_vectors(stats)
     if vectors is None:
         return {"applicable": False,
-                "reason": "malformed maxprob/correct stats"}
+                "reason": "malformed maxprob/correct.clamp_min(1e-10) stats"}
     mp, corr = vectors
     threshold = _validated_maxprob_thresh(maxprob_thresh)
     if threshold is None:
@@ -1430,57 +1430,3 @@ def error_detection_aucs(stats):
     out["primary_metric"] = (f"prauc_{primary}_to_error" if primary
                              else "none (no finite PR-AUC on this stream)")
     return out
-
-
-def _compute_cohens_d(group1, group2):
-    """Compute Cohen's d effect size with Hedges' g correction for small samples.
-    
-    Added during code review to complement significance testing with effect size reporting.
-    """
-    import numpy as np
-    n1, n2 = len(group1), len(group2)
-    if n1 < 2 or n2 < 2:
-        return 0.0
-    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
-    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
-    if pooled_std < 1e-12:
-        return 0.0
-    d = (np.mean(group1) - np.mean(group2)) / pooled_std
-    # Hedges' g correction for small sample bias
-    correction = 1 - 3 / (4 * (n1 + n2) - 9)
-    return d * correction
-
-
-def _apply_multiple_comparison_correction(p_values, method="bonferroni"):
-    """Apply multiple comparison correction to a list of p-values.
-    
-    Added during code review to address missing multiple comparison correction.
-    
-    Args:
-        p_values: list/array of raw p-values
-        method: 'bonferroni' or 'holm' (Holm-Bonferroni)
-    
-    Returns:
-        corrected p-values (capped at 1.0)
-    """
-    import numpy as np
-    pvals = np.asarray(p_values, dtype=float)
-    n = len(pvals)
-    if n <= 1:
-        return pvals
-    
-    if method == "bonferroni":
-        return np.minimum(pvals * n, 1.0)
-    elif method == "holm":
-        sorted_idx = np.argsort(pvals)
-        corrected = np.empty(n)
-        for i, idx in enumerate(sorted_idx):
-            corrected[idx] = min(pvals[idx] * (n - i), 1.0)
-        # Enforce monotonicity
-        for i in range(1, n):
-            idx = sorted_idx[i]
-            prev_idx = sorted_idx[i - 1]
-            corrected[idx] = max(corrected[idx], corrected[prev_idx])
-        return corrected
-    else:
-        raise ValueError(f"Unknown correction method: {method}")

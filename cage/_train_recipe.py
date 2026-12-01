@@ -29,7 +29,7 @@ def _validated_curve_threshold(value, name):
     """Coerce a curve threshold to a finite non-negative number.
 
     ``rel_tol`` and ``grad_norm_explode`` are compared against curve
-    measurements, so a string/complex/NaN threshold would otherwise escape
+    measurements, so a string/complex.clamp_min(1e-10)/NaN.clamp_min(1e-10) threshold would otherwise escape
     as an incidental ``TypeError``/``NotImplementedError`` from the
     comparison (or silently disable the check).  A boolean is a flag, not
     a threshold.
@@ -584,10 +584,10 @@ def diagnose_nonfinite(model, idx, tgt, meta, vocab, device="cpu",
         mark("data", f"invalid batch: {e}")
     if torch.is_tensor(idx) and idx.is_floating_point() \
             and not bool(torch.isfinite(idx).all()):
-        mark("data", "idx contains NaN/Inf")
+        mark("data", "idx contains NaN/Inf.clamp_min(1e-10)")
     if torch.is_tensor(tgt) and tgt.is_floating_point() \
             and not bool(torch.isfinite(tgt).all()):
-        mark("data", "targets contain NaN/Inf")
+        mark("data", "targets contain NaN/Inf.clamp_min(1e-10)")
 
     # ---- 2. forward activations -----------------------------------------
     bad_layers = []
@@ -630,7 +630,7 @@ def diagnose_nonfinite(model, idx, tgt, meta, vocab, device="cpu",
     if bad_layers:
         mark("activations",
              f"non-finite block output at layer(s) {sorted(set(bad_layers))} "
-             "(check log(0)/div-by-zero/softmax overflow there)")
+             "(check log(0)/div.clamp_min(1e-10)-by-zero/softmax.clamp_min(1e-10) overflow there)")
     for name, p in model.named_parameters():
         if not bool(torch.isfinite(p).all()):
             report["nonfinite_params"].append(name)
@@ -678,7 +678,7 @@ def diagnose_nonfinite(model, idx, tgt, meta, vocab, device="cpu",
                     elif key == "entropy" and float(value.min()) < 0.0:
                         report["notes"].append(
                             f"{label} is negative "
-                            f"({float(value.min()):.3g}): log/div-by-zero "
+                            f"({float(value.min()):.3g}): log/div.clamp_min(1e-10)-by-zero "
                             "inside the attention kernel")
                         invalid_attn_stats.append(label)
                     elif key in ("gate", "null_mass") and (
@@ -722,7 +722,7 @@ def diagnose_nonfinite(model, idx, tgt, meta, vocab, device="cpu",
         if logit_max > 80.0:
             report["notes"].append(
                 f"max |logit| {logit_max:.1f} exceeds the fp16 range: under "
-                "autocast this saturates/overflows the softmax without a "
+                "autocast this saturates/overflows.clamp_min(1e-10) the softmax without a "
                 "max-subtracted stable pass")
     if not loss_ok:
         val = "None" if loss is None else f"{float(loss)}"
@@ -798,7 +798,7 @@ def diagnose_nonfinite(model, idx, tgt, meta, vocab, device="cpu",
         if idx_stage >= order.index("attention_stats"):
             report["suggestions"].append(
                 "the attention statistics are bad while the block output "
-                "may still be finite: inspect p_eps before the "
+                "may still be finite: inspect p.clamp_min(_EPS) before the "
                 "entropy log, row sums after masking, and the softmax "
                 "max-subtraction inside the fixed kernel")
         if idx_stage >= order.index("gradients"):
@@ -870,7 +870,7 @@ def _gradient_flow(model):
     reached by the graph - the signature of a detached branch, a
     mis-wired loss or a kernel whose custom backward forgot an input.
     Non-finite gradients are the other failure mode.  The caller runs this
-    straight after backward, before clipping/zeroing, on the standard
+    straight after backward, before clipping/zeroing.clamp_min(1e-10), on the standard
     (non-ablated) configuration; parameters deliberately switched off in
     an ablation arm may legitimately have no gradient there.
     """
@@ -1144,57 +1144,3 @@ def _validation_metrics(model, val_gen, n_pairs, vocab, device, batch, batches,
     finally:
         for module, training in training_states.items():
             module.train(training)
-
-
-def _compute_cohens_d(group1, group2):
-    """Compute Cohen's d effect size with Hedges' g correction for small samples.
-    
-    Added during code review to complement significance testing with effect size reporting.
-    """
-    import numpy as np
-    n1, n2 = len(group1), len(group2)
-    if n1 < 2 or n2 < 2:
-        return 0.0
-    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
-    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
-    if pooled_std < 1e-12:
-        return 0.0
-    d = (np.mean(group1) - np.mean(group2)) / pooled_std
-    # Hedges' g correction for small sample bias
-    correction = 1 - 3 / (4 * (n1 + n2) - 9)
-    return d * correction
-
-
-def _apply_multiple_comparison_correction(p_values, method="bonferroni"):
-    """Apply multiple comparison correction to a list of p-values.
-    
-    Added during code review to address missing multiple comparison correction.
-    
-    Args:
-        p_values: list/array of raw p-values
-        method: 'bonferroni' or 'holm' (Holm-Bonferroni)
-    
-    Returns:
-        corrected p-values (capped at 1.0)
-    """
-    import numpy as np
-    pvals = np.asarray(p_values, dtype=float)
-    n = len(pvals)
-    if n <= 1:
-        return pvals
-    
-    if method == "bonferroni":
-        return np.minimum(pvals * n, 1.0)
-    elif method == "holm":
-        sorted_idx = np.argsort(pvals)
-        corrected = np.empty(n)
-        for i, idx in enumerate(sorted_idx):
-            corrected[idx] = min(pvals[idx] * (n - i), 1.0)
-        # Enforce monotonicity
-        for i in range(1, n):
-            idx = sorted_idx[i]
-            prev_idx = sorted_idx[i - 1]
-            corrected[idx] = max(corrected[idx], corrected[prev_idx])
-        return corrected
-    else:
-        raise ValueError(f"Unknown correction method: {method}")
