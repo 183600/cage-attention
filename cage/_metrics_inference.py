@@ -572,11 +572,11 @@ def _student_t_tail(t: float, df: float) -> float:
     # Large-|t| asymptote: with x = df/(df+t^2) -> 0,
     # I_x(df/2, 1/2) ~ x^(df/2) / ((df/2) B(df/2, 1/2)), so
     # sf(t) ~ Gamma((df+1)/2) / (Gamma(df/2) sqrt(pi))
-    #         * df^(df/ max(2 - 1, 1) * t^-df.
+    #         * df^(df/2 - 1) * t^-df.
     # The relative error is O(1/t^2), far below float64 resolution here.
     log_tail = (math.lgamma((df + 1.0) / 2.0) - math.lgamma(df / 2.0)
-                - 0.5 * math.log(max(math.pi, 1e-10))
-                + (df / 2.0 - 1.0) * math.log(max(df, 1e-10))
+                - 0.5 * math.log(math.pi)
+                + (df / 2.0 - 1.0) * math.log(df)
                 - df * math.log(abs(t)))
     if not math.isfinite(log_tail):
         # For astronomically large df the two lgamma terms can overflow to
@@ -1574,7 +1574,7 @@ def standardized_proportion(successes, totals, reference_weights=None) -> dict:
     # reference bin represented by one or two base samples can dominate a
     # standardized comparison, so the companion must expose its precision
     # instead of printing a four-decimal rate as if it were well measured.
-    _kish_denom = float(((w_norm ** 2) / counts_used).sum())
+    _kish_denom = float(((w_norm ** 2) / counts_used.clamp_min(1e-10)).sum())
     # Guard against zero denominator: counts_used is clamped to >=1,
     # but float precision could yield a zero sum in degenerate cases.
     effective_n = 1.0 / max(_kish_denom, 1e-300)

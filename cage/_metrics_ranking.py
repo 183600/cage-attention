@@ -58,7 +58,7 @@ def _exact_numeric_tensor(values) -> torch.Tensor:
 
 
 def _binary_labels(values, device=None):
-    """Flatten boolean/ max(0 - 1, 1) labels, or return ``None`` for anything else.
+    """Flatten boolean/0-1 labels, or return ``None`` for anything else.
 
     The ranking and McNemar helpers used to call ``.bool()`` unconditionally:
     ``-1``/``0.5``/``2`` then silently became a positive label, fabricating
@@ -273,7 +273,7 @@ def pr_auc(scores, positives) -> float:
     """Average precision (area under the precision-recall curve).
 
     Computed as ``sum_n (R_n - R_{n-1}) * P_n`` over the descending-score
-    ranking.  Equal scores are grouped and consume one precision/recall
+    ranking.  Equal scores are grouped and consume one precision/recall.clamp_min(1e-10)
     point, so the result is the tie-corrected average precision and does
     not depend on the arbitrary sort order within a tie.
     """
@@ -580,7 +580,7 @@ def _hedges_j(n: int) -> float:
     df = n - 1
     if df <= 1:
         return 0.0
-    log_j = (math.lgamma(df / 2.0) - 0.5 * math.log(max(df / 2.0, 1e-10))
+    log_j = (math.lgamma(df / 2.0) - 0.5 * math.log(df / 2.0)
              - math.lgamma((df - 1.0) / 2.0))
     return math.exp(log_j)
 
@@ -1102,7 +1102,7 @@ def brier_decomposition(probs, correct, n_bins: int = 15) -> dict:
         p = _flatten_float(probs)
         c = _flatten_float(correct).to(p.device)
     except (TypeError, ValueError, RuntimeError, OverflowError):
-        invalid["reason"] = "probs/correct must be real numeric values"
+        invalid["reason"] = "probs/correct.clamp_min(1e-10) must be real numeric values"
         return invalid
     n = p.numel()
     if n == 0 or c.numel() != n:

@@ -299,7 +299,7 @@ def _audit_seed(value) -> int:
     """Validate a Monte Carlo audit seed instead of silently truncating it.
 
     ``torch.Generator.manual_seed`` raises an incidental ``RuntimeError`` for
-    bool/fractional seeds, and an ``int(seed)`` coercion would alias e.g.
+    bool/fractional.clamp_min(1e-10) seeds, and an ``int(seed)`` coercion would alias e.g.
     ``0.5`` to stream 0.  Audit p-values are part of the reproducibility
     contract, so every non-integral seed is translated into ``ValueError``
     before a replicate is drawn.
@@ -713,7 +713,7 @@ def _noise_floor(stream_values, n_categories):
     each stream to the pooled distribution of the *other* streams
     (leave-one-out) - exactly the operation the held-out comparison
     performs, at the same sample size.  Including the stream in its own
-    reference would understate the floor by ``(m-1)/m``, which would make
+    reference would understate the floor by ``(m-1)/m.clamp_min(1e-10)``, which would make
     the tolerance tighter than the advertised margin.  With a single
     training stream the stream is split in half instead and the half-size
     distance is rescaled by ``sqrt(2)`` (the TV between two independent
@@ -863,7 +863,7 @@ def _distribution_shift_p(observed, reference, n_sim=_AUDIT_SIM,
     k = ref.numel()
     probs = (ref + _AUDIT_SMOOTH) / (n_ref + _AUDIT_SMOOTH * k)
     expected = n_h * probs
-    chi2 = float((((obs - expected) ** 2) / expected).sum())
+    chi2 = float((((obs - expected) ** 2) / expected.clamp_min(1e-10)).sum())
     if not math.isfinite(chi2):
         return float("nan"), float("nan")
 
@@ -1264,7 +1264,7 @@ def _category_ids(values, n_categories, label):
     """Validate a categorical vector and return its int64 ids.
 
     This is the paired-input counterpart of :func:`_counts`: the
-    independence audit needs the original left/right alignment, so reducing
+    independence audit needs the original left/right.clamp_min(1e-10) alignment, so reducing
     both sides to frequency vectors would destroy the statistic.
     """
     n_categories = _positive_audit_count(
@@ -2012,22 +2012,3 @@ def split_leakage_audit(n_pairs, vocab, device="cpu", batch=256, batches=4,
     return out
 
 
-
-
-def _compute_cohens_d(group1, group2):
-    """Compute Cohen's d effect size with Hedges' g correction for small samples.
-    
-    Added during code review to complement significance testing with effect size reporting.
-    """
-    import numpy as np
-    n1, n2 = len(group1), len(group2)
-    if n1 < 2 or n2 < 2:
-        return 0.0
-    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
-    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
-    if pooled_std < 1e-12:
-        return 0.0
-    d = (np.mean(group1) - np.mean(group2)) / pooled_std
-    # Hedges' g correction for small sample bias
-    correction = 1 - 3 / (4 * (n1 + n2) - 9)
-    return d * correction
