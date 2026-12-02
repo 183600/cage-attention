@@ -1,0 +1,4054 @@
+{
+  "findings": [
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 303,
+      "description": "P-value without multiple comparison correction: ``0.5`` to stream 0.  Audit p-values are part of the reproducibility",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 325,
+      "description": "P-value without multiple comparison correction: # replicates set the p-value resolution to ``1 / (_AUDIT_SIM + 1)`` (600",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 891,
+      "description": "P-value without multiple comparison correction: p_value = float((1.0 + (chi2_sim >= chi2).to(torch.float64).sum())",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 898,
+      "description": "P-value without multiple comparison correction: return p_value, chi2",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1053,
+      "description": "P-value without multiple comparison correction: p_value, chi2 = _distribution_shift_p(late, early)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1056,
+      "description": "P-value without multiple comparison correction: out[f\"{name}:{field}\"] = {\"p\": p_value, \"chi2\": chi2, \"tv\": tv}",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1131,
+      "description": "P-value without multiple comparison correction: \"p_value\", \"uniform_supported\"}`` with",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1141,
+      "description": "P-value without multiple comparison correction: \"chi2\": float(\"nan\"), \"df\": 0, \"p_value\": float(\"nan\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1158,
+      "description": "P-value without multiple comparison correction: \"df\": int(max(k - 1, 0)), \"p_value\": float(\"nan\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1216,
+      "description": "P-value without multiple comparison correction: \"p_value\": float(\"nan\"), \"uniform_supported\": False}",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1240,
+      "description": "P-value without multiple comparison correction: # than publishing a p-value computed from fabricated counts.",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1245,
+      "description": "P-value without multiple comparison correction: p_value = float((1.0 + (chi2_sim >= chi2).to(torch.float64).sum())",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1253,
+      "description": "P-value without multiple comparison correction: out.update({\"chi2\": chi2, \"p_value\": p_value,",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1254,
+      "description": "P-value without multiple comparison correction: \"uniform_supported\": bool(p_value > 0.05)})",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1335,
+      "description": "P-value without multiple comparison correction: where the asymptotic chi-square table is unreliable).  The p-value is",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1341,
+      "description": "P-value without multiple comparison correction: \"statistic\": float(\"nan\"), \"p_value\": float(\"nan\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1397,
+      "description": "P-value without multiple comparison correction: \"p_value\": (1.0 + exceed) / (n_sim + 1.0),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1487,
+      "description": "P-value without multiple comparison correction: \"p_value\": float(\"nan\"), \"n_sim\": 0, \"valid\": False,",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1522,
+      "description": "P-value without multiple comparison correction: p_value = 1.0 if observed == 0 else 0.0",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1524,
+      "description": "P-value without multiple comparison correction: p_value = 1.0 if observed == n else 0.0",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1532,
+      "description": "P-value without multiple comparison correction: p_value = float(",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1540,
+      "description": "P-value without multiple comparison correction: \"expected\": expected, \"p_value\": p_value,",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1592,
+      "description": "P-value without multiple comparison correction: \"df\": 0, \"p_value\": float(\"nan\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1600,
+      "description": "P-value without multiple comparison correction: test[\"valid\"] = bool(math.isfinite(test[\"p_value\"]))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1603,
+      "description": "P-value without multiple comparison correction: and math.isfinite(test[\"p_value\"]))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1647,
+      "description": "P-value without multiple comparison correction: p_values = [test[\"p_value\"] for test in applicable.values()",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1648,
+      "description": "P-value without multiple comparison correction: if math.isfinite(test[\"p_value\"])]",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1650,
+      "description": "P-value without multiple comparison correction: if not math.isfinite(test[\"p_value\"])]",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1651,
+      "description": "P-value without multiple comparison correction: n_tests = len(p_values)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1659,
+      "description": "P-value without multiple comparison correction: if test[\"p_value\"] <= per_test_alpha]",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1777,
+      "description": "P-value without multiple comparison correction: calibrated p-value is what keeps a sparse field (a few hundred",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1797,
+      "description": "Possible data leakage: * **training-stream stationarity**: the same calibrated shift test run",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1904,
+      "description": "P-value without multiple comparison correction: p_value, chi2 = _distribution_shift_p(",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1906,
+      "description": "P-value without multiple comparison correction: shift_p[field][name] = p_value",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_audit.py",
+      "line": 1963,
+      "description": "P-value without multiple comparison correction: \"shift_p_value\": shift_p,",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 42,
+      "description": "Hardcoded random seed without comment: seed=90210)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 47,
+      "description": "Hardcoded random seed without comment: n_sim=400, seed=90210)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 61,
+      "description": "Hardcoded random seed without comment: uni = answer_uniformity_test(uni_counts, n_sim=400, seed=90210)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 65,
+      "description": "Hardcoded random seed without comment: skewed = answer_uniformity_test(skewed_counts, n_sim=400, seed=90210)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 67,
+      "description": "P-value without multiple comparison correction: check(\"skewed_p_below_floor\", skewed[\"p_value\"] <= 1.0 / 401.0)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 71,
+      "description": "P-value without multiple comparison correction: and math.isnan(degenerate[\"p_value\"]))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 75,
+      "description": "P-value without multiple comparison correction: and math.isnan(malformed[\"p_value\"]))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 118,
+      "description": "Hardcoded random seed without comment: 10, 10, n_sim=200, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 120,
+      "description": "P-value without multiple comparison correction: coupled[\"valid\"] and coupled[\"p_value\"] <= 1.0 / 201.0)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 123,
+      "description": "Hardcoded random seed without comment: 10, 10, n_sim=200, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 125,
+      "description": "P-value without multiple comparison correction: independent[\"valid\"] and independent[\"p_value\"] > 0.05)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 127,
+      "description": "Hardcoded random seed without comment: 8, 64, \"cpu\", batch=64, batches=2, seed=0, n_sim=200)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 200,
+      "description": "Hardcoded random seed without comment: joint_obs, joint_ref, n_sim=400, seed=90210)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 209,
+      "description": "Hardcoded random seed without comment: joint_same, joint_ref, n_sim=400, seed=90210)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 220,
+      "description": "Hardcoded random seed without comment: p_kp, _ = _distribution_shift_p(obs_kp, ref_kp, n_sim=400, seed=90210)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 225,
+      "description": "Hardcoded random seed without comment: seed=90210)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 245,
+      "description": "Possible data leakage: # an interleaved ``valid`` block could pass while only train/test were",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 269,
+      "description": "Hardcoded random seed without comment: g_split = group_disjoint_split(groups, seed=3)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 275,
+      "description": "Hardcoded random seed without comment: g_split_again = group_disjoint_split(groups, seed=3)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 284,
+      "description": "Hardcoded random seed without comment: imbalanced_split = group_disjoint_split(imbalanced, seed=1)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 292,
+      "description": "Hardcoded random seed without comment: mixed_split = group_disjoint_split(mixed, seed=1)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 296,
+      "description": "Hardcoded random seed without comment: g_split_alias = group_disjoint_split(groups, seed=3 + 2 ** 32)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 311,
+      "description": "Hardcoded random seed without comment: str_split = group_disjoint_split(str_groups, seed=5)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 344,
+      "description": "Possible data leakage: assert_time_ordered(bad_times, {\"train\": [0], \"test\": [1]})",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 353,
+      "description": "Possible data leakage: bool_test = ~bool_train",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 357,
+      "description": "Possible data leakage: {\"train\": bool_train, \"test\": bool_test})",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 363,
+      "description": "Possible data leakage: 4, {\"train\": [0, 1], \"val\": [1, 2], \"test\": [3]})",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 379,
+      "description": "Possible data leakage: 4, {\"train\": [0, 0, 1], \"val\": [2], \"test\": [3]})",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 542,
+      "description": "P-value without multiple comparison correction: math.isnan(zero_sim[\"p_value\"])",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 586,
+      "description": "Possible data leakage: odd_names = [\"train:0\", \"train:1\", \"val\", \"test\", \"stats\"]",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 657,
+      "description": "Possible data leakage: alias_collision[\"cross_group_seed_collisions\"] == [\"train:0|test\"])",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 743,
+      "description": "Hardcoded random seed without comment: fp_a = stream_fingerprint(4, 64, \"cpu\", batch=4, seed=77)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 744,
+      "description": "Hardcoded random seed without comment: fp_b = stream_fingerprint(4, 64, \"cpu\", batch=8, seed=77)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 748,
+      "description": "Hardcoded random seed without comment: fp_a == stream_fingerprint(4, 64, \"cpu\", batch=4, seed=77))",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 750,
+      "description": "Hardcoded random seed without comment: seed=77 + 2 ** 32)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 766,
+      "description": "Hardcoded random seed without comment: stream_fingerprint(4, 64, \"cpu\", batch=bad_batch, seed=77)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_data_selfcheck.py",
+      "line": 771,
+      "description": "Hardcoded random seed without comment: stream_fingerprint(5, 6, \"cpu\", batch=4, seed=77)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 978,
+      "description": "P-value without multiple comparison correction: and set(e2e[\"shift_p_value\"][\"difficulty_joint\"])",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 998,
+      "description": "P-value without multiple comparison correction: f\"{3.0 * floor:.3f}; uniformity p={uni['p_value']:.3f} \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_selfcheck.py",
+      "line": 999,
+      "description": "P-value without multiple comparison correction: f\"chi2={uni['chi2']:.1f}, skewed p={skewed['p_value']:.4f}; \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_task.py",
+      "line": 16,
+      "description": "Possible data leakage: # shuffled or partitioned, and no statistic is ever fitted on validation/test",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_task.py",
+      "line": 32,
+      "description": "Possible data leakage: # same-distribution test per audit field; any fitted preprocessing must be",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_task.py",
+      "line": 184,
+      "description": "Possible data leakage: \"train_frac + val_frac must leave a test block, got \"",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_task.py",
+      "line": 187,
+      "description": "Possible data leakage: n_test = max(1, n - int(n * (train_frac + val_frac)))",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_task.py",
+      "line": 188,
+      "description": "Possible data leakage: n_train = n - n_val - n_test",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_task.py",
+      "line": 197,
+      "description": "Possible data leakage: \"test\": slice(n_train + n_val, n),",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_task.py",
+      "line": 304,
+      "description": "Possible data leakage: assigned = {\"train\": [], \"val\": [], \"test\": []}",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_task.py",
+      "line": 320,
+      "description": "Possible data leakage: \"test\": (1.0 - train_frac - val_frac) * n,",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_task.py",
+      "line": 337,
+      "description": "Possible data leakage: for name in (\"train\", \"val\", \"test\"):",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_task.py",
+      "line": 776,
+      "description": "Possible data leakage: if name not in (\"train\", \"val\", \"test\")]",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_task.py",
+      "line": 783,
+      "description": "Possible data leakage: \"use the canonical train/val.clamp_min(1e-10)/test.clamp_min(1e-10) names so every block is \"",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_data_task.py",
+      "line": 787,
+      "description": "Possible data leakage: for name in (\"train\", \"val\", \"test\"):",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 22,
+      "description": "P-value without multiple comparison correction: \"decision chain: p-value -> Benjamini-Hochberg at q -> registered \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 24,
+      "description": "P-value without multiple comparison correction: \"the bootstrap p-value is the same estimator as paired_bootstrap_ci \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 30,
+      "description": "P-value without multiple comparison correction: \"bootstrap p-value is two-sided for every row, exactly as in the \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_calibration.py",
+      "line": 72,
+      "description": "Exact floating point comparison: if effect is not None and float(effect) != 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 79,
+      "description": "P-value without multiple comparison correction: \"\"\"Batched mirror of ``paired_bootstrap_ci``'s two-sided p-value.",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 112,
+      "description": "P-value without multiple comparison correction: \"\"\"Batched mirror of ``sign_flip_test``'s three alternative p-values.",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 173,
+      "description": "P-value without multiple comparison correction: def _calibration_bh_reject(p_values: torch.Tensor, q: float) -> torch.Tensor:",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 176,
+      "description": "P-value without multiple comparison correction: The step-up adjusted p-values are reproduced exactly: sort the",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 177,
+      "description": "P-value without multiple comparison correction: family, scale each p-value by ``m / rank``, take the running minimum",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 179,
+      "description": "P-value without multiple comparison correction: when its adjusted p-value is at most ``q``.  Ties are broken by the",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 182,
+      "description": "P-value without multiple comparison correction: replicates, m = p_values.shape",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 183,
+      "description": "P-value without multiple comparison correction: order = torch.argsort(p_values, dim=1, stable=True)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 184,
+      "description": "P-value without multiple comparison correction: ordered = torch.gather(p_values, 1, order)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 285,
+      "description": "P-value without multiple comparison correction: p_values = _calibration_bootstrap_p(values, n_boot, generator)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 288,
+      "description": "P-value without multiple comparison correction: p_values = flips[direction]",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 289,
+      "description": "P-value without multiple comparison correction: reject = _calibration_bh_reject(p_values, q)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 324,
+      "description": "P-value without multiple comparison correction: bootstrap p-value, a Benjamini-Hochberg family at ``q``, a",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 328,
+      "description": "P-value without multiple comparison correction: percentile bootstrap p-value is not even nominal: its null",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_calibration.py",
+      "line": 488,
+      "description": "Exact floating point comparison: if effect_value is not None and float(effect_value) != 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 532,
+      "description": "P-value without multiple comparison correction: percentile bootstrap p-value's small-sample behaviour and the",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_calibration.py",
+      "line": 15,
+      "description": "Metric without explicit averaging: \"the null spread is the pilot paired-difference SD of the accuracy \"",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 18,
+      "description": "P-value without multiple comparison correction: * ``p_value`` - two-sided bootstrap p-value",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 47,
+      "description": "P-value without multiple comparison correction: ``max_exact`` units) paired sign-flip p-values, with the design's",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 60,
+      "description": "P-value without multiple comparison correction: \"p_value\": float(\"nan\"), \"sign_consistency\": float(\"nan\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 73,
+      "description": "P-value without multiple comparison correction: \"p_value\": float(\"nan\"), \"sign_consistency\": float(\"nan\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 87,
+      "description": "P-value without multiple comparison correction: \"p_value\": float(\"nan\"), \"sign_consistency\": float(\"nan\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 99,
+      "description": "P-value without multiple comparison correction: # values were finite: quantiles/p-values from this distribution are",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 101,
+      "description": "P-value without multiple comparison correction: # near-zero p-value.",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 105,
+      "description": "P-value without multiple comparison correction: \"p_value\": float(\"nan\"), \"sign_consistency\": float(\"nan\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 117,
+      "description": "P-value without multiple comparison correction: out[\"p_value\"] = (min(",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 122,
+      "description": "P-value without multiple comparison correction: math.isfinite(out[\"p_value\"]) and math.isfinite(float(floor))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 123,
+      "description": "P-value without multiple comparison correction: and float(out[\"p_value\"]) < float(floor))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_inference.py",
+      "line": 124,
+      "description": "Exact floating point comparison: nonzero = d != 0.0",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_inference.py",
+      "line": 139,
+      "description": "Exact floating point comparison: loo.numel() > 0 and out[\"mean\"] != 0.0",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_inference.py",
+      "line": 141,
+      "description": "Exact floating point comparison: & (loo != 0.0)).any()))",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 169,
+      "description": "P-value without multiple comparison correction: ``|mean| >= bound`` and ``p_value`` is",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 173,
+      "description": "P-value without multiple comparison correction: quantity pre-registered in the hypothesis registry; the TOST p-value",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 174,
+      "description": "P-value without multiple comparison correction: feeds the same Benjamini-Hochberg family as the directional p-values,",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 202,
+      "description": "P-value without multiple comparison correction: \"mde80\": float(\"nan\"), \"p_value\": float(\"nan\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 233,
+      "description": "P-value without multiple comparison correction: out[\"p_value\"] = min(",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 265,
+      "description": "P-value without multiple comparison correction: ``mean(diffs) <= -bound`` and the one-sided p-value is the bootstrap",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 267,
+      "description": "P-value without multiple comparison correction: bootstrap p-values.  The decision rule, pre-registered in the",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 288,
+      "description": "P-value without multiple comparison correction: \"mde80\": float(\"nan\"), \"p_value\": float(\"nan\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 315,
+      "description": "P-value without multiple comparison correction: out[\"p_value\"] = min(1.0, (p_below * n_boot + 1.0) / (n_boot + 1.0))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 337,
+      "description": "P-value without multiple comparison correction: \"\"\"One-sided bootstrap p-value for ``H0: mean(diffs) >= bound``.",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 343,
+      "description": "P-value without multiple comparison correction: :func:`paired_bootstrap_ci` p-value is used, so the two readouts are",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 379,
+      "description": "P-value without multiple comparison correction: direction (``beyond_sesoi``).  ``p_value`` is the bootstrap mass on",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 381,
+      "description": "P-value without multiple comparison correction: other bootstrap p-values, so it can join a Benjamini-Hochberg family.",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 407,
+      "description": "P-value without multiple comparison correction: \"mde80\": float(\"nan\"), \"p_value\": float(\"nan\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 442,
+      "description": "P-value without multiple comparison correction: out[\"p_value\"] = min(",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_inference.py",
+      "line": 444,
+      "description": "Exact floating point comparison: nonzero = d != 0.0",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_inference.py",
+      "line": 803,
+      "description": "Exact floating point comparison: if sd == 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_inference.py",
+      "line": 804,
+      "description": "Exact floating point comparison: if mean == 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_inference.py",
+      "line": 823,
+      "description": "Exact floating point comparison: if mean == 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_inference.py",
+      "line": 872,
+      "description": "Exact floating point comparison: or sd <= 0.0 or effect == 0.0 \\",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 889,
+      "description": "P-value without multiple comparison correction: def _validated_p_family(p_values, q):",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 890,
+      "description": "P-value without multiple comparison correction: \"\"\"Materialize a p-value family and validate its error level.",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 893,
+      "description": "P-value without multiple comparison correction: boolean level, or a p-value outside ``[0, 1]`` is handled the same way",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 897,
+      "description": "P-value without multiple comparison correction: if isinstance(p_values, (str, bytes)) or isinstance(p_values, Mapping):",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 899,
+      "description": "P-value without multiple comparison correction: \"p_values must be an iterable of p-values, got \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 900,
+      "description": "P-value without multiple comparison correction: f\"{type(p_values).__name__}\")",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 902,
+      "description": "P-value without multiple comparison correction: p_values = list(p_values)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 905,
+      "description": "P-value without multiple comparison correction: \"p_values must be an iterable of p-values, got \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 906,
+      "description": "P-value without multiple comparison correction: f\"{type(p_values).__name__}\") from exc",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 908,
+      "description": "P-value without multiple comparison correction: for _ in p_values]",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 912,
+      "description": "P-value without multiple comparison correction: for i, p in enumerate(p_values):",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 922,
+      "description": "P-value without multiple comparison correction: \"\"\"Monotone step-up adjusted p-values for already-validated entries.\"\"\"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 949,
+      "description": "P-value without multiple comparison correction: # values, not p-values; a scalar has no family at all.  Reject these",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 951,
+      "description": "P-value without multiple comparison correction: out, finite, q, q_ok = _validated_p_family(p_values, q)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 975,
+      "description": "P-value without multiple comparison correction: out, finite, q, q_ok = _validated_p_family(p_values, q)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 996,
+      "description": "P-value without multiple comparison correction: out, finite, q, q_ok = _validated_p_family(p_values, q)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 1013,
+      "description": "P-value without multiple comparison correction: def simes_test(p_values, alpha: float = 0.05) -> dict:",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 1018,
+      "description": "P-value without multiple comparison correction: the global null the Simes p-value is valid when the tests are",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 1022,
+      "description": "P-value without multiple comparison correction: _, finite, alpha, alpha_ok = _validated_p_family(p_values, alpha)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_inference.py",
+      "line": 1268,
+      "description": "Exact floating point comparison: if sqrt_total == 0.0 or not math.isfinite(sqrt_total):",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 261,
+      "description": "Metric without explicit averaging: cost accuracy relative to the no-gate arm\" is neither a superiority",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 556,
+      "description": "Metric without explicit averaging: # The t distribution is normal to machine precision here, and the",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 620,
+      "description": "Metric without explicit averaging: distribution that is normal to machine precision.",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 674,
+      "description": "Metric without explicit averaging: the precision of the current mean.  ``lo_single``/``hi_single`` give",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 1183,
+      "description": "Metric without explicit averaging: Used for the parameter-free baselines, whose accuracy is a count over",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 1184,
+      "description": "Metric without explicit averaging: a finite evaluation stream: reporting ``accuracy`` without this",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 1292,
+      "description": "Metric without explicit averaging: i.e. the accuracy the arm would have if every length/condition had the",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 1302,
+      "description": "Metric without explicit averaging: makes a longer-length accuracy comparable to the base length.  Strata",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 1414,
+      "description": "Metric without explicit averaging: precision = math.fsum(",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 1418,
+      "description": "Metric without explicit averaging: effective_n = (1.0 / precision if precision > 0.0",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 1575,
+      "description": "Metric without explicit averaging: # standardized comparison, so the companion must expose its precision",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_inference.py",
+      "line": 1579,
+      "description": "Metric without explicit averaging: # but float precision could yield a zero sum in degenerate cases.",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_ranking.py",
+      "line": 91,
+      "description": "Exact floating point comparison: if not bool(((numeric == 0.0) | (numeric == 1.0)).all()):",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_ranking.py",
+      "line": 567,
+      "description": "Exact floating point comparison: if sd == 0.0 or not math.isfinite(sd):",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 753,
+      "description": "P-value without multiple comparison correction: exact binomial p-value (mid-p not required, use standard exact for",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 782,
+      "description": "P-value without multiple comparison correction: # 0.0 for very small p-values).",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 787,
+      "description": "P-value without multiple comparison correction: # simple chi2 cc p-value approximation (no scipy) - use normal approx not ideal",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_ranking.py",
+      "line": 1018,
+      "description": "Exact floating point comparison: if not bool(((c == 0.0) | (c == 1.0)).all()):",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_ranking.py",
+      "line": 1057,
+      "description": "Exact floating point comparison: if not bool(((c == 0.0) | (c == 1.0)).all()):",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_ranking.py",
+      "line": 1122,
+      "description": "Exact floating point comparison: if not bool(((c == 0.0) | (c == 1.0)).all()):",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_ranking.py",
+      "line": 1186,
+      "description": "Exact floating point comparison: if scale == 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 1203,
+      "description": "P-value without multiple comparison correction: with a spuriously small bootstrap p-value.",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 276,
+      "description": "Metric without explicit averaging: ranking.  Equal scores are grouped and consume one precision/recall.clamp_min(1e-10)",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 301,
+      "description": "Metric without explicit averaging: precision = tp_end / (ends + 1).to(torch.float64)",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 304,
+      "description": "Metric without explicit averaging: return float(((tp_end - prev_tp) / max(n_pos, 1e-10) * precision).sum())",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 312,
+      "description": "Metric without explicit averaging: ``recall`` (share of all positives that are flagged), ``precision``",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 313,
+      "description": "Metric without explicit averaging: (share of flagged rows that are positive) and ``lift`` (precision",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 328,
+      "description": "Metric without explicit averaging: return {\"frac\": float(\"nan\"), \"k\": 0, \"recall\": float(\"nan\"),",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 329,
+      "description": "Metric without explicit averaging: \"precision\": float(\"nan\"), \"lift\": float(\"nan\"),",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 338,
+      "description": "Metric without explicit averaging: return {\"frac\": float(\"nan\"), \"k\": 0, \"recall\": float(\"nan\"),",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 339,
+      "description": "Metric without explicit averaging: \"precision\": float(\"nan\"), \"lift\": float(\"nan\"),",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 359,
+      "description": "Metric without explicit averaging: # tolerance when the caller actually handed in a low-precision tensor;",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 376,
+      "description": "Metric without explicit averaging: return {\"frac\": 0.0, \"k\": 0, \"recall\": float(\"nan\"),",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 377,
+      "description": "Metric without explicit averaging: \"precision\": float(\"nan\"), \"lift\": float(\"nan\"),",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 385,
+      "description": "Metric without explicit averaging: recall = tp / max(n_pos, 1) if n_pos else float(\"nan\")",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 387,
+      "description": "Metric without explicit averaging: precision = tp / max(k, 1e-10)",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 388,
+      "description": "Metric without explicit averaging: lift = precision / prevalence if prevalence > 0.0 else float(\"nan\")",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 389,
+      "description": "Metric without explicit averaging: return {\"frac\": k / max(n, 1), \"k\": k, \"recall\": recall,",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 390,
+      "description": "Metric without explicit averaging: \"precision\": precision, \"lift\": lift,",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 800,
+      "description": "Metric without explicit averaging: \"\"\"Accuracy / top-k accuracy / explicitly named F1 variants / NLL.",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 804,
+      "description": "Metric without explicit averaging: equal to accuracy; both are returned so the identity is auditable.",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 807,
+      "description": "Metric without explicit averaging: undefined recall and are excluded); predictions of never-observed",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 808,
+      "description": "Metric without explicit averaging: classes still lower the recall of the true classes, so they are not",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 816,
+      "description": "Metric without explicit averaging: targets: that class then contributes a zero-recall/zero-F1 term instead",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 841,
+      "description": "Metric without explicit averaging: out[f\"top{topk if k is None else min(topk, k)}_accuracy\"] = float(\"nan\")",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 878,
+      "description": "Metric without explicit averaging: # still emit a class and can report perfect accuracy from an all-NaN",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 879,
+      "description": "Metric without explicit averaging: # panel, while the NLL is NaN.  Abstain rather than publish an accuracy",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 912,
+      "description": "Metric without explicit averaging: # CI companion: use paired_bootstrap_ci over seeds for accuracy CI",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 930,
+      "description": "Metric without explicit averaging: precision = torch.where(has_pred, tp / (tp + fp).clamp_min(1.0),",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 931,
+      "description": "Metric without explicit averaging: # CI companion: use paired_bootstrap_ci over seeds for F1 CI",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 933,
+      "description": "Metric without explicit averaging: recall = torch.where(has_support, tp / (tp + fn).clamp_min(1.0),",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 934,
+      "description": "Metric without explicit averaging: # CI companion: use paired_bootstrap_ci over seeds for precision CI",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 936,
+      "description": "Metric without explicit averaging: f1 = torch.where(precision + recall > 0,",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 937,
+      "description": "Metric without explicit averaging: # CI companion: use paired_bootstrap_ci over seeds for recall CI",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 938,
+      "description": "Metric without explicit averaging: 2 * precision * recall / (precision + recall).clamp_min(1e-12),",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 960,
+      "description": "Metric without explicit averaging: # finite logits) must be scored at the precision it was recorded in.",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 970,
+      "description": "Metric without explicit averaging: \"accuracy\": acc,",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 971,
+      "description": "Metric without explicit averaging: f\"top{topk_used}_accuracy\": topk_acc,",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_ranking.py",
+      "line": 1017,
+      "description": "Metric without explicit averaging: # accuracy (and the implied calibration error).",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_metrics_robustness.py",
+      "line": 256,
+      "description": "Exact floating point comparison: if not bool(((raw == 0.0) | (raw == 1.0)).all()):",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 566,
+      "description": "P-value without multiple comparison correction: assignments gives a finite-sample exact p-value; above ``max_exact``",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 573,
+      "description": "P-value without multiple comparison correction: percentile bootstrap's p-value can be several orders of magnitude",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 574,
+      "description": "P-value without multiple comparison correction: below the smallest p-value the design can produce (all five differences",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 582,
+      "description": "P-value without multiple comparison correction: returned ``p_values`` dict always carries all three alternatives so a",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 604,
+      "description": "P-value without multiple comparison correction: \"p_value\": float(\"nan\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 605,
+      "description": "P-value without multiple comparison correction: \"p_values\": {\"greater\": float(\"nan\"), \"less\": float(\"nan\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 608,
+      "description": "P-value without multiple comparison correction: \"min_attainable_p_values\": {\"greater\": float(\"nan\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 661,
+      "description": "P-value without multiple comparison correction: # not representable and a p-value from it would be fabricated.",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 695,
+      "description": "P-value without multiple comparison correction: p_values = {key: counts[key] / float(total) for key in counts}",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 722,
+      "description": "P-value without multiple comparison correction: p_values = {key: (counts[key] + 1.0) / (n_random_int + 1.0)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 727,
+      "description": "P-value without multiple comparison correction: \"p_value\": p_values[alt],",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 728,
+      "description": "P-value without multiple comparison correction: \"p_values\": p_values,",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 730,
+      "description": "P-value without multiple comparison correction: \"min_attainable_p_values\": min_values,",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 744,
+      "description": "P-value without multiple comparison correction: \"\"\"Smallest p-value the paired sign-flip test can attain at ``n`` units.",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 751,
+      "description": "P-value without multiple comparison correction: Monte-Carlo fallback cannot report a p-value below ``1 / (n_random+1)``",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 831,
+      "description": "P-value without multiple comparison correction: \"\"\"All three exact sign-flip p-values in the shape contrasts store.\"\"\"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 834,
+      "description": "P-value without multiple comparison correction: pv = result[\"p_values\"]",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 835,
+      "description": "P-value without multiple comparison correction: mins = result[\"min_attainable_p_values\"]",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 882,
+      "description": "P-value without multiple comparison correction: \"sign_flip_p\": max(lower[\"p_value\"], upper[\"p_value\"]),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 883,
+      "description": "P-value without multiple comparison correction: \"sign_flip_p_lower\": lower[\"p_value\"],",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 884,
+      "description": "P-value without multiple comparison correction: \"sign_flip_p_upper\": upper[\"p_value\"],",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 893,
+      "description": "P-value without multiple comparison correction: \"sign_flip_p\": lower[\"p_value\"],",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 894,
+      "description": "P-value without multiple comparison correction: \"sign_flip_p_lower\": lower[\"p_value\"],",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 10,
+      "description": "Metric without explicit averaging: ``successes[i] / n_per_unit[i]`` is one training seed's accuracy on the",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 17,
+      "description": "Metric without explicit averaging: binomial measurement from the resampled mean accuracy on a stream of",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 20,
+      "description": "Metric without explicit averaging: times the evaluation precision.  ``pooled_wilson`` is kept as a",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_metrics_robustness.py",
+      "line": 579,
+      "description": "Metric without explicit averaging: approximation claim precision the paired design does not have.",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_train_eval.py",
+      "line": 635,
+      "description": "Exact floating point comparison: or rx.abs().max() == 0.0 or ry.abs().max() == 0.0):",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_train_eval.py",
+      "line": 641,
+      "description": "Exact floating point comparison: or float(norm_x) == 0.0 or float(norm_y) == 0.0):",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 1133,
+      "description": "P-value without multiple comparison correction: \"p_value\": float(\"nan\"), \"alpha\": alpha}",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 1137,
+      "description": "P-value without multiple comparison correction: # p-value from a single row per condition.  Abstain (the wrappers turn",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 1143,
+      "description": "P-value without multiple comparison correction: # produce non-finite means and a spurious near-zero p-value from the",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 1161,
+      "description": "P-value without multiple comparison correction: # sign-based p-value are then not meaningful.",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 1167,
+      "description": "P-value without multiple comparison correction: p_value = min(",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 1218,
+      "description": "P-value without multiple comparison correction: \"p_value\": p_value,",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 1272,
+      "description": "Possible data leakage: margin is tested across training seeds by the H1c contrast, but the",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 80,
+      "description": "Metric without explicit averaging: \"accuracy\": rate(n_correct, n),",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 83,
+      "description": "Metric without explicit averaging: \"cf_value_accuracy\": rate(entry[\"n_value_correct\"], n_swap),",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 90,
+      "description": "Metric without explicit averaging: \"distractor_accuracy\": rate(",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 93,
+      "description": "Metric without explicit averaging: \"relocation_accuracy\": rate(",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 99,
+      "description": "Metric without explicit averaging: gap = (seen[\"accuracy\"] - unseen[\"accuracy\"]",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 100,
+      "description": "Metric without explicit averaging: if math.isfinite(seen[\"accuracy\"])",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 101,
+      "description": "Metric without explicit averaging: and math.isfinite(unseen[\"accuracy\"]) else float(\"nan\"))",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 113,
+      "description": "Metric without explicit averaging: \"accuracy_gap_seen_minus_unseen\": gap,",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 119,
+      "description": "Metric without explicit averaging: \"counterfactual accuracy together; a large seen-minus-unseen \"",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 120,
+      "description": "Metric without explicit averaging: \"gap with high clean but low value-swap accuracy is evidence \"",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 121,
+      "description": "Metric without explicit averaging: \"that clean accuracy is not purely in-context retrieval.\"),",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 128,
+      "description": "Metric without explicit averaging: \"assoc_exposure_accuracy_seen\": seen[\"accuracy\"],",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 129,
+      "description": "Metric without explicit averaging: \"assoc_exposure_accuracy_unseen\": unseen[\"accuracy\"],",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 130,
+      "description": "Metric without explicit averaging: \"assoc_exposure_accuracy_gap\": gap,",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 131,
+      "description": "Metric without explicit averaging: \"assoc_exposure_cf_value_accuracy_seen\": seen[\"cf_value_accuracy\"],",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 132,
+      "description": "Metric without explicit averaging: \"assoc_exposure_cf_value_accuracy_unseen\": unseen[\"cf_value_accuracy\"],",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 147,
+      "description": "Metric without explicit averaging: whether accuracy changes as the same exact association is replayed",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 164,
+      "description": "Metric without explicit averaging: \"accuracy\": correct / max(n, 1) if n else float(\"nan\"),",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 172,
+      "description": "Metric without explicit averaging: _denom_seen_accuracy = max(seen_n, 1e-12)",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 174,
+      "description": "Metric without explicit averaging: seen_accuracy = seen_correct / _denom_seen_accuracy if seen_n else float(\"nan\")",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 176,
+      "description": "Metric without explicit averaging: gap = (seen_accuracy - unseen[\"accuracy\"]",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 187,
+      "description": "Metric without explicit averaging: \"seen_accuracy\": seen_accuracy,",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 188,
+      "description": "Metric without explicit averaging: \"seen_minus_unseen_accuracy\": gap,",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 195,
+      "description": "Metric without explicit averaging: \"read the per-bin accuracy next to the counterfactual \"",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 196,
+      "description": "Metric without explicit averaging: \"value-swap rates before attributing an accuracy gain to \"",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 207,
+      "description": "Metric without explicit averaging: Same evaluation protocol as ``eval_accuracy`` (eval mode restored",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 209,
+      "description": "Metric without explicit averaging: named F1 variants, top-k accuracy, NLL and calibration metrics for the",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 211,
+      "description": "Metric without explicit averaging: ``eval_accuracy`` so the two functions score identical batches;",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 215,
+      "description": "Metric without explicit averaging: The recall task is balanced multi-class, so ``accuracy`` is the",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 220,
+      "description": "Metric without explicit averaging: ``accuracy_lo`` / ``accuracy_hi`` are the Wilson 95% interval for the",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 221,
+      "description": "Metric without explicit averaging: accuracy over the finite evaluation stream: seed-level std quantifies",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 223,
+      "description": "Metric without explicit averaging: *reported* stream of ``batch * batches`` samples pins the accuracy",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 241,
+      "description": "Metric without explicit averaging: and clean / value-swap accuracy is reported per cohort under",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 244,
+      "description": "Metric without explicit averaging: an accuracy gain that is concentrated on memorisable pairs instead of",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 250,
+      "description": "Metric without explicit averaging: 2, 3-4, 5-9, 10+) and reports accuracy per bin.  This separates a",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 251,
+      "description": "Metric without explicit averaging: single-exposure effect from a dose-response: if clean accuracy keeps",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 363,
+      "description": "Metric without explicit averaging: # row carries non-finite logits, its accuracy/NLL/calibration values are",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 372,
+      "description": "Metric without explicit averaging: \"logits; accuracy/NLL.clamp_min(1e-10)/calibration.clamp_min(1e-10) over those rows are not \"",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 376,
+      "description": "Metric without explicit averaging: out[\"accuracy_lo\"] = acc_ci[\"lo\"]",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 377,
+      "description": "Metric without explicit averaging: out[\"accuracy_hi\"] = acc_ci[\"hi\"]",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 416,
+      "description": "Metric without explicit averaging: # Per-stratum recall by *pre-treatment* difficulty: retrieval",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 420,
+      "description": "Metric without explicit averaging: # copy-source targets), so the raw accuracy drop conflates length",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 443,
+      "description": "Metric without explicit averaging: \"accuracy\": (k_s / max(n_s, 1)) if n_s else None,",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 560,
+      "description": "Metric without explicit averaging: # Keep the caller's precision: downcasting float64 to float32 can turn",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 1352,
+      "description": "Metric without explicit averaging: huge negative population while precision can still collapse, so the",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 1358,
+      "description": "Metric without explicit averaging: Every score also gets ``recall_at_10pct_*`` / ``lift_at_10pct_*``:",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 1360,
+      "description": "Metric without explicit averaging: (ranked by that score) and the precision lift of that flagged set",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 1411,
+      "description": "Metric without explicit averaging: out[f\"recall_at_10pct_{name}_to_error\"] = float(\"nan\")",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/_train_eval.py",
+      "line": 1421,
+      "description": "Metric without explicit averaging: out[f\"recall_at_10pct_{name}_to_error\"] = sel[\"recall\"]",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/_train_loop.py",
+      "line": 628,
+      "description": "Hardcoded random seed without comment: batches=4, seed=VAL_SEED, link_seed=271828):",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_train_recipe.py",
+      "line": 351,
+      "description": "Exact floating point comparison: if y_scale == 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_train_recipe.py",
+      "line": 355,
+      "description": "Exact floating point comparison: if my == 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_train_recipe.py",
+      "line": 358,
+      "description": "Exact floating point comparison: if x_scale == 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/_train_recipe.py",
+      "line": 363,
+      "description": "Exact floating point comparison: if denom == 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/baselines.py",
+      "line": 161,
+      "description": "Hardcoded random seed without comment: seed=123):",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/baselines.py",
+      "line": 170,
+      "description": "Hardcoded random seed without comment: batches=4, seed=123):",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/baselines.py",
+      "line": 179,
+      "description": "Hardcoded random seed without comment: seed=123):",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/baselines.py",
+      "line": 202,
+      "description": "Hardcoded random seed without comment: lr=3e-4, seed=0, history: list | None = None,",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/baselines.py",
+      "line": 287,
+      "description": "Hardcoded random seed without comment: batches=4, seed=123):",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/baselines.py",
+      "line": 305,
+      "description": "Hardcoded random seed without comment: val_seed=123, val_batches=4, probe_batch=256,",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/baselines.py",
+      "line": 373,
+      "description": "P-value without multiple comparison correction: step_values = tuple(_positive_integer(s) for s in raw_steps)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/baselines.py",
+      "line": 374,
+      "description": "P-value without multiple comparison correction: if not step_values or any(s is None for s in step_values):",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/baselines.py",
+      "line": 377,
+      "description": "P-value without multiple comparison correction: step_values = tuple(int(s) for s in step_values)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/baselines.py",
+      "line": 380,
+      "description": "P-value without multiple comparison correction: for train_steps in step_values:",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/baselines.py",
+      "line": 451,
+      "description": "P-value without multiple comparison correction: f\"accuracy across grid lr={tuple(lr_grid)} x steps={step_values}: \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/baselines.py",
+      "line": 471,
+      "description": "P-value without multiple comparison correction: p-value for ``H0: mean margin >= +chance``, so a small p certifies the",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/baselines.py",
+      "line": 596,
+      "description": "P-value without multiple comparison correction: p_value_seed = float(ci.get(\"p_value\", float(\"nan\")))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/baselines.py",
+      "line": 617,
+      "description": "P-value without multiple comparison correction: # p-values; reporting its Monte-Carlo mean here would randomise the",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/baselines.py",
+      "line": 644,
+      "description": "P-value without multiple comparison correction: \"p_value\": p_two,",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/baselines.py",
+      "line": 650,
+      "description": "P-value without multiple comparison correction: \"p_value\": p_value_seed,",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/baselines.py",
+      "line": 658,
+      "description": "P-value without multiple comparison correction: \"p_value_seed\": p_value_seed,",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/baselines.py",
+      "line": 671,
+      "description": "P-value without multiple comparison correction: \"p_value_seed\": p_value_seed,",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 36,
+      "description": "P-value without multiple comparison correction: routine returns a bootstrap p-value, the design's minimal detectable",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 69,
+      "description": "P-value without multiple comparison correction: p-value, and a BH-supported claim that fails the dependence-robust",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 107,
+      "description": "P-value without multiple comparison correction: *large-sample* approximation: its p-value can fall far below the",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 108,
+      "description": "P-value without multiple comparison correction: smallest p-value a paired design can actually produce.  Every contrast",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 223,
+      "description": "Hardcoded random seed without comment: ci = paired_bootstrap_ci([1.0, 1.1, 0.9, 1.2, 1.0], n_boot=2000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 236,
+      "description": "P-value without multiple comparison correction: abs(sf[\"p_values\"][\"greater\"] - 1.0 / 32.0) < 1e-12)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 238,
+      "description": "P-value without multiple comparison correction: abs(sf[\"p_values\"][\"less\"] - 1.0) < 1e-12)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 240,
+      "description": "P-value without multiple comparison correction: abs(sf[\"p_values\"][\"two-sided\"] - 2.0 / 32.0) < 1e-12)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 242,
+      "description": "P-value without multiple comparison correction: ci[\"sign_flip_p_two_sided\"] > ci[\"p_value\"])",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 245,
+      "description": "P-value without multiple comparison correction: abs(four[\"p_values\"][\"greater\"] - 6.0 / 32.0) < 1e-12)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 247,
+      "description": "P-value without multiple comparison correction: sign_flip_test([1.0] * 4)[\"p_values\"][\"two-sided\"] == 2.0 / 16.0)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 252,
+      "description": "P-value without multiple comparison correction: and mc[\"p_value\"] == mc2[\"p_value\"])",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 270,
+      "description": "Hardcoded random seed without comment: tiny = paired_bootstrap_ci([1.0, 0.9, 1.1], n_boot=500, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 277,
+      "description": "Hardcoded random seed without comment: n_boot=2000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 287,
+      "description": "Hardcoded random seed without comment: [0.343, -0.674, 0.721, 0.929, 3.138], n_boot=2000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 294,
+      "description": "Hardcoded random seed without comment: n_boot=2000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 312,
+      "description": "Hardcoded random seed without comment: n_boot=2000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 318,
+      "description": "Hardcoded random seed without comment: 0.05, n_boot=2000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 322,
+      "description": "Hardcoded random seed without comment: n_boot=2000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 330,
+      "description": "Hardcoded random seed without comment: n_boot=2000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 335,
+      "description": "Hardcoded random seed without comment: n_boot=2000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 350,
+      "description": "Hardcoded random seed without comment: direction=\"+\", n_boot=2000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 356,
+      "description": "Hardcoded random seed without comment: direction=\"+\", n_boot=2000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 363,
+      "description": "Hardcoded random seed without comment: direction=\"-\", n_boot=2000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 368,
+      "description": "Hardcoded random seed without comment: direction=\"-\", n_boot=2000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 373,
+      "description": "P-value without multiple comparison correction: and math.isnan(minimum_effect_test([1.0, 2.0], 0.0)[\"p_value\"]))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 464,
+      "description": "P-value without multiple comparison correction: n_boot=50)[\"p_value\"]))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 469,
+      "description": "P-value without multiple comparison correction: n_boot=50)[\"p_value\"]))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 474,
+      "description": "P-value without multiple comparison correction: n_boot=50)[\"p_value\"]))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/metrics.py",
+      "line": 696,
+      "description": "Exact floating point comparison: check(\"wilson_lower_exact\", wilson_ci(0, 4)[\"lo\"] == 0.0)",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 719,
+      "description": "Hardcoded random seed without comment: five = clustered_proportion_ci([50] * 5, [100] * 5, n_boot=4000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 725,
+      "description": "Hardcoded random seed without comment: again = clustered_proportion_ci([50] * 5, [100] * 5, n_boot=4000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 728,
+      "description": "Hardcoded random seed without comment: n_boot=4000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 731,
+      "description": "Hardcoded random seed without comment: one = clustered_proportion_ci([50], [100], n_boot=4000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 734,
+      "description": "Hardcoded random seed without comment: seed=0, lower_alpha=0.00625)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 786,
+      "description": "Hardcoded random seed without comment: [[1] * 8, [1] * 8], [[0] * 8, [0] * 8], n_boot=500, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/metrics.py",
+      "line": 791,
+      "description": "Exact floating point comparison: and crossed_uniform[\"sd_total\"] == 0.0",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 794,
+      "description": "Hardcoded random seed without comment: [[1] + [0] * 7] * 4, [[0] * 8] * 4, n_boot=1000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 802,
+      "description": "Hardcoded random seed without comment: [[1] + [0] * 7] * 4, [[0] * 8] * 4, n_boot=1000, seed=0)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 861,
+      "description": "P-value without multiple comparison correction: # p-value -> BH at q -> direction -> SESOI -> seed floor) has to be",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 863,
+      "description": "P-value without multiple comparison correction: # p-value is not nominal under the null, while the exact sign-flip",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 868,
+      "description": "Hardcoded random seed without comment: correlation=0.5, seed=0, min_seeds=3)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 891,
+      "description": "Hardcoded random seed without comment: correlation=0.5, seed=0, min_seeds=3)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/metrics.py",
+      "line": 901,
+      "description": "Hardcoded random seed without comment: seed=0, min_seeds=3)[\"rules\"][\"bootstrap\"][\"null\"][",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/metrics.py",
+      "line": 902,
+      "description": "Exact floating point comparison: \"per_row_claim_rate\"] == 0.0)",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 2,
+      "description": "Metric without explicit averaging: \"\"\"Torch-only evaluation metrics for the associative-recall experiments.",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 5,
+      "description": "Metric without explicit averaging: * The recall task is **single-label multi-class**: each evaluated row",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 8,
+      "description": "Metric without explicit averaging: plain accuracy is not dominated by a majority class; accuracy stays the",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 9,
+      "description": "Metric without explicit averaging: primary metric.  ``multiclass_metrics`` nevertheless reports F1 with",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 10,
+      "description": "Metric without explicit averaging: the averaging convention spelled out, because \"F1\" alone is ambiguous:",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 18,
+      "description": "Metric without explicit averaging: convention), so a false-positive class contributes its zero recall",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 24,
+      "description": "Metric without explicit averaging: grows so slowly that ROC-AUC can look optimistic while precision",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 103,
+      "description": "Metric without explicit averaging: flagged/reviewed, how many errors are caught (recall) and how much",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 487,
+      "description": "Metric without explicit averaging: nan_sel[\"k\"] == 0 and math.isnan(nan_sel[\"precision\"]))",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 512,
+      "description": "Metric without explicit averaging: sel[\"k\"] == 0 and math.isnan(sel[\"precision\"]))",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 516,
+      "description": "Metric without explicit averaging: nan_frac[\"k\"] == 0 and math.isnan(nan_frac[\"precision\"]))",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 522,
+      "description": "Metric without explicit averaging: mm_bad[\"n\"] == 0 and math.isnan(mm_bad[\"accuracy\"]))",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 530,
+      "description": "Metric without explicit averaging: mm_clamped[\"top2_accuracy\"] == 1.0)",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 543,
+      "description": "Metric without explicit averaging: # zero-recall/zero-F1 class (mean of 2/3, 0, 0).",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 555,
+      "description": "Metric without explicit averaging: mm_range[\"n\"] == 0 and math.isnan(mm_range[\"accuracy\"]))",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 558,
+      "description": "Metric without explicit averaging: mm_neg[\"n\"] == 0 and math.isnan(mm_neg[\"accuracy\"]))",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 562,
+      "description": "Metric without explicit averaging: mm_bool[\"n\"] == 0 and math.isnan(mm_bool[\"accuracy\"]))",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "low",
+      "category": "methodology",
+      "file": "cage/metrics.py",
+      "line": 567,
+      "description": "Metric without explicit averaging: mm_complex[\"n\"] == 0 and math.isnan(mm_complex[\"accuracy\"]))",
+      "fix": "Specify averaging method for multiclass"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/model.py",
+      "line": 1777,
+      "description": "Possible data leakage: test with untrained position vectors.  This control changes only",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "medium",
+      "category": "code-quality",
+      "file": "cage/repro.py",
+      "line": 431,
+      "description": "Bare except with pass/continue: except Exception:  # noqa: BLE001 - skip malformed distributions",
+      "fix": "Log the exception or handle specifically"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/train.py",
+      "line": 129,
+      "description": "Hardcoded random seed without comment: device=\"cpu\", log_every=250, seed=0, dense_lm=False,",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/train.py",
+      "line": 341,
+      "description": "Hardcoded random seed without comment: stream_seed = 0 if seed is None else int(seed)",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/train.py",
+      "line": 824,
+      "description": "Exact floating point comparison: if value == 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/__init__.py",
+      "line": 106,
+      "description": "P-value without multiple comparison correction: p-value can also fall below what a paired design can produce at this",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/__init__.py",
+      "line": 107,
+      "description": "P-value without multiple comparison correction: n, every contrast carries an **exact paired sign-flip** p-value and",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_analysis_plan.py",
+      "line": 642,
+      "description": "P-value without multiple comparison correction: \"\"\"One-sided p-value of a contrast row in its registered direction.",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_analysis_plan.py",
+      "line": 644,
+      "description": "P-value without multiple comparison correction: The contrast log stores the two-sided bootstrap p-value and the",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_analysis_plan.py",
+      "line": 646,
+      "description": "P-value without multiple comparison correction: one-sided p-value is half the two-sided one when the observed effect",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_analysis_plan.py",
+      "line": 653,
+      "description": "P-value without multiple comparison correction: p_value = row.get(\"p_value\")",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_analysis_plan.py",
+      "line": 654,
+      "description": "P-value without multiple comparison correction: if not (_finite(p_value) and 0.0 <= float(p_value) <= 1.0):",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_analysis_plan.py",
+      "line": 656,
+      "description": "P-value without multiple comparison correction: p_value = float(p_value)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_analysis_plan.py",
+      "line": 659,
+      "description": "P-value without multiple comparison correction: return p_value",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/experiments/_analysis_plan.py",
+      "line": 661,
+      "description": "Exact floating point comparison: if not (_finite(mean) and float(mean) != 0.0):",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_analysis_plan.py",
+      "line": 663,
+      "description": "P-value without multiple comparison correction: half = p_value / 2.0",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_audits.py",
+      "line": 201,
+      "description": "Possible data leakage: \"training_seed\": seed, \"eval_seed\": TEST_SEED,",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_audits.py",
+      "line": 416,
+      "description": "P-value without multiple comparison correction: \"tost_p_value\": eq[\"p_value\"],",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_audits.py",
+      "line": 425,
+      "description": "P-value without multiple comparison correction: f\"n={eq['n']} p={eq['p_value']:.3f} \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_audits.py",
+      "line": 663,
+      "description": "Possible data leakage: \"training_seed\": seed, \"eval_seed\": TEST_SEED,",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_baselines.py",
+      "line": 23,
+      "description": "P-value without multiple comparison correction: f\"E/class={uni['expected_per_class']:.1f}) p={uni['p_value']:.4f} -> \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_baselines.py",
+      "line": 47,
+      "description": "P-value without multiple comparison correction: f\"uniformity p={uni_row['p_value']:.4f} -> \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_baselines.py",
+      "line": 212,
+      "description": "Possible data leakage: \"training_seed\": seed, \"eval_seed\": TEST_SEED,",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_baselines.py",
+      "line": 545,
+      "description": "P-value without multiple comparison correction: \"p_value\": hb2[\"p_value\"],",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_config.py",
+      "line": 93,
+      "description": "P-value without multiple comparison correction: \"stream; the one-sided bootstrap p-value for H0: \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_config.py",
+      "line": 111,
+      "description": "Possible data leakage: \"question\": \"Are the train / validation / test / stats streams \"",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_config.py",
+      "line": 847,
+      "description": "Possible data leakage: would fit the model on the validation/test/statistics streams, so",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_config.py",
+      "line": 958,
+      "description": "P-value without multiple comparison correction: # p-value and the seeds_for_certification power plan are reported next",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog.py",
+      "line": 14,
+      "description": "P-value without multiple comparison correction: bootstrap p-value, adjusted p, effect size, MDE80 and seed",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog.py",
+      "line": 23,
+      "description": "P-value without multiple comparison correction: p-value - the difference would not be attributable to the module under",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog.py",
+      "line": 80,
+      "description": "P-value without multiple comparison correction: sign-flip p-value for its registered alternative and the minimum p the",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog.py",
+      "line": 82,
+      "description": "P-value without multiple comparison correction: those exact p-values and flags disagreements, bootstrap p-values below",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog.py",
+      "line": 92,
+      "description": "P-value without multiple comparison correction: point and read as INELIGIBLE regardless of their p-value.  Rows also",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog.py",
+      "line": 181,
+      "description": "P-value without multiple comparison correction: # support a claim even when its own p-value is small.  A single",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog.py",
+      "line": 270,
+      "description": "P-value without multiple comparison correction: # Exact paired sign-flip companion.  The bootstrap p-value remains",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog.py",
+      "line": 300,
+      "description": "P-value without multiple comparison correction: \"n\": ci.get(\"n\"), \"p_value\": ci.get(\"p_value\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/experiments/_contrastlog_finalize.py",
+      "line": 49,
+      "description": "Exact floating point comparison: if base is not None and math.isfinite(base) and base != 0.0",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog_finalize.py",
+      "line": 88,
+      "description": "P-value without multiple comparison correction: # point whatever their p-value.  HB0's competence prerequisite",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog_finalize.py",
+      "line": 154,
+      "description": "P-value without multiple comparison correction: row[\"curve_valid_p\"] = sens.get(\"p_value\")",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog_finalize.py",
+      "line": 294,
+      "description": "P-value without multiple comparison correction: row[\"minimum_effect_p\"] = met.get(\"p_value\")",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog_finalize.py",
+      "line": 418,
+      "description": "P-value without multiple comparison correction: # Exact test resolution detail: the sign-flip minimum p-value",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog_finalize.py",
+      "line": 420,
+      "description": "P-value without multiple comparison correction: # its relationship to the bootstrap p-value.  When the bootstrap",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog_finalize.py",
+      "line": 421,
+      "description": "P-value without multiple comparison correction: # p-value is below the exact floor, the design's resolution is",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog_finalize.py",
+      "line": 427,
+      "description": "P-value without multiple comparison correction: _finite(row.get(\"p_value\"))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog_finalize.py",
+      "line": 429,
+      "description": "P-value without multiple comparison correction: and float(row[\"p_value\"]) < float(row[\"sign_flip_min_p\"]))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog_finalize.py",
+      "line": 607,
+      "description": "P-value without multiple comparison correction: if _finite(r.get(\"p_value\"))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog_finalize.py",
+      "line": 609,
+      "description": "P-value without multiple comparison correction: and float(r[\"p_value\"]) < float(r[\"sign_flip_min_p\"])]",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog_finalize.py",
+      "line": 753,
+      "description": "P-value without multiple comparison correction: f\"p={r['p_value']:.4f} -> p_adj={r['p_adj']:.4f} \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog_finalize.py",
+      "line": 918,
+      "description": "P-value without multiple comparison correction: \"two-sided conjunction p-value sits just above the family \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog_finalize.py",
+      "line": 1050,
+      "description": "P-value without multiple comparison correction: \"p-values cannot support a decision (replicated runs \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrastlog_finalize.py",
+      "line": 1116,
+      "description": "P-value without multiple comparison correction: below = (f\"; {len(sign_flip_below_floor)} bootstrap p-value(s) \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrasts.py",
+      "line": 64,
+      "description": "Possible data leakage: specificity test and is refused.  A side that trained more than one",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrasts.py",
+      "line": 537,
+      "description": "Possible data leakage: discordant counts, the seed-level sign test over the independent training",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/experiments/_contrasts.py",
+      "line": 692,
+      "description": "Exact floating point comparison: or (seed_mean == 0.0 and item_mean == 0.0))",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_contrasts.py",
+      "line": 1010,
+      "description": "Possible data leakage: :func:`equivalence_test`).  Runs without a training seed cannot be",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/experiments/_contrasts.py",
+      "line": 1144,
+      "description": "Exact floating point comparison: and acc[\"mean\"] != 0.0 and ci[\"mean\"] != 0.0):",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_design.py",
+      "line": 361,
+      "description": "P-value without multiple comparison correction: \"extreme_p_value\": extreme_p,",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_design.py",
+      "line": 431,
+      "description": "P-value without multiple comparison correction: f\"(family-wise chance {audit['extreme_p_value']:.4f})\")",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/experiments/_design.py",
+      "line": 659,
+      "description": "Hardcoded random seed without comment: permutation_seed=0, q: float = 0.05) -> dict:",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_design.py",
+      "line": 683,
+      "description": "P-value without multiple comparison correction: abstain with a reason instead of fabricating a p-value.",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_design.py",
+      "line": 845,
+      "description": "P-value without multiple comparison correction: # The Monte Carlo p-value cannot resolve below 1/(n_perm+1), and",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/experiments/_design.py",
+      "line": 922,
+      "description": "Hardcoded random seed without comment: metrics=None, permutation_seed=0,",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/experiments/_design.py",
+      "line": 1020,
+      "description": "Exact floating point comparison: or (var == 0.0 and any(v != mean for v in vals))):",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/experiments/_design.py",
+      "line": 1085,
+      "description": "Exact floating point comparison: if x_base == 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/experiments/_design.py",
+      "line": 1088,
+      "description": "Exact floating point comparison: ys_norm = ([0.0] * n if y_base == 0.0",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/experiments/_design.py",
+      "line": 1094,
+      "description": "Exact floating point comparison: if x_scale == 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/experiments/_design.py",
+      "line": 1096,
+      "description": "Exact floating point comparison: if y_scale == 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/experiments/_design.py",
+      "line": 1114,
+      "description": "Exact floating point comparison: if slope_norm == 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "medium",
+      "category": "code-quality",
+      "file": "cage/experiments/_design.py",
+      "line": 1851,
+      "description": "Bare except with pass/continue: except Exception:  # noqa: BLE001 - malformed rows are not evidence",
+      "fix": "Log the exception or handle specifically"
+    },
+    {
+      "severity": "medium",
+      "category": "code-quality",
+      "file": "cage/experiments/_design.py",
+      "line": 1944,
+      "description": "Bare except with pass/continue: except Exception:  # noqa: BLE001 - malformed rows are not evidence",
+      "fix": "Log the exception or handle specifically"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_e1.py",
+      "line": 660,
+      "description": "P-value without multiple comparison correction: \"hi\": ci.get(\"hi\"), \"p_value\": ci.get(\"p_value\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/experiments/_e1.py",
+      "line": 685,
+      "description": "Exact floating point comparison: has_zero = any(v == 0.0 for v in stability)",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_e1_runner.py",
+      "line": 525,
+      "description": "P-value without multiple comparison correction: \"p_value\": bench.get(\"p_value\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_e2.py",
+      "line": 212,
+      "description": "P-value without multiple comparison correction: \"hi\": ci.get(\"hi\"), \"p_value\": ci.get(\"p_value\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_e2.py",
+      "line": 590,
+      "description": "P-value without multiple comparison correction: (\"mean\", \"sd\", \"lo\", \"hi\", \"p_value\", \"n\",",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_e2.py",
+      "line": 696,
+      "description": "Possible data leakage: seed set and scored on the sealed test stream at the training and longest",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_e2_runner.py",
+      "line": 1066,
+      "description": "P-value without multiple comparison correction: \"p_value\": row.get(\"p_value\"), \"p_adj\": row.get(\"p_adj\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_e2_runner.py",
+      "line": 1207,
+      "description": "P-value without multiple comparison correction: # A p-value is not an effect size: never average it across",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/experiments/_e3_cli.py",
+      "line": 64,
+      "description": "Exact floating point comparison: if not _finite(mean) or float(mean) == 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_e3_cli.py",
+      "line": 510,
+      "description": "P-value without multiple comparison correction: \"hi\": bench.get(\"hi\"), \"p_value\": bench.get(\"p_value\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "medium",
+      "category": "code-quality",
+      "file": "cage/experiments/_environment.py",
+      "line": 117,
+      "description": "Bare except with pass/continue: except Exception:  # noqa: BLE001 - skip malformed distributions",
+      "fix": "Log the exception or handle specifically"
+    },
+    {
+      "severity": "medium",
+      "category": "code-quality",
+      "file": "cage/experiments/_gates.py",
+      "line": 281,
+      "description": "Bare except with pass/continue: except Exception:  # noqa: BLE001 - malformed rows are not evidence",
+      "fix": "Log the exception or handle specifically"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "cage/experiments/_gates.py",
+      "line": 511,
+      "description": "Exact floating point comparison: if _finite(a) and _finite(b) and float(b) != 0.0:",
+      "fix": "Use np.isclose() or abs(x) < epsilon"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_planning.py",
+      "line": 767,
+      "description": "P-value without multiple comparison correction: p-values down to a floor fixed by the seed count and the registered",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_planning.py",
+      "line": 1344,
+      "description": "P-value without multiple comparison correction: \"at n=5 a two-sided exact p-value cannot fall below 0.0625, so \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 115,
+      "description": "P-value without multiple comparison correction: \"hi\": ci.get(\"hi\"), \"p_value\": ci.get(\"p_value\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 137,
+      "description": "P-value without multiple comparison correction: \"hi\": ci.get(\"hi\"), \"p_value\": ci.get(\"p_value\"),",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 537,
+      "description": "P-value without multiple comparison correction: p = ci.get(\"p_value\", float(\"nan\"))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 691,
+      "description": "P-value without multiple comparison correction: \"\"\"The registered component p-value a conjunction should read.",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 694,
+      "description": "P-value without multiple comparison correction: ``+``/``-`` row is one-sided, so its component p-value is the one-sided",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 696,
+      "description": "P-value without multiple comparison correction: p-value that also spends mass on the unregistered opposite tail.  A",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 698,
+      "description": "P-value without multiple comparison correction: stores its TOST / NI p-value, which is the registered one.",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 710,
+      "description": "P-value without multiple comparison correction: return row.get(\"p_value\")",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 714,
+      "description": "P-value without multiple comparison correction: \"\"\"Intersection-union p-value for a conjunctive hypothesis.",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 717,
+      "description": "P-value without multiple comparison correction: intersection-union logic the conjunction's p-value is the maximum of its",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 718,
+      "description": "P-value without multiple comparison correction: component p-values: rejecting it means at least one component's null is",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 720,
+      "description": "P-value without multiple comparison correction: component with a non-finite p-value leaves the conjunction undecided",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 733,
+      "description": "P-value without multiple comparison correction: p_values = []",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 735,
+      "description": "P-value without multiple comparison correction: p_value = _hypothesis_component_p(row, directional)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 736,
+      "description": "P-value without multiple comparison correction: if _finite(p_value) and 0.0 <= float(p_value) <= 1.0:",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 737,
+      "description": "P-value without multiple comparison correction: p_values.append(float(p_value))",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 738,
+      "description": "P-value without multiple comparison correction: complete = bool(required) and len(p_values) == len(required)",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_synthesis.py",
+      "line": 1190,
+      "description": "P-value without multiple comparison correction: f\"than the requested project q={q:g}; the pooled p-values are \"",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "cage/experiments/_training.py",
+      "line": 411,
+      "description": "Hardcoded random seed without comment: n_seed = 0",
+      "fix": "Add comment or make configurable"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_training.py",
+      "line": 471,
+      "description": "Possible data leakage: ``_answer_balance`` tests the training streams because the train-time",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_training.py",
+      "line": 478,
+      "description": "Possible data leakage: skewed training stream and an equally skewed test stream can pass the",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_training.py",
+      "line": 644,
+      "description": "Possible data leakage: A second, train-fitted gate covers what the marginal tests cannot: an",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_training.py",
+      "line": 692,
+      "description": "P-value without multiple comparison correction: audit[\"shift_p_value_bh\"] = shift_tests",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_training.py",
+      "line": 701,
+      "description": "Possible data leakage: # monitoring, final val/test, stats, probe train/val/test) and",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_training.py",
+      "line": 795,
+      "description": "P-value without multiple comparison correction: # audits (a p-value family at q=0.05 must reject something that",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_training.py",
+      "line": 814,
+      "description": "Possible data leakage: # marginal tests; the conservative train-fitted tail-rate bound",
+      "fix": "Ensure strict train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_training.py",
+      "line": 822,
+      "description": "P-value without multiple comparison correction: shift_tests = audit[\"shift_p_value_bh\"]",
+      "fix": "Apply Bonferroni/Holm/FDR correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "cage/experiments/_training.py",
+      "line": 833,
+      "description": "Possible data leakage: f\"{field}_train_{name}={shift_tests[f'{field}_train_{name}']['p_adj']:.3f}\"",
+      "fix": "Ensure strict train/test separation"
+    }
+  ],
+  "total": 506,
+  "time": "2026-12-02 20:10 CST"
+}
