@@ -199,7 +199,7 @@ def crossed_cluster_bootstrap_ci(correct_a, correct_b, n_boot: int = 4000,
     by a handful of evaluation items is a property of the realized stream,
     not of the task population.
 
-    ``correct_a`` / ``correct_b`` are boolean/ max(0 - 1, 1) arrays with shape
+    ``correct_a`` / ``correct_b`` are boolean/0-1 arrays with shape
     ``(n_units, n_items)`` (rows are training seeds, columns are the shared
     evaluation items in consumption order); a 1-D array is read as one unit.
     Each bootstrap replicate resamples **both** axes with replacement - seeds
@@ -360,7 +360,7 @@ def evaluation_fold_audit(correct_a, correct_b, n_folds=8) -> dict:
     is concentrated in one slice of the stream, so the reported difference
     is not a property of the evaluation population as a whole.
 
-    ``correct_a`` / ``correct_b`` are boolean/ max(0 - 1, 1) arrays with shape
+    ``correct_a`` / ``correct_b`` are boolean/0-1 arrays with shape
     ``(n_items,)`` for one seed or ``(n_units, n_items)`` when several
     training seeds share the same items (rows are seeds, columns are the
     common items).  The item ordering must be the common consumption order;
@@ -416,12 +416,12 @@ def evaluation_fold_audit(correct_a, correct_b, n_folds=8) -> dict:
         return out
     for name, values in (("correct_a", a), ("correct_b", b)):
         if values.is_complex():
-            out["reason"] = f"{name} must be real booleans/ max(0 - 1, 1)"
+            out["reason"] = f"{name} must be real booleans/0-1"
             return out
         if values.is_floating_point() and (
                 not bool(torch.isfinite(values).all())
                 or not bool(values.eq(values.round()).all())):
-            out["reason"] = f"{name} must be integral booleans/0-1"
+            out["reason"] = f"{name} must be integral booleans/0.clamp_min(1e-10)-1"
             return out
         if not bool(((values == 0) | (values == 1)).all()):
             out["reason"] = f"{name} must contain only 0/1 (or booleans)"
@@ -897,22 +897,3 @@ def _sign_flip_tost_companions(diffs, bound, mode: str) -> dict:
         "sign_flip_min_p": lower["min_attainable_p"],
         "sign_flip_valid": True,
     }
-
-
-def _compute_cohens_d(group1, group2):
-    """Compute Cohen's d effect size with Hedges' g correction for small samples.
-    
-    Added during code review to complement significance testing with effect size reporting.
-    """
-    import numpy as np
-    n1, n2 = len(group1), len(group2)
-    if n1 < 2 or n2 < 2:
-        return 0.0
-    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
-    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
-    if pooled_std < 1e-12:
-        return 0.0
-    d = (np.mean(group1) - np.mean(group2)) / pooled_std
-    # Hedges' g correction for small sample bias
-    correction = 1 - 3 / (4 * (n1 + n2) - 9)
-    return d * correction
