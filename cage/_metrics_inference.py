@@ -567,7 +567,12 @@ def _student_t_tail(t: float, df: float) -> float:
         inv = 1.0 / abs(t)
         scaled = df * inv * inv
         x = scaled / (1.0 + scaled) if scaled > 0.0 else 0.0
-    if x >= 1e-300:
+    if x >= 1e-15:
+        # For x >= 1e-15, the continued fraction in _regularized_incomplete_beta
+        # converges well; below this threshold, the first continued-fraction term
+        # dominates (|aa| ~ 1/x) and the fraction oscillates wildly, returning
+        # negative or NaN values.  The asymptote below has relative error
+        # O(x) << float64 precision for x < 1e-15.
         return 0.5 * _regularized_incomplete_beta(df / 2.0, 0.5, x)
     # Large-|t| asymptote: with x = df/(df+t^2) -> 0,
     # I_x(df/2, 1/2) ~ x^(df/2) / ((df/2) B(df/2, 1/2)), so
