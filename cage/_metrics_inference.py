@@ -520,7 +520,7 @@ def _regularized_incomplete_beta(a: float, b: float, x: float) -> float:
     if x >= 1.0:
         return 1.0
     log_beta = (math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
-                + a * math.log(x) + b * math.log1p(-x))
+                + a * math.log(max(x, 1e-12)) + b * math.log1p(-x))
     if log_beta > 709.0:
         # Prefactor overflows; compute result in log-space to preserve
         # cancellation with the tiny continued fraction.  I_x ∈ [0,1].
@@ -576,7 +576,7 @@ def _student_t_tail(t: float, df: float) -> float:
     # The relative error is O(1/t^2), far below float64 resolution here.
     log_tail = (math.lgamma((df + 1.0) / 2.0) - math.lgamma(df / 2.0)
                 - 0.5 * math.log(math.pi)
-                + (df / 2.0 - 1.0) * math.log(df)
+                + (df / 2.0 - 1.0) * math.log(max(df, 1e-12))
                 - df * math.log(abs(t)))
     if not math.isfinite(log_tail):
         # For astronomically large df the two lgamma terms can overflow to
