@@ -1,0 +1,1986 @@
+{
+  "repo": "cage-attention",
+  "files_reviewed": 89,
+  "total_lines": 61843,
+  "total_issues": 246,
+  "severity_summary": {
+    "LOW": 229,
+    "MEDIUM": 17
+  },
+  "issue_types": {
+    "UNUSED_IMPORT": 195,
+    "UNJUSTIFIED_HYPERPARAMETER": 8,
+    "UNDOCUMENTED_SEED": 26,
+    "SWALLOWED_EXCEPTION": 17
+  },
+  "issues": [
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/__init__.py",
+      "line": 1,
+      "message": "Potentially unused import: CAGE",
+      "detail": "from model import CAGE"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/__init__.py",
+      "line": 1,
+      "message": "Potentially unused import: Cfg",
+      "detail": "from model import Cfg"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/__init__.py",
+      "line": 1,
+      "message": "Potentially unused import: build",
+      "detail": "from model import build"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/_fragments.py",
+      "line": 10,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "cage/_train_recipe.py",
+      "line": 924,
+      "message": "Learning rate set without justification/comment",
+      "detail": "def overfit_sanity_check(model, idx, tgt, meta, lr=3e-3, steps=300,"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "cage/baselines.py",
+      "line": 202,
+      "message": "Learning rate set without justification/comment",
+      "detail": "lr=3e-4, seed=0, history: list | None = None,"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/data.py",
+      "line": 19,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/data.py",
+      "line": 21,
+      "message": "Potentially unused import: bisect",
+      "detail": "import bisect"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/data.py",
+      "line": 22,
+      "message": "Potentially unused import: hashlib",
+      "detail": "import hashlib"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/data.py",
+      "line": 23,
+      "message": "Potentially unused import: math",
+      "detail": "import math"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/data.py",
+      "line": 25,
+      "message": "Potentially unused import: Mapping",
+      "detail": "from collections.abc import Mapping"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/efficiency.py",
+      "line": 20,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 217,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 219,
+      "message": "Potentially unused import: argparse",
+      "detail": "import argparse"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 220,
+      "message": "Potentially unused import: contextlib",
+      "detail": "import contextlib"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 221,
+      "message": "Potentially unused import: Mapping",
+      "detail": "from collections.abc import Mapping"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 222,
+      "message": "Potentially unused import: importlib_metadata",
+      "detail": "from importlib import metadata"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 223,
+      "message": "Potentially unused import: hashlib",
+      "detail": "import hashlib"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 224,
+      "message": "Potentially unused import: io",
+      "detail": "import io"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 225,
+      "message": "Potentially unused import: json",
+      "detail": "import json"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 226,
+      "message": "Potentially unused import: math",
+      "detail": "import math"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 227,
+      "message": "Potentially unused import: operator",
+      "detail": "import operator"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 228,
+      "message": "Potentially unused import: os",
+      "detail": "import os"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 229,
+      "message": "Potentially unused import: pathlib",
+      "detail": "import pathlib"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 230,
+      "message": "Potentially unused import: platform",
+      "detail": "import platform"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 231,
+      "message": "Potentially unused import: random",
+      "detail": "import random"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 232,
+      "message": "Potentially unused import: subprocess",
+      "detail": "import subprocess"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 233,
+      "message": "Potentially unused import: sys",
+      "detail": "import sys"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 234,
+      "message": "Potentially unused import: time",
+      "detail": "import time"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 235,
+      "message": "Potentially unused import: uuid",
+      "detail": "import uuid"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 236,
+      "message": "Potentially unused import: asdict",
+      "detail": "from dataclasses import asdict"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 236,
+      "message": "Potentially unused import: dataclass",
+      "detail": "from dataclasses import dataclass"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 236,
+      "message": "Potentially unused import: field",
+      "detail": "from dataclasses import field"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 237,
+      "message": "Potentially unused import: NormalDist",
+      "detail": "from statistics import NormalDist"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 239,
+      "message": "Potentially unused import: torch",
+      "detail": "import torch"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 242,
+      "message": "Potentially unused import: copy_last_token_stats",
+      "detail": "from baselines import copy_last_token_stats"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 242,
+      "message": "Potentially unused import: linear_probe_accuracy",
+      "detail": "from baselines import linear_probe_accuracy"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 242,
+      "message": "Potentially unused import: probe_vs_chance_test",
+      "detail": "from baselines import probe_vs_chance_test"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 242,
+      "message": "Potentially unused import: rule_naive_last_match_stats",
+      "detail": "from baselines import rule_naive_last_match_stats"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 242,
+      "message": "Potentially unused import: rule_pair_lookup_stats",
+      "detail": "from baselines import rule_pair_lookup_stats"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 242,
+      "message": "Potentially unused import: train_linear_probe",
+      "detail": "from baselines import train_linear_probe"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 242,
+      "message": "Potentially unused import: tune_linear_probe",
+      "detail": "from baselines import tune_linear_probe"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: _MAX_DIFFICULTY_STRATA",
+      "detail": "from data import _MAX_DIFFICULTY_STRATA"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: RESERVED_EVAL_SEEDS",
+      "detail": "from data import RESERVED_EVAL_SEEDS"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: SANITY_SEED",
+      "detail": "from data import SANITY_SEED"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: STATS_SEED",
+      "detail": "from data import STATS_SEED"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: TEST_SEED",
+      "detail": "from data import TEST_SEED"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: VAL_SEED",
+      "detail": "from data import VAL_SEED"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: actual_stream_overlap_audit",
+      "detail": "from data import actual_stream_overlap_audit"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: answer_uniformity_test",
+      "detail": "from data import answer_uniformity_test"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: batch_fingerprint",
+      "detail": "from data import batch_fingerprint"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: check_data_geometry",
+      "detail": "from data import check_data_geometry"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: check_eval_seed",
+      "detail": "from data import check_eval_seed"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: check_train_seed",
+      "detail": "from data import check_train_seed"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: generator_calibration_audit",
+      "detail": "from data import generator_calibration_audit"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: length_sweep_lengths",
+      "detail": "from data import length_sweep_lengths"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: length_sweep_plan",
+      "detail": "from data import length_sweep_plan"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: make_batch",
+      "detail": "from data import make_batch"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: split_leakage_audit",
+      "detail": "from data import split_leakage_audit"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: stream_fingerprint",
+      "detail": "from data import stream_fingerprint"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: stream_seed_key",
+      "detail": "from data import stream_seed_key"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 251,
+      "message": "Potentially unused import: validate_batch",
+      "detail": "from data import validate_batch"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 273,
+      "message": "Potentially unused import: analytic_matmul_flops",
+      "detail": "from efficiency import analytic_matmul_flops"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 273,
+      "message": "Potentially unused import: measure_config",
+      "detail": "from efficiency import measure_config"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: _normal_quantile",
+      "detail": "from metrics import _normal_quantile"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: _positive_integer",
+      "detail": "from metrics import _positive_integer"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: benjamini_hochberg",
+      "detail": "from metrics import benjamini_hochberg"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: benjamini_yekutieli",
+      "detail": "from metrics import benjamini_yekutieli"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: holm_bonferroni",
+      "detail": "from metrics import holm_bonferroni"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: mcnemar_test",
+      "detail": "from metrics import mcnemar_test"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: simes_test",
+      "detail": "from metrics import simes_test"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: clustered_proportion_ci",
+      "detail": "from metrics import clustered_proportion_ci"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: crossed_cluster_bootstrap_ci",
+      "detail": "from metrics import crossed_cluster_bootstrap_ci"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: equivalence_test",
+      "detail": "from metrics import equivalence_test"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: evaluation_fold_audit",
+      "detail": "from metrics import evaluation_fold_audit"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: false_coverage_ci",
+      "detail": "from metrics import false_coverage_ci"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: minimum_effect_test",
+      "detail": "from metrics import minimum_effect_test"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: noninferiority_test",
+      "detail": "from metrics import noninferiority_test"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: paired_bootstrap_ci",
+      "detail": "from metrics import paired_bootstrap_ci"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: replication_interval",
+      "detail": "from metrics import replication_interval"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: sign_flip_min_units",
+      "detail": "from metrics import sign_flip_min_units"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: sign_flip_resolution",
+      "detail": "from metrics import sign_flip_resolution"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: standardized_proportion",
+      "detail": "from metrics import standardized_proportion"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 274,
+      "message": "Potentially unused import: wilson_ci",
+      "detail": "from metrics import wilson_ci"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 296,
+      "message": "Potentially unused import: Cfg",
+      "detail": "from model import Cfg"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 296,
+      "message": "Potentially unused import: GATES",
+      "detail": "from model import GATES"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 296,
+      "message": "Potentially unused import: NORMS",
+      "detail": "from model import NORMS"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 296,
+      "message": "Potentially unused import: build",
+      "detail": "from model import build"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 297,
+      "message": "Potentially unused import: check_dependency_conformance",
+      "detail": "from repro import check_dependency_conformance"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 297,
+      "message": "Potentially unused import: configure_determinism",
+      "detail": "from repro import configure_determinism"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 297,
+      "message": "Potentially unused import: dependency_conformance_from_record",
+      "detail": "from repro import dependency_conformance_from_record"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 297,
+      "message": "Potentially unused import: seed_everything",
+      "detail": "from repro import seed_everything"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 297,
+      "message": "Potentially unused import: stream_generator",
+      "detail": "from repro import stream_generator"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 304,
+      "message": "Potentially unused import: LOCK_EXIT_CODE",
+      "detail": "from runlock import LOCK_EXIT_CODE"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 304,
+      "message": "Potentially unused import: ResultsLock",
+      "detail": "from runlock import ResultsLock"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 304,
+      "message": "Potentially unused import: ResultsLockError",
+      "detail": "from runlock import ResultsLockError"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: _ERROR_TYPES",
+      "detail": "from train import _ERROR_TYPES"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: _stats_correct_vector",
+      "detail": "from train import _stats_correct_vector"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: _stats_layer_matrix",
+      "detail": "from train import _stats_layer_matrix"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: _calib_scale_key",
+      "detail": "from train import _calib_scale_key"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: calib_term_dose_response_eval",
+      "detail": "from train import calib_term_dose_response_eval"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: calib_term_knockout_eval",
+      "detail": "from train import calib_term_knockout_eval"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: decode_correct_mask",
+      "detail": "from train import decode_correct_mask"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: collect_stats",
+      "detail": "from train import collect_stats"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: collect_stats_and_errors",
+      "detail": "from train import collect_stats_and_errors"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: error_detection_aucs",
+      "detail": "from train import error_detection_aucs"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: eval_accuracy",
+      "detail": "from train import eval_accuracy"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: eval_linked_lengths",
+      "detail": "from train import eval_linked_lengths"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: eval_metrics",
+      "detail": "from train import eval_metrics"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: false_concentration_analysis",
+      "detail": "from train import false_concentration_analysis"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: false_concentration_by_layer",
+      "detail": "from train import false_concentration_by_layer"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: false_concentration_gate_test",
+      "detail": "from train import false_concentration_gate_test"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: false_concentration_sweep",
+      "detail": "from train import false_concentration_sweep"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: gate_depth_ratio",
+      "detail": "from train import gate_depth_ratio"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: gate_stat_correlations",
+      "detail": "from train import gate_stat_correlations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: null_mass_gate_test",
+      "detail": "from train import null_mass_gate_test"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: overfit_sanity_check",
+      "detail": "from train import overfit_sanity_check"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: train_model",
+      "detail": "from train import train_model"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: training_curve_verdict",
+      "detail": "from train import training_curve_verdict"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__init__.py",
+      "line": 305,
+      "message": "Potentially unused import: training_recipe",
+      "detail": "from train import training_recipe"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/experiments/__main__.py",
+      "line": 3,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "cage/experiments/_gates.py",
+      "line": 1268,
+      "message": "Learning rate set without justification/comment",
+      "detail": "n_pairs=settings.n_pairs, lr=1e-3,"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/model.py",
+      "line": 69,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/repro.py",
+      "line": 47,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/runlock.py",
+      "line": 23,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 4,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 6,
+      "message": "Potentially unused import: base64",
+      "detail": "import base64"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 9,
+      "message": "Potentially unused import: warnings",
+      "detail": "import warnings"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 14,
+      "message": "Potentially unused import: F",
+      "detail": "import torch.nn.functional"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 17,
+      "message": "Potentially unused import: DEFAULT_DIFFICULTY_KEY_BINS",
+      "detail": "from data import DEFAULT_DIFFICULTY_KEY_BINS"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 17,
+      "message": "Potentially unused import: association_codes",
+      "detail": "from data import association_codes"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 17,
+      "message": "Potentially unused import: association_reference_codes",
+      "detail": "from data import association_reference_codes"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 17,
+      "message": "Potentially unused import: association_reference_counts",
+      "detail": "from data import association_reference_counts"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 17,
+      "message": "Potentially unused import: batch_fingerprint",
+      "detail": "from data import batch_fingerprint"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 17,
+      "message": "Potentially unused import: difficulty_strata",
+      "detail": "from data import difficulty_strata"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 17,
+      "message": "Potentially unused import: stream_content_digest",
+      "detail": "from data import stream_content_digest"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 17,
+      "message": "Potentially unused import: difficulty_stratum_labels",
+      "detail": "from data import difficulty_stratum_labels"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 17,
+      "message": "Potentially unused import: make_length_linked_batch",
+      "detail": "from data import make_length_linked_batch"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: _bootstrap_args_ok",
+      "detail": "from metrics import _bootstrap_args_ok"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: _bootstrap_seed",
+      "detail": "from metrics import _bootstrap_seed"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: _finite_moments",
+      "detail": "from metrics import _finite_moments"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: _float_or_nan",
+      "detail": "from metrics import _float_or_nan"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: _stable_sample_sd",
+      "detail": "from metrics import _stable_sample_sd"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: average_ranks",
+      "detail": "from metrics import average_ranks"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: auc_paired_bootstrap_ci",
+      "detail": "from metrics import auc_paired_bootstrap_ci"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: brier_decomposition",
+      "detail": "from metrics import brier_decomposition"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: brier_score",
+      "detail": "from metrics import brier_score"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: cohens_d_paired",
+      "detail": "from metrics import cohens_d_paired"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: expected_calibration_error",
+      "detail": "from metrics import expected_calibration_error"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: hedges_g_paired",
+      "detail": "from metrics import hedges_g_paired"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: mcnemar_test",
+      "detail": "from metrics import mcnemar_test"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: multiclass_metrics",
+      "detail": "from metrics import multiclass_metrics"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: pr_auc",
+      "detail": "from metrics import pr_auc"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: pr_auc_ci",
+      "detail": "from metrics import pr_auc_ci"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: roc_auc",
+      "detail": "from metrics import roc_auc"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: roc_auc_ci",
+      "detail": "from metrics import roc_auc_ci"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: selection_at_fraction",
+      "detail": "from metrics import selection_at_fraction"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 34,
+      "message": "Potentially unused import: wilson_ci",
+      "detail": "from metrics import wilson_ci"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "cage/train.py",
+      "line": 128,
+      "message": "Learning rate set without justification/comment",
+      "detail": "def train_model(model, steps=1500, batch=64, n_pairs=16, lr=3e-4, vocab=512,"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "capture_environment.py",
+      "line": 37,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "ci_gate.py",
+      "line": 19,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "ci_gate.py",
+      "line": 140,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "run_experiment.py",
+      "line": 18,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_ablation_dose_response.py",
+      "line": 9,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_ablation_dose_response.py",
+      "line": 32,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_ablation_dose_response.py",
+      "line": 48,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(20)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_ablation_dose_response.py",
+      "line": 112,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(21)"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_artifact_append_guard.py",
+      "line": 9,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_artifact_append_guard.py",
+      "line": 31,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_artifact_index.py",
+      "line": 3,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_artifact_index.py",
+      "line": 26,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_association_audit.py",
+      "line": 10,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_baseline_verdict.py",
+      "line": 3,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_cli_arguments.py",
+      "line": 26,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_counterfactual_eval.py",
+      "line": 10,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_curve_points.py",
+      "line": 3,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_data_contract.py",
+      "line": 3,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_dependency_conformance.py",
+      "line": 14,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_design_preparation.py",
+      "line": 10,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_difficulty_eval.py",
+      "line": 10,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_documentation_integrity.py",
+      "line": 19,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_documentation_integrity.py",
+      "line": 38,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_e1_comparison_design.py",
+      "line": 10,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_environment_record.py",
+      "line": 3,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_environment_record.py",
+      "line": 21,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_false_coverage.py",
+      "line": 3,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_false_coverage.py",
+      "line": 24,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_generator_calibration.py",
+      "line": 3,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_gradcheck.py",
+      "line": 313,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(23)"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_length_sweep_contract.py",
+      "line": 20,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_length_sweep_contract.py",
+      "line": 38,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_linked_length.py",
+      "line": 9,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 42,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 70,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(1)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 72,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(1)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 91,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(2)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 109,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(3)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 142,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(4)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 159,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(5)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 181,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(6)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 207,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(7)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 282,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(8)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 297,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(9)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 317,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(10)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 338,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(11)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 404,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(12)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 406,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(12)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 421,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(20)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 435,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(21)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 484,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(22)"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 381,
+      "message": "Learning rate set without justification/comment",
+      "detail": "rec, _ = _e1_run(settings, seed=0, lr=3e-4, gate=\"calib\","
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "tests/test_methodology_controls.py",
+      "line": 390,
+      "message": "Learning rate set without justification/comment",
+      "detail": "rec_q, _ = _e1_run(settings, seed=0, lr=3e-4, gate=\"query\","
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_minimum_effect.py",
+      "line": 11,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_model_paths.py",
+      "line": 10,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_multiplicity_models.py",
+      "line": 11,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_position_conflation_ablation.py",
+      "line": 28,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_position_conflation_ablation.py",
+      "line": 58,
+      "message": "Random seed set without documenting the reason",
+      "detail": "_np.random.seed(42)"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "tests/test_position_conflation_ablation.py",
+      "line": 285,
+      "message": "Learning rate set without justification/comment",
+      "detail": "position, _ = _e1_run(settings, seed=0, lr=3e-4, gate=\"calib\","
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "tests/test_position_conflation_ablation.py",
+      "line": 295,
+      "message": "Learning rate set without justification/comment",
+      "detail": "registered, _ = _e1_run(settings, seed=0, lr=3e-4, gate=\"calib\","
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_position_conflation_ablation.py",
+      "line": 59,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_provenance_audit.py",
+      "line": 8,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_provenance_audit.py",
+      "line": 31,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_replay_manifest.py",
+      "line": 9,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_replay_manifest.py",
+      "line": 34,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_replication_synthesis.py",
+      "line": 17,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_reproducibility.py",
+      "line": 3,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_reproducibility_contract.py",
+      "line": 9,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_results_analysis_synthesis.py",
+      "line": 3,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_results_lock.py",
+      "line": 3,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_results_lock.py",
+      "line": 26,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_run_audit.py",
+      "line": 9,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_run_audit.py",
+      "line": 30,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_runner_scripts.py",
+      "line": 48,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_selfchecks.py",
+      "line": 3,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_sign_flip.py",
+      "line": 12,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_single_factor_contract.py",
+      "line": 19,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_single_factor_contract.py",
+      "line": 35,
+      "message": "Random seed set without documenting the reason",
+      "detail": "_np.random.seed(42)"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_single_factor_contract.py",
+      "line": 36,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_single_factor_design.py",
+      "line": 25,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_single_factor_design.py",
+      "line": 42,
+      "message": "Random seed set without documenting the reason",
+      "detail": "_np.random.seed(42)"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_single_factor_design.py",
+      "line": 43,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_source_check.py",
+      "line": 9,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_source_check.py",
+      "line": 32,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_stream_folds.py",
+      "line": 9,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_study_design.py",
+      "line": 20,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_study_design.py",
+      "line": 60,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    }
+  ]
+}
