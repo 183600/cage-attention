@@ -58,7 +58,7 @@ class RequirementParsingTest(unittest.TestCase):
     def test_the_checkout_declares_its_frozen_dependency_set(self):
         declared = declared_requirements(ROOT)
         self.assertIn("requirements-ci.txt", declared)
-        self.assertIn(("torch", "==2.14.1"),
+        self.assertIn(("torch", "==2.15.0+cpu"),
                       declared["requirements-ci.txt"])
         self.assertIn(("torch", ">=2.0"), declared["pyproject.toml"])
 
@@ -157,11 +157,11 @@ class ConformanceReportTest(unittest.TestCase):
 
     def test_an_archived_record_can_be_audited_on_its_own(self):
         report = dependency_conformance_from_record({
-            "package_inventory": {"torch": "2.14.1+cpu"}})
+            "package_inventory": {"torch": "2.15.0+cpu"}})
         self.assertTrue(report["conforms"], report)
 
         drifted = dependency_conformance_from_record({
-            "package_inventory": {"torch": "2.13.0"}})
+            "package_inventory": {"torch": "2.14.1"}})
         self.assertFalse(drifted["conforms"])
         self.assertIn("torch", drifted["unsatisfied"])
 

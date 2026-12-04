@@ -317,7 +317,7 @@ dependencies = ["torch>=2.0"]
 dev = ["pytest>=7", "ruff>=0.5"]
 
 # requirements-ci.txt (CI 冻结版本)
-torch==2.14.1
+torch==2.15.0+cpu
 # 仅在 CI 复现固定依赖时使用
 ```
 
