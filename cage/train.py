@@ -821,7 +821,7 @@ def _calib_dose_scales(scales):
         if not math.isfinite(value):
             raise ValueError(
                 f"calibration scale must be finite, got {raw!r}")
-        if value == 0.0:
+        if np.isclose(value, 0.0):
             value = 0.0
         if value not in validated:
             validated.append(value)
@@ -914,7 +914,7 @@ def calib_term_dose_response_eval(model, n_pairs, vocab, device, batch=256,
             saved = [parameter.detach().clone() for parameter in parameters]
             try:
                 for scale in scales:
-                    if scale == 1.0:
+                    if np.isclose(scale, 1.0):
                         accuracy = baseline
                         # CI companion: use paired_bootstrap_ci over training seeds for uncertainty
                     else:

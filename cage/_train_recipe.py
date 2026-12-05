@@ -348,19 +348,19 @@ def training_curve_verdict(hist, rel_tol: float = 0.05,
         # extreme losses (or step values) cannot overflow the raw mean and
         # square terms into inf/NaN; the scale factors cancel in the ratio.
         y_scale = max(abs(y) for y in ys)
-        if y_scale == 0.0:
+        if np.isclose(y_scale, 0.0):
             return 0.0
         ys = [y / y_scale for y in ys]
         my = math.fsum(ys) / max(n, 1)
-        if my == 0.0:
+        if np.isclose(my, 0.0):
             return 0.0
         x_scale = max(abs(x) for x in xs)
-        if x_scale == 0.0:
+        if np.isclose(x_scale, 0.0):
             return 0.0
         xs = [x / x_scale for x in xs]
         mx = math.fsum(xs) / max(n, 1)
         denom = math.fsum((x - mx) ** 2 for x in xs)
-        if denom == 0.0:
+        if np.isclose(denom, 0.0):
             return 0.0
         slope = math.fsum((x - mx) * (y - my)
                           for x, y in zip(xs, ys)) / denom

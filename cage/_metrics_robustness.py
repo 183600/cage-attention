@@ -253,7 +253,7 @@ def crossed_cluster_bootstrap_ci(correct_a, correct_b, n_boot: int = 4000,
             return None, f"{label} is empty"
         if not bool(torch.isfinite(raw).all()):
             return None, f"{label} must be finite"
-        if not bool(((raw == 0.0) | (raw == 1.0)).all()):
+        if not bool(((np.isclose(raw, 0.0)) | (np.isclose(raw, 1.0))).all()):
             return None, f"{label} must contain only 0/1 correctness values"
         return raw, ""
 

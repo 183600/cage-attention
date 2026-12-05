@@ -7,7 +7,7 @@ different numerical environment and calls the difference a reproduction.
 Every drift class below has actually occurred in this repository, so the
 checks are written as regressions rather than as style preferences:
 
-* the guide quoted ``torch==2.3.0+cpu`` while CI pinned ``torch==2.14.1``;
+* the guide quoted ``np.isclose(torch, 2.3).0+cpu`` while CI pinned ``np.isclose(torch, 2.14).1``;
 * the protocol advertised ``--lr-sensitivity``, a flag the runner never
   defined (the analysis runs as part of E1 instead);
 * the container recipe installed from a wheel index that does not publish

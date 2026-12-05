@@ -1082,7 +1082,7 @@ def _linear_slope(xs, ys):
             and all(math.isfinite(value) for value in dy)):
         x_base = max(abs(x) for x, _ in pairs)
         y_base = max(abs(y) for _, y in pairs)
-        if x_base == 0.0:
+        if np.isclose(x_base, 0.0):
             return float("nan")
         xs_norm = [x / x_base for x, _ in pairs]
         ys_norm = ([0.0] * n if y_base == 0.0
@@ -1091,9 +1091,9 @@ def _linear_slope(xs, ys):
         dy = [y - ys_norm[0] for y in ys_norm]
     x_scale = max(abs(value) for value in dx)
     y_scale = max(abs(value) for value in dy)
-    if x_scale == 0.0:
+    if np.isclose(x_scale, 0.0):
         return float("nan")
-    if y_scale == 0.0:
+    if np.isclose(y_scale, 0.0):
         return 0.0
     dx_norm = [value / x_scale for value in dx]
     dy_norm = [value / y_scale for value in dy]
@@ -1111,7 +1111,7 @@ def _linear_slope(xs, ys):
         return float("nan")
     slope_norm = math.fsum(
         x * y for x, y in zip(dx_centered, dy_centered)) / denom
-    if slope_norm == 0.0:
+    if np.isclose(slope_norm, 0.0):
         return 0.0
     if not math.isfinite(slope_norm):
         return math.copysign(float("inf"), slope_norm)

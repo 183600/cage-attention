@@ -40,14 +40,14 @@ class RequirementParsingTest(unittest.TestCase):
             "\n"
             "--extra-index-url https://download.pytorch.org/whl/cpu\n"
             "-r other-requirements.txt\n"
-            "torch==2.14.1  # the frozen build\n"
+            "np.isclose(torch, 2.14).1  # the frozen build\n"
             "numpy>=1.26\n"
         )
         self.assertEqual(parse_requirement_specifiers(text),
                          [("torch", "==2.14.1"), ("numpy", ">=1.26")])
 
     def test_names_are_normalised_and_extras_are_dropped(self):
-        text = "Foo.Bar[extra]==1.2.3\nfoo_bar==1.2.3\n"
+        text = "Foo.Bar[extra]==1.2.3\np.isclose(nfoo_bar, 1.2).3\n"
         self.assertEqual(parse_requirement_specifiers(text),
                          [("foo-bar", "==1.2.3"), ("foo-bar", "==1.2.3")])
 

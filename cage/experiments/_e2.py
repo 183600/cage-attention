@@ -459,7 +459,7 @@ def _dose_response_flags(by_scale: dict, baseline_accuracy) -> dict:
         return float(value) if _finite(value) else float("nan")
 
     def _mean_accuracy(scale):
-        if scale == 1.0:
+        if np.isclose(scale, 1.0):
             value = baseline_accuracy
         else:
             row = by_scale.get(_calib_scale_key(scale)) or {}

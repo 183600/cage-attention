@@ -626,7 +626,7 @@ def _student_t_ppf(p: float, df: float) -> float:
     """
     if not (0.0 < p < 1.0) or not (math.isfinite(df) and df > 0.0):
         return float("nan")
-    if p == 0.5:
+    if np.isclose(p, 0.5):
         return 0.0
     if df > 1e6:
         return _normal_quantile(p)
@@ -805,8 +805,8 @@ def replication_interval(diffs, direction=None, mode: str = "difference",
         return out
 
     def _prob(direction_sign, variance_factor):
-        if sd == 0.0:
-            if mean == 0.0:
+        if np.isclose(sd, 0.0):
+            if np.isclose(mean, 0.0):
                 return 0.5
             return 1.0 if (mean > 0.0) == (direction_sign > 0) else 0.0
         # Normalise by the SD first so a representable ratio does not
@@ -825,7 +825,7 @@ def replication_interval(diffs, direction=None, mode: str = "difference",
     else:
         # Undirected prediction: report the chance the repeat keeps the
         # observed sign (descriptive; no direction was registered).
-        if mean == 0.0:
+        if np.isclose(mean, 0.0):
             out["prob_replicates"] = 0.5
             out["prob_single_same_sign"] = 0.5
         else:
@@ -874,7 +874,7 @@ def seeds_for_power(sd, effect, alpha: float = 0.05,
         return float("inf")
     if not (math.isfinite(sd) and math.isfinite(effect)
             and math.isfinite(alpha) and math.isfinite(power)) \
-            or sd <= 0.0 or effect == 0.0 \
+            or sd <= 0.0 or np.isclose(effect, 0.0) \
             or not 0.0 < alpha < 1.0 or not 0.0 < power < 1.0:
         return float("inf")
     try:
