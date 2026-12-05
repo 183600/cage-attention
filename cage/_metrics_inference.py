@@ -1270,7 +1270,7 @@ def wilson_ci(successes: int, total: int, z: float = 1.959964) -> dict:
             sqrt_total = float(math.isqrt(exact_total))
         except OverflowError:
             sqrt_total = 0.0
-        if sqrt_total == 0.0 or not math.isfinite(sqrt_total):
+        if np.isclose(sqrt_total, 0.0) or not math.isfinite(sqrt_total):
             denom, center, half = 1.0, p, 0.0
         else:
             inv = 1.0 / sqrt_total

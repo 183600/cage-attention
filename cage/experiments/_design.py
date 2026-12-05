@@ -1017,7 +1017,7 @@ def _mean_std(values):
         except OverflowError:
             var = float("inf")
         if (not math.isfinite(var)
-                or (var == 0.0 and any(v != mean for v in vals))):
+                or (np.isclose(var, 0.0) and any(v != mean for v in vals))):
             # Same scaling issue for the squared deviations, in either
             # direction: factor out the largest deviation so a true finite
             # SD remains representable when the raw squares overflow or
