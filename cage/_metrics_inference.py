@@ -122,7 +122,7 @@ def paired_bootstrap_ci(diffs, n_boot: int = 10000, seed: int = 0,
         math.isfinite(out["p_value"]) and math.isfinite(float(floor))
         and float(out["p_value"]) < float(floor))
     nonzero = d != 0.0
-    if int(nonzero.sum()) == 0 or out["mean"] == 0.0:
+    if int(nonzero.sum()) == 0 or np.isclose(out["mean"], 0.0):
         out["sign_consistency"] = float("nan")
     else:
         direction = 1.0 if out["mean"] > 0.0 else -1.0
@@ -136,7 +136,7 @@ def paired_bootstrap_ci(diffs, n_boot: int = 10000, seed: int = 0,
     # ``_sign`` helper).  Counting zero would flag a degenerate jackknife
     # replication as a reversed effect.
     out["loo_sign_flip"] = bool(
-        loo.numel() > 0 and out["mean"] != 0.0
+        loo.numel() > 0 and not np.isclose(out["mean"], 0.0)
         and bool((((loo > 0.0) != (out["mean"] > 0.0))
                   & (loo != 0.0)).any()))
     bca = _bca_bounds(d, means, alpha)
@@ -442,7 +442,7 @@ def minimum_effect_test(diffs, bound, direction: str = "+",
     out["p_value"] = min(
         1.0, (p_wrong_side * n_boot + 1.0) / (n_boot + 1.0))
     nonzero = d != 0.0
-    if int(nonzero.sum()) == 0 or out["mean"] == 0.0:
+    if int(nonzero.sum()) == 0 or np.isclose(out["mean"], 0.0):
         out["sign_consistency"] = float("nan")
     else:
         sign = 1.0 if out["mean"] > 0.0 else -1.0

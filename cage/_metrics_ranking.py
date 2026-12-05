@@ -564,7 +564,7 @@ def cohens_d_paired(diffs) -> float:
         sd = float(d.std(unbiased=False))
     else:
         sd = float(d.std(unbiased=True))
-    if sd == 0.0 or not math.isfinite(sd):
+    if np.isclose(sd, 0.0) or not math.isfinite(sd):
         return float("nan")
     return float(d.mean()) / sd
 
