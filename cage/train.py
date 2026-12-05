@@ -822,7 +822,7 @@ def _calib_dose_scales(scales):
         if not math.isfinite(value):
             raise ValueError(
                 f"calibration scale must be finite, got {raw!r}")
-        if np.isclose(value, 0.0):
+        if value == 0.0:
             value = 0.0
         if value not in validated:
             validated.append(value)

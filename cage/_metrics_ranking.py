@@ -89,7 +89,7 @@ def _binary_labels(values, device=None):
             return None
         if not bool(torch.isfinite(numeric).all()):
             return None
-        if not bool(((np.isclose(numeric, 0.0)) | (np.isclose(numeric, 1.0))).all()):
+        if not bool(((numeric == 0.0) | (np.isclose(numeric, 1.0))).all()):
             return None
         out = numeric.eq(1.0)
     if device is not None:
@@ -565,7 +565,7 @@ def cohens_d_paired(diffs) -> float:
         sd = float(d.std(unbiased=False))
     else:
         sd = float(d.std(unbiased=True))
-    if np.isclose(sd, 0.0) or not math.isfinite(sd):
+    if sd == 0.0 or not math.isfinite(sd):
         return float("nan")
     return float(d.mean()) / sd
 
@@ -1016,7 +1016,7 @@ def expected_calibration_error(probs, correct, n_bins: int = 15) -> float:
     # Correctness is a binary outcome; a fractional/out-of-range value is
     # not a count of correct rows and would silently distort the bin
     # accuracy (and the implied calibration error).
-    if not bool(((np.isclose(c, 0.0)) | (np.isclose(c, 1.0))).all()):
+    if not bool(((c == 0.0) | (np.isclose(c, 1.0))).all()):
         return float("nan")
     # A probability outside [0, 1] is not a confidence.  Clamping it would
     # silently turn e.g. 2.0 into 1.0 and report perfect calibration for an
@@ -1055,7 +1055,7 @@ def brier_score(probs, correct) -> float:
         return float("nan")
     # As with ECE, the target is a binary correctness outcome; accepting
     # e.g. 0.5 or 2.0 would report a Brier score for a different question.
-    if not bool(((np.isclose(c, 0.0)) | (np.isclose(c, 1.0))).all()):
+    if not bool(((c == 0.0) | (np.isclose(c, 1.0))).all()):
         return float("nan")
     # As with ECE, a probability outside [0, 1] is not a confidence and
     # must not be scored as if it were one.
@@ -1120,7 +1120,7 @@ def brier_decomposition(probs, correct, n_bins: int = 15) -> dict:
             or not bool(torch.isfinite(c).all()):
         invalid["reason"] = "probs and correct must be finite"
         return invalid
-    if not bool(((np.isclose(c, 0.0)) | (np.isclose(c, 1.0))).all()):
+    if not bool(((c == 0.0) | (np.isclose(c, 1.0))).all()):
         invalid["reason"] = "correct must contain only 0/1 outcomes"
         return invalid
     if not bool(((p >= 0.0) & (p <= 1.0)).all()):
@@ -1184,7 +1184,7 @@ def _stable_sample_sd(d: torch.Tensor) -> float:
         scale = float(d.abs().max())
         if not math.isfinite(scale):
             return float("nan")
-        if np.isclose(scale, 0.0):
+        if scale == 0.0:
             return 0.0
         scaled_sd = float((d / scale).std(unbiased=True))
     except (RuntimeError, ValueError, OverflowError):

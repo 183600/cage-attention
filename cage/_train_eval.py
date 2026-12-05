@@ -633,13 +633,13 @@ def partial_pearson(x, y, control):
     ry = dy - (dy * dc).sum() / max(denom, 1e-10) * dc
     if (not bool(torch.isfinite(rx).all())
             or not bool(torch.isfinite(ry).all())
-            or np.isclose(float(rx.abs().max()), 0.0) or np.isclose(float(ry.abs().max()), 0.0)):
+            or float(rx.abs().max()) == 0.0 or float(ry.abs().max()) == 0.0):
         return torch.tensor(float("nan"))
     norm_x = rx.norm()
     norm_y = ry.norm()
     if (not math.isfinite(float(norm_x))
             or not math.isfinite(float(norm_y))
-            or np.isclose(float(norm_x), 0.0) or np.isclose(float(norm_y), 0.0)):
+            or float(norm_x) == 0.0 or float(norm_y) == 0.0):
         return torch.tensor(float("nan"))
     return (rx * ry).sum() / (norm_x * norm_y)
 

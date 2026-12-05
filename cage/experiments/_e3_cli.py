@@ -61,7 +61,7 @@ def _e2_difficulty_companions(by_variant: dict, lengths: list) -> dict:
 
     def _sign(ci):
         mean = ci.get("mean")
-        if not _finite(mean) or np.isclose(float(mean), 0.0):
+        if not _finite(mean) or float(mean) == 0.0:
             return 0
         return 1 if float(mean) > 0.0 else -1
 
