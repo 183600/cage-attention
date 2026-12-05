@@ -2,6 +2,7 @@
 # Executed into the cage.experiments namespace by __init__.py;
 # split for readability, sharing the module globals.
 # ruff: noqa: F821, F541
+import numpy as np
 def _finite(value) -> bool:
     if not isinstance(value, (int, float)) or isinstance(value, bool):
         return False

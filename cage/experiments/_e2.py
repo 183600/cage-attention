@@ -2,6 +2,7 @@
 # Executed into the cage.experiments namespace by __init__.py;
 # split for readability, sharing the module globals.
 # ruff: noqa: F821, F541
+import numpy as np
 def _null_mass_margin(stats):
     """Error-minus-correct null-slot mass, or NaN when it is undefined.
 

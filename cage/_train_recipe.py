@@ -2,6 +2,7 @@
 # Executed into the wrapper module namespace by the loader;
 # split for readability, sharing the module globals.
 # ruff: noqa: F821, F541
+import numpy as np
 def _finite_float(value) -> float:
     """Best-effort float for a persisted curve field.
 

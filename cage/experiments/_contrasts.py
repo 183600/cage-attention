@@ -2,6 +2,7 @@
 # Executed into the cage.experiments namespace by __init__.py;
 # split for readability, sharing the module globals.
 # ruff: noqa: F821, F541
+import numpy as np
 def _training_record(settings: Settings, lr: float,
                      steps: int | None = None) -> dict:
     """The shared optimisation recipe block stamped into every run record."""

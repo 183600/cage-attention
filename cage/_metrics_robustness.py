@@ -2,6 +2,7 @@
 # Executed into the wrapper module namespace by the loader;
 # split for readability, sharing the module globals.
 # ruff: noqa: F821, F541
+import numpy as np
 def clustered_proportion_ci(successes, n_per_unit, n_boot: int = 10000,
                             seed: int = 0, alpha: float = 0.05,
                             lower_alpha: float | None = None) -> dict:

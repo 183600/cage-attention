@@ -2,6 +2,7 @@
 """Training and evaluation utilities."""
 
 from __future__ import annotations
+import numpy as np
 
 import base64
 import math

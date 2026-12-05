@@ -2,6 +2,7 @@
 # Executed into the wrapper module namespace by the loader;
 # split for readability, sharing the module globals.
 # ruff: noqa: F821, F541
+import numpy as np
 def _association_exposure_summary(totals) -> dict:
     """Rates and flat record fields for the exposure-stratified readout."""
     raw_totals = totals if isinstance(totals, Mapping) else {}

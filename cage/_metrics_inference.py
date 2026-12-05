@@ -2,6 +2,7 @@
 # Executed into the wrapper module namespace by the loader;
 # split for readability, sharing the module globals.
 # ruff: noqa: F821, F541
+import numpy as np
 def paired_bootstrap_ci(diffs, n_boot: int = 10000, seed: int = 0,
                         alpha: float = 0.05) -> dict:
     """Percentile bootstrap CI for the mean of *paired* differences.

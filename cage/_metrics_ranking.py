@@ -2,6 +2,7 @@
 # Executed into the wrapper module namespace by the loader;
 # split for readability, sharing the module globals.
 # ruff: noqa: F821, F541
+import numpy as np
 def _flatten_float(x) -> torch.Tensor:
     # ``dtype`` must be given to ``as_tensor``: a Python list would otherwise
     # be captured as float32 (torch's default) and the later upcast would
