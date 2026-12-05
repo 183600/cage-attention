@@ -690,7 +690,7 @@ def _paired_stream_test(by_a, by_b, used, metric, seed_mean):
     if _finite(seed_mean) and _finite(item_mean):
         agrees = ((seed_mean > 0.0 and item_mean > 0.0)
                   or (seed_mean < 0.0 and item_mean < 0.0)
-                  or (np.isclose(seed_mean, 0.0) and np.isclose(item_mean, 0.0)))
+                  or (seed_mean == 0.0 and item_mean == 0.0))
     else:
         agrees = None
     directions = [row["signed_direction"] for row in per_seed]

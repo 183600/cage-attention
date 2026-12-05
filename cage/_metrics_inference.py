@@ -806,8 +806,10 @@ def replication_interval(diffs, direction=None, mode: str = "difference",
         return out
 
     def _prob(direction_sign, variance_factor):
-        if np.isclose(sd, 0.0):
-            if np.isclose(mean, 0.0):
+        # 精确零检查：np.isclose 的默认 atol=1e-8 会把极小非零
+        # 标准差误判成零方差，复制概率从连续 t 分布塌成 0/1。
+        if sd == 0.0:
+            if mean == 0.0:
                 return 0.5
             return 1.0 if (mean > 0.0) == (direction_sign > 0) else 0.0
         # Normalise by the SD first so a representable ratio does not
@@ -826,7 +828,9 @@ def replication_interval(diffs, direction=None, mode: str = "difference",
     else:
         # Undirected prediction: report the chance the repeat keeps the
         # observed sign (descriptive; no direction was registered).
-        if np.isclose(mean, 0.0):
+        # 精确零检查：np.isclose 的默认 atol=1e-8 会把极小非零
+        # 均值误判成零，概率从 t 分布计算塌成 0.5。
+        if mean == 0.0:
             out["prob_replicates"] = 0.5
             out["prob_single_same_sign"] = 0.5
         else:
@@ -873,9 +877,11 @@ def seeds_for_power(sd, effect, alpha: float = 0.05,
         power = float(power)
     except (TypeError, ValueError, RuntimeError, OverflowError):
         return float("inf")
+    # 精确零检查：np.isclose 的默认 atol=1e-8 会把 1e-10 这类
+    # 非零极小效应量误判成零，样本量从有限值塌成 inf。
     if not (math.isfinite(sd) and math.isfinite(effect)
             and math.isfinite(alpha) and math.isfinite(power)) \
-            or sd <= 0.0 or np.isclose(effect, 0.0) \
+            or sd <= 0.0 or effect == 0.0 \
             or not 0.0 < alpha < 1.0 or not 0.0 < power < 1.0:
         return float("inf")
     try:
