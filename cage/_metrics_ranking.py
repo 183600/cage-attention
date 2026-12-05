@@ -76,20 +76,31 @@ def _binary_labels(values, device=None):
     if raw.dtype == torch.bool:
         out = raw.detach().reshape(-1)
     else:
+        # Reject near-binary floating-point values *before* any dtype
+        # conversion.  ``0.9999999999999999`` and ``1.0000000001`` are not
+        # exactly 0 or 1 in the caller's representation; the default float32
+        # capture (or even float64 for ``1.0000000001``) would round them to
+        # an accepted label, masking a data-quality issue.
+        if raw.is_floating_point():
+            raw_flat = raw.detach().reshape(-1)
+            is_zero = raw_flat == 0.0
+            is_one = raw_flat == 1.0
+            if not bool((is_zero | is_one).all()):
+                return None
         try:
             if torch.is_tensor(values):
                 numeric = raw.detach().reshape(-1).to(torch.float64)
             else:
                 # A Python float list is captured as float32 by default;
-                # 0.9999999999 would then round to 1.0 and be accepted as a
-                # binary label.  Rebuild the original container at float64.
+                # rebuild the original container at float64 so the exact
+                # 0/1 check above is not defeated by the default dtype.
                 numeric = torch.as_tensor(
                     values, dtype=torch.float64).detach().reshape(-1)
         except (TypeError, ValueError, RuntimeError, OverflowError):
             return None
         if not bool(torch.isfinite(numeric).all()):
             return None
-        if not bool(((numeric == 0.0) | (np.isclose(numeric, 1.0))).all()):
+        if not bool(((numeric == 0.0) | (numeric == 1.0)).all()):
             return None
         out = numeric.eq(1.0)
     if device is not None:
