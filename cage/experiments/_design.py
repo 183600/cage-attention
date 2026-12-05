@@ -1086,7 +1086,7 @@ def _linear_slope(xs, ys):
         if np.isclose(x_base, 0.0):
             return float("nan")
         xs_norm = [x / x_base for x, _ in pairs]
-        ys_norm = ([0.0] * n if y_base == 0.0
+        ys_norm = ([0.0] * n if np.isclose(y_base, 0.0)
                    else [y / y_base for _, y in pairs])
         dx = [x - xs_norm[0] for x in xs_norm]
         dy = [y - ys_norm[0] for y in ys_norm]

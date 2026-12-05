@@ -682,7 +682,7 @@ def _e1_lr_sensitivity(settings: Settings, out_dir: pathlib.Path,
         if stability:
             has_pos = any(v > 0.0 for v in stability)
             has_neg = any(v < 0.0 for v in stability)
-            has_zero = any(v == 0.0 for v in stability)
+            has_zero = any(np.isclose(v, 0.0) for v in stability)
             sign_flip = has_pos and has_neg
             same_sign = (not sign_flip) and (has_pos or has_neg) \
                 and not has_zero
