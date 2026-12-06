@@ -1,0 +1,98 @@
+[
+  {
+    "file": "cage/repro.py",
+    "line": 219,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation",
+    "fix": null
+  },
+  {
+    "file": "tests/test_reproducibility.py",
+    "line": 57,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Direct os.environ mutation",
+    "fix": null
+  },
+  {
+    "file": "cage/experiments/__init__.py",
+    "line": 0,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Uses random but no explicit seed setting",
+    "fix": null
+  },
+  {
+    "file": "cage/experiments/_config.py",
+    "line": 0,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Uses random but no explicit seed setting",
+    "fix": null
+  },
+  {
+    "file": "cage/experiments/_design.py",
+    "line": 0,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Uses random but no explicit seed setting",
+    "fix": null
+  },
+  {
+    "file": "cage/experiments/_e1.py",
+    "line": 0,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Uses random but no explicit seed setting",
+    "fix": null
+  },
+  {
+    "file": "cage/experiments/_e1_runner.py",
+    "line": 0,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Uses random but no explicit seed setting",
+    "fix": null
+  },
+  {
+    "file": "cage/experiments/_e2_runner.py",
+    "line": 0,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Uses random but no explicit seed setting",
+    "fix": null
+  },
+  {
+    "file": "cage/experiments/_e3_cli.py",
+    "line": 0,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Uses random but no explicit seed setting",
+    "fix": null
+  },
+  {
+    "file": "cage/experiments/_environment.py",
+    "line": 0,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Uses random but no explicit seed setting",
+    "fix": null
+  },
+  {
+    "file": "cage/experiments/_training.py",
+    "line": 0,
+    "severity": "warning",
+    "category": "reproducibility",
+    "description": "Uses random but no explicit seed setting",
+    "fix": null
+  },
+  {
+    "file": "cage/model.py",
+    "line": 0,
+    "severity": "info",
+    "category": "methodology",
+    "description": "No gradient clipping in model module",
+    "fix": null
+  }
+]
