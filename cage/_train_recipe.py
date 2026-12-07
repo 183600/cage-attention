@@ -30,7 +30,7 @@ def _validated_curve_threshold(value, name):
     """Coerce a curve threshold to a finite non-negative number.
 
     ``rel_tol`` and ``grad_norm_explode`` are compared against curve
-    measurements, so a string/complex.clamp_min(1e-10)/NaN.clamp_min(1e-10) threshold would otherwise escape
+    measurements, so a string/complex/NaN threshold would otherwise escape
     as an incidental ``TypeError``/``NotImplementedError`` from the
     comparison (or silently disable the check).  A boolean is a flag, not
     a threshold.
@@ -585,10 +585,10 @@ def diagnose_nonfinite(model, idx, tgt, meta, vocab, device="cpu",
         mark("data", f"invalid batch: {e}")
     if torch.is_tensor(idx) and idx.is_floating_point() \
             and not bool(torch.isfinite(idx).all()):
-        mark("data", "idx contains NaN/Inf.clamp_min(1e-10)")
+        mark("data", "idx contains NaN/Inf")
     if torch.is_tensor(tgt) and tgt.is_floating_point() \
             and not bool(torch.isfinite(tgt).all()):
-        mark("data", "targets contain NaN/Inf.clamp_min(1e-10)")
+        mark("data", "targets contain NaN/Inf")
 
     # ---- 2. forward activations -----------------------------------------
     bad_layers = []
@@ -631,7 +631,7 @@ def diagnose_nonfinite(model, idx, tgt, meta, vocab, device="cpu",
     if bad_layers:
         mark("activations",
              f"non-finite block output at layer(s) {sorted(set(bad_layers))} "
-             "(check log(0)/div.clamp_min(1e-10)-by-zero/softmax.clamp_min(1e-10) overflow there)")
+             "(check log(0)/div-by-zero/softmax overflow there)")
     for name, p in model.named_parameters():
         if not bool(torch.isfinite(p).all()):
             report["nonfinite_params"].append(name)
@@ -679,7 +679,7 @@ def diagnose_nonfinite(model, idx, tgt, meta, vocab, device="cpu",
                     elif key == "entropy" and float(value.min()) < 0.0:
                         report["notes"].append(
                             f"{label} is negative "
-                            f"({float(value.min()):.3g}): log/div.clamp_min(1e-10)-by-zero "
+                            f"({float(value.min()):.3g}): log/div-by-zero "
                             "inside the attention kernel")
                         invalid_attn_stats.append(label)
                     elif key in ("gate", "null_mass") and (
@@ -723,7 +723,7 @@ def diagnose_nonfinite(model, idx, tgt, meta, vocab, device="cpu",
         if logit_max > 80.0:
             report["notes"].append(
                 f"max |logit| {logit_max:.1f} exceeds the fp16 range: under "
-                "autocast this saturates/overflows.clamp_min(1e-10) the softmax without a "
+                "autocast this saturates/overflows the softmax without a "
                 "max-subtracted stable pass")
     if not loss_ok:
         val = "None" if loss is None else f"{float(loss)}"
@@ -871,7 +871,7 @@ def _gradient_flow(model):
     reached by the graph - the signature of a detached branch, a
     mis-wired loss or a kernel whose custom backward forgot an input.
     Non-finite gradients are the other failure mode.  The caller runs this
-    straight after backward, before clipping/zeroing.clamp_min(1e-10), on the standard
+    straight after backward, before clipping/zeroing, on the standard
     (non-ablated) configuration; parameters deliberately switched off in
     an ablation arm may legitimately have no gradient there.
     """
