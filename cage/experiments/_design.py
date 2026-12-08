@@ -497,7 +497,7 @@ def _realized_order_audit(runs, order, cells, seeds, cell_of) -> dict:
     declared_cells = {_coverage_cell_key(cell) for cell in cells}
     declared_streams: dict[int, list] = {}
     invalid_seeds = []
-    for seed in seeds:
+    for seed in list(seeds):
         exact = _integer(seed)
         if exact is None:
             invalid_seeds.append({
