@@ -463,7 +463,7 @@ def _study_design_preflight(settings, out_dir, power=None, verdict=None):
         "schema_version": 1,
         "description": ("Preparation-time certificate of the study-level "
                         "design: the confirmatory contrasts are consistent "
-                        "with the hypothesis registry, every one of them == "
+                        "with the hypothesis registry, every one of them is "
                         "reachable in its family's grid and certified as a "
                         "single-factor contrast (or a two-factor "
                         "interaction) of its family, the pooled "

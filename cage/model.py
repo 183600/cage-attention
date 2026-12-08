@@ -1880,7 +1880,7 @@ class CAGE(nn.Module):
         if sup is not None and not bool(
                 (flat_t.index_select(0, sup) != -1).any()):
             raise ValueError(
-                "the selected supervised targets are all -1: the loss == "
+                "the selected supervised targets are all -1: the loss is "
                 "undefined, so the batch must not be trained on")
         if torch.is_grad_enabled():
             x = self.tok(idx)

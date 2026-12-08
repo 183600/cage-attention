@@ -897,10 +897,10 @@ def run_e2(settings: Settings, out_dir: pathlib.Path) -> None:
     # with a<=0 or c*scale<=0 cannot be said to implement the length /
     # concentration correction, whatever the endpoint accuracy says.
     print("\n[e2] H2f explicit-correction manipulation check (one-sample "
-          "across training seeds): the gate == "
+          "across training seeds): the gate is "
           "sigmoid((W_g x - a*log T - c*scale*Hbar)/tau), so a>0 and "
           "c*scale>0 are the learned coefficients that implement the named "
-          "correction.  A full calib arm with a non-positive coefficient == "
+          "correction.  A full calib arm with a non-positive coefficient is "
           "a capacity/accuracy effect, not the claimed explicit "
           "calibration:")
     for metric, label in (
@@ -1014,7 +1014,7 @@ def run_e2(settings: Settings, out_dir: pathlib.Path) -> None:
           "i.e. averaged over both length-term levels) and the two-term "
           "interaction (length effect under concentration on minus under "
           "concentration off).  Together with the length main effect these "
-          "read the complete 2x2, so neither term nor their additivity == "
+          "read the complete 2x2, so neither term nor their additivity is "
           "left unmeasured:")
     for metric in ("accuracy_at_longest", "accuracy_drop"):
         ci = _factorial_main_effect(e2_factorial_cells, metric,

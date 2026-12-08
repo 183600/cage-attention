@@ -1335,7 +1335,7 @@ def null_mass_gate_test(stats, maxprob_thresh=None, n_boot: int = 10000,
 def error_detection_aucs(stats):
     """Imbalance-aware error-detection summary of attention statistics.
 
-    The positive class == "model answered wrong".  Scores are oriented so
+    The positive class is "model answered wrong".  Scores are oriented so
     that **higher means more likely wrong** (``-maxprob``, mean entropy,
     ``-gate``), matching the mechanism hypotheses: concentration should
     track correctness, and a calibrated gate should close when it does

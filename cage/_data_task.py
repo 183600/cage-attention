@@ -780,7 +780,7 @@ def assert_time_ordered(times, splits) -> None:
         # while still looking like a valid split container.
         raise ValueError(
             f"unknown split name(s) {unknown!r}: time-ordered splits must "
-            "use the canonical train/val/test names so every block == "
+            "use the canonical train/val/test names so every block is "
             "checked in past -> future order")
     assert_split_partition(int(t.numel()), splits, require_all=False)
     spans = []

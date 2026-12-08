@@ -695,7 +695,7 @@ def _e1_lr_sensitivity(settings: Settings, out_dir: pathlib.Path,
             any_exclude = any(
                 row["ci_excludes_zero"] for row in measured_rows)
             if sign_flip:
-                verdict = ("SIGN FLIP across learning rates: the effect == "
+                verdict = ("SIGN FLIP across learning rates: the effect is "
                            "recipe-specific")
             elif has_zero and (has_pos or has_neg):
                 verdict = ("point estimate is exactly zero at some lrs: the "

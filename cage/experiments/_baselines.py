@@ -274,7 +274,7 @@ def run_baselines(settings: Settings, out_dir: pathlib.Path) -> None:
                       "margin")
         else:
             need_s = ("the observed margin cannot clear the irreducible "
-                      "common-stream noise floor (or the point estimate == "
+                      "common-stream noise floor (or the point estimate is "
                       "not below the bound), so more seeds alone cannot "
                       "certify it; 'not certified' is an open question about "
                       "the probe, not evidence about the transformer")

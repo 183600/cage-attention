@@ -274,7 +274,7 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
               f"{qcell('accuracy'):>17} {qcell('abs_gate_vs_entropy'):>17} "
               f"{qcell('gate_margin'):>17}")
 
-    print("\n[e1] positive control: the parameter-free structural rule == "
+    print("\n[e1] positive control: the parameter-free structural rule is "
           "the task ceiling, so every learned accuracy must be read as a "
           "gap to it (a gate far below the ceiling means the mechanism "
           "statistics describe an underfit solution, not the mechanism):")
@@ -717,7 +717,7 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
         elif reference_incompetent:
             print("      reference not competent: arm(s) "
                   f"{', '.join(reference_incompetent)} exceed the tuned "
-                  "shallow reference by SESOI, but the reference rung == "
+                  "shallow reference by SESOI, but the reference rung is "
                   "not above chance, so none is recorded as complexity "
                   "justified")
         else:
@@ -1066,7 +1066,7 @@ def run_e1(settings: Settings, out_dir: pathlib.Path) -> None:
                          else f"{agg['mean']:.3f}±{agg['std']:.3f}")
         print(f"{gate:>6}" + "".join(f"{c:>15}" for c in cells))
     print("  paired calibration differences (calib - baseline; a negative "
-          "ECE/Brier difference is better, a positive BSS difference == "
+          "ECE/Brier difference is better, a positive BSS difference is "
           "better):")
     print(f"{'contrast':>34} {'readout':>10} {'mean [95% CI]':>30} {'n':>5}")
     for baseline in ("none", "query", "null"):

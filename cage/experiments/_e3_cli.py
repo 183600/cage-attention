@@ -593,7 +593,7 @@ def run_e3(settings: Settings, out_dir: pathlib.Path) -> None:
                       "H3a/H3b is unverified")
             else:
                 print("[e3] HB7 depth context unavailable (rule ceiling "
-                      "unknown): the depth-based framing of H3a/H3b == "
+                      "unknown): the depth-based framing of H3a/H3b is "
                       "unverified")
     elif not required:
         sat_sesoi = (verdict.get("depth_ladder") or {}).get(
