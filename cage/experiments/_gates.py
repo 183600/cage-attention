@@ -207,7 +207,7 @@ def _enforce_baseline_verdict(settings: Settings, out_dir: pathlib.Path,
         print(f"[{tag}] WARNING: held-out answer balance failed on stream(s) "
               f"{', '.join(bad) or 'unknown'}: accuracy-based readings on "
               "those streams are class-prior readings, so the F1/PR-AUC "
-              "companions carry the headline and the balance premise is "
+              "companions carry the headline and the balance premise == "
               "stamped as failed in the baseline validity marks")
     if e2_balance.get("endpoint_uniform") is False:
         raw_endpoints = e2_balance.get("endpoint_lengths")

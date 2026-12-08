@@ -127,7 +127,7 @@ def _announce(hyp_ids):
                 print("    non-inferiority bound (one-sided null "
                       f"prediction, bootstrap): {k} >= -{sesoi[k]:g} - "
                       "supported only when the 95% CI's lower bound lies "
-                      "above the negative bound; a CI entirely below it is "
+                      "above the negative bound; a CI entirely below it == "
                       "a refutation, not an inconclusive result")
             else:
                 print("    equivalence bound (null prediction, bootstrap "

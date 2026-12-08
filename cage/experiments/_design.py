@@ -973,7 +973,7 @@ def _report_realized_run_order(out_dir: pathlib.Path, tag: str, runs,
                 if _finite(row.get("p_adj")))
             if position_effect.get("order_effect_detected"):
                 flagged = ", ".join(position_effect["flagged_metrics"])
-                print(f"[{tag}] WARNING: within-block run position is "
+                print(f"[{tag}] WARNING: within-block run position == "
                       f"associated with {flagged} "
                       f"after BH control (q={float(q):g}): {detail}.  The "
                       "realised complete-block schedule still shows an "
@@ -982,7 +982,7 @@ def _report_realized_run_order(out_dir: pathlib.Path, tag: str, runs,
             elif position_effect.get("unpowered_metrics"):
                 underpowered = ", ".join(
                     position_effect["unpowered_metrics"])
-                print(f"[{tag}] WARNING: the order-effect diagnostic is "
+                print(f"[{tag}] WARNING: the order-effect diagnostic == "
                       f"underpowered for {underpowered} at q={float(q):g}; "
                       "no association was detected, but this schedule "
                       "cannot rule one out")
@@ -1914,7 +1914,7 @@ def _report_ablation_coverage(out_dir, tag, runs, cells=_CALIB_FACTORIAL_CELLS,
         print(f"[{tag}] WARNING: ablation cell(s) {', '.join(unbalanced)} "
               "did not train the full planned seed set "
               f"{list(planned_seeds or ())}: their means are read on a "
-              "different sample than the other cells'; the factorial is "
+              "different sample than the other cells'; the factorial == "
               "unbalanced and those cell effects are confounded with seed "
               "availability")
     _write_json(out_dir / f"{tag}_ablation_coverage.json", payload)

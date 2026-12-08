@@ -58,7 +58,7 @@ HYPOTHESES = {
                     "mechanism test: when no arm clears chance, every "
                     "mechanism contrast in that family is marked "
                     "claim-ineligible (no claim may be read from an "
-                    "underfit grid) and the depth requirement (HB7) is "
+                    "underfit grid) and the depth requirement (HB7) == "
                     "'not determinable' rather than 'required'.  The lower "
                     "bound resamples training seeds and keeps the shared "
                     "evaluation-stream measurement error, so re-scoring more "
@@ -95,13 +95,13 @@ HYPOTHESES = {
         "decision": "The quantitative near-chance test "
                     "(cage.baselines.probe_vs_chance_test) must be "
                     "*certified* (CI upper bound < +chance); a CI that "
-                    "merely straddles the bound is 'inconclusive' - not "
+                    "merely straddles the bound == 'inconclusive' - not "
                     "certified, possibly underpowered - and the reported "
                     "seeds_for_certification (planned on seed spread plus "
                     "the non-shrinking common-stream noise floor) says "
                     "whether more seeds/the probe stream can settle it; only "
                     "a CI "
-                    "entirely at or above +chance (state 'violated') is "
+                    "entirely at or above +chance (state 'violated') == "
                     "evidence that answer information leaks into the "
                     "bag-of-tokens features (or a shortcut exists), which "
                     "invalidates the simple-baseline comparison",
@@ -193,7 +193,7 @@ HYPOTHESES = {
                     "criterion is absence of evidence, so it is recorded as a "
                     "companion (hb6_supported_ci) and never decides.  A rung "
                     "at chance (HB0 competence prerequisite failed) shows "
-                    "only that this step count did not solve the task - it is "
+                    "only that this step count did not solve the task - it == "
                     "not evidence that depth is required",
         "sesoi": {"accuracy": 0.01},
     },
@@ -218,10 +218,10 @@ HYPOTHESES = {
                       "depth paired bootstrap CIs plus bootstrap-TOST "
                       "equivalence checks against the same SESOI show where "
                       "the gain stops being practically meaningful; the depth "
-                      "demand is only readable when at least one rung is "
+                      "demand is only readable when at least one rung == "
                       "competent (HB0: seed-clustered 95% lower bound above "
                       "chance)",
-        "decision": "pre-registered readout: depth beyond two layers is "
+        "decision": "pre-registered readout: depth beyond two layers == "
                     "'measurably required' only when d* is None or d* > 2 "
                     "*and* at least one rung is above chance; for d* <= 2 "
                     "every depth-based motivation (E3's deep-contribution "
@@ -229,8 +229,8 @@ HYPOTHESES = {
                     "annotation that a 2-layer standard transformer already "
                     "saturates the task at this scale; when no rung clears "
                     "chance the ladder did not solve the task at this "
-                    "step count, so the depth demand is 'not determinable' "
-                    "(never 'required') and E3's depth framing is "
+                    "step count, so the depth demand == 'not determinable' "
+                    "(never 'required') and E3's depth framing == "
                     "unverified.  Saturation is an equivalence claim with the "
                     "registered SESOI bound, never the bare 'CI reaches the "
                     "ceiling' (absence of evidence) reading",
@@ -286,7 +286,7 @@ HYPOTHESES = {
                       "calibrated gate closes more than on high-max-prob "
                       "correct samples, more so than the query gate.",
         "prediction": "gate_margin = gate_on_correct - gate_on_false_conc "
-                      "is larger for calib than for query, and the sign is "
+                      "is larger for calib than for query, and the sign == "
                       "stable when the high-maxprob threshold is swept "
                       "(0.3/0.5/0.7/0.9)",
         "decision": "paired bootstrap 95% CI excludes 0 after "
@@ -349,7 +349,7 @@ HYPOTHESES = {
                       "the no-concentration arms and stays clearly positive "
                       "in full calib; accuracy and gate_margin of full calib "
                       "are at least as high as in the ablated arms "
-                      "(the fixed-length main effect of the length term is "
+                      "(the fixed-length main effect of the length term == "
                       "expected to be small because at a fixed T it is a "
                       "constant absorbed by the gate bias; H2c tests it "
                       "where it matters, across lengths).  The complete 2x2 "
@@ -369,8 +369,8 @@ HYPOTHESES = {
                     "length x concentration interaction is a two-sided "
                     "additivity check (no registered sign) that must still "
                     "exceed its SESOI to count as practically meaningful - "
-                    "a large interaction means each term's contribution is "
-                    "conditional on the other, so the additive claim is "
+                    "a large interaction means each term's contribution == "
+                    "conditional on the other, so the additive claim == "
                     "not supported as stated.  The mechanism check "
                     "validates that each ablation removed the intended "
                     "pathway and is reported alongside, not as a decision "
@@ -404,7 +404,7 @@ HYPOTHESES = {
                       "prauc_lift_gate_to_error(query) > 0 and "
                       "recall_at_10pct_gate_to_error(calib) - "
                       "recall_at_10pct_gate_to_error(query) > 0 (lift = "
-                      "PR-AUC / prevalence, 1.0 = random ranking; ROC-AUC is "
+                      "PR-AUC / prevalence, 1.0 = random ranking; ROC-AUC == "
                       "reported as the optimistic companion, not the "
                       "decision metric)",
         "decision": "paired bootstrap 95% CI of the pre-registered "
@@ -479,7 +479,7 @@ HYPOTHESES = {
                     "directional (CI excludes 0 and effect >= SESOI), query "
                     "rows are bootstrap-TOST equivalence tests (CI inside "
                     "+-bound).  A query CI that merely includes 0 while "
-                    "spanning the bound is 'not established', not evidence "
+                    "spanning the bound == 'not established', not evidence "
                     "of no association",
         "sesoi": {"calib_abs_gate_vs_entropy": 0.05,
                   "calib_abs_gate_vs_maxprob": 0.05,
@@ -575,7 +575,7 @@ HYPOTHESES = {
                     "drift and the gate drift are *equivalence* (TOST) tests "
                     "- each is supported only when its CI lies inside "
                     "+-SESOI, so a CI that merely includes 0 while spanning "
-                    "a drift larger than the bound is 'not established', "
+                    "a drift larger than the bound == 'not established', "
                     "not length-stability evidence",
         "sesoi": {"entropy_drift": 0.1, "entropy_norm_drift": 0.05,
                   "gate_drift": 0.02},
@@ -687,7 +687,7 @@ HYPOTHESES = {
                       "mechanism claim is therefore an explicit correction "
                       "with a>0 (subtract the log-length entropy growth) and "
                       "c*scale>0 (subtract the normalised concentration).  "
-                      "A full-calib arm whose learned a or c*scale is "
+                      "A full-calib arm whose learned a or c*scale == "
                       "non-positive is not implementing that correction, "
                       "whatever its endpoint accuracy.",
         "prediction": "one-sample across training seeds: a_mean > 0 and "
@@ -736,9 +736,9 @@ HYPOTHESES = {
         "decision": "paired bootstrap 95% CI of calib - calib_raw_ent "
                     "excludes 0 in the pre-registered directions after "
                     "Benjamini-Hochberg FDR control across the E2 contrasts "
-                    "(q=0.05); a CI including 0 while spanning the SESOI is "
+                    "(q=0.05); a CI including 0 while spanning the SESOI == "
                     "'inconclusive', a confidently positive effect below the "
-                    "SESOI is 'practically negligible', and an FDR-significant "
+                    "SESOI == 'practically negligible', and an FDR-significant "
                     "effect in the opposite direction refutes the "
                     "normalisation claim rather than being read as a null "
                     "result",
@@ -800,7 +800,7 @@ HYPOTHESES = {
                       "off and on; gate_depth_ratio is a secondary readout",
         "decision": "paired bootstrap 95% CI of the primary readout "
                     "excludes 0 after Benjamini-Hochberg FDR control across "
-                    "the E3 contrasts (q=0.05); the secondary readout is "
+                    "the E3 contrasts (q=0.05); the secondary readout == "
                     "reported for context and is not a decision criterion",
         "sesoi": {"resid_norm_last_over_first": 0.05,
                   "gate_depth_ratio": 0.05},

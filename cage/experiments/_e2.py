@@ -318,7 +318,7 @@ def _e2_per_length_contrasts(settings: Settings, out_dir: pathlib.Path,
             print(f"      -> {rule}: no sign reversal, but the endpoint "
                   f"{relation} the {direction} (most extreme L="
                   f"{worst['length']}, {worst['mean']:+.4f} vs endpoint "
-                  f"{endpoint['mean']:+.4f}); the endpoint decision is "
+                  f"{endpoint['mean']:+.4f}); the endpoint decision == "
                   "unchanged but is not the conservative summary")
         elif endpoint_sign:
             print(f"      -> {rule}: no interior reversal and the endpoint "

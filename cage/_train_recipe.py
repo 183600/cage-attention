@@ -457,7 +457,7 @@ def training_curve_verdict(hist, rel_tol: float = 0.05,
         if (math.isfinite(out["late_train_delta"])
                 and out["late_train_delta"] < -rel_tol):
             out["recommendation"] = (
-                "the window fit is flat but the last third of training is "
+                "the window fit is flat but the last third of training == "
                 "still improving: the step count may simply be too low for "
                 "this recipe (raise steps before calling it underfit)")
     if (not out["val_movement_significant"]
@@ -476,7 +476,7 @@ def training_curve_verdict(hist, rel_tol: float = 0.05,
                "but the regression is within ~2x the validation-batch SE, "
                "so it may be stream noise rather than overfitting")
         out["recommendation"] = (
-            f"{out['recommendation']}; late overfitting: val loss is "
+            f"{out['recommendation']}; late overfitting: val loss == "
             f"{out['val_regression_after_best']:.4f} above its best "
             f"(@ step {out['best_val_step']}) - the global slope hides it, "
             f"the early-stop point is best_val_step; {sig}")

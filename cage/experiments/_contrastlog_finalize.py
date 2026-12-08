@@ -823,7 +823,7 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
         print(f"[{self.tag}] minimum-effect (SESOI) companion: "
               f"{len(met_established)}/{len(supporting)} supported "
               "contrast(s) also have their whole 95% CI above the "
-              "registered practical bound (their practical size is "
+              "registered practical bound (their practical size == "
               "established, not just their non-zero sign)")
     if replication_uncertain:
         names = ", ".join(
@@ -852,7 +852,7 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
           f"{len(synth_partial)} partial, {len(synth_refuted)} refuted, "
           f"{len(synth_inconclusive)} inconclusive, "
           f"{len(synth_undirected)} undirected-only, "
-          f"{len(synth_no_contrast)} with no contrast; a hypothesis is "
+          f"{len(synth_no_contrast)} with no contrast; a hypothesis == "
           "'fully supported' only when every registered directional/"
           "null-prediction row supports it (row-level SURVIVES alone "
           "is not a confirmed conjunction)")
@@ -1077,7 +1077,7 @@ def _contrastlog_finalize(self, out_dir: pathlib.Path, q: float = 0.05) -> dict:
             parts.append(f"{len(unpaired_rows)} with a value present on "
                          "only one side (pairing failure)")
         if undefined_rows:
-            parts.append(f"{len(undefined_rows)} where the metric is "
+            parts.append(f"{len(undefined_rows)} where the metric == "
                          "undefined on both sides (e.g. no "
                          "false-concentration cases)")
         print(f"[{self.tag}] WARNING: {len(coverage_loss)} contrast(s) "

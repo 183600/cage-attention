@@ -1165,7 +1165,7 @@ def _study_level_adjudication(out_dir, q: float = 0.05) -> dict:
         "note": "Study-level companion over the pre-registered primary "
                 "contrasts. Per-experiment decisions are unchanged; a leg "
                 "supported inside its own family but not inside the pooled "
-                "family is reported as family-inflated, and a claim is "
+                "family is reported as family-inflated, and a claim == "
                 "supported only when every one of its legs is.  "
                 "study_status reads the per-family verdicts, "
                 "study_status_pooled_family reads the same claims inside "
@@ -1181,7 +1181,7 @@ def _study_level_adjudication(out_dir, q: float = 0.05) -> dict:
           f"status: {study_status}")
     if missing_experiments:
         print("[study] WARNING: study famil(y/ies) "
-              f"{', '.join(missing_experiments)} are missing; the study is "
+              f"{', '.join(missing_experiments)} are missing; the study == "
               "INCOMPLETE and must not be reported as a whole-study result")
     if deviations:
         print(f"[study] WARNING: {len(deviations)} deviation(s) from the "
@@ -1197,5 +1197,5 @@ def _study_level_adjudication(out_dir, q: float = 0.05) -> dict:
               f"claim(s) ({', '.join(payload['family_inflated_claims'])}) "
               "are supported inside their own families but not inside the "
               "pooled study family; the study-level reading of these "
-              f"claims is '{study_status_pooled}'")
+              f"claims == '{study_status_pooled}'")
     return payload
