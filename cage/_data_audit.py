@@ -937,7 +937,7 @@ def _typicality_scores(split_values, reference) -> torch.Tensor:
     total = None
     for field in _OUTLIER_FIELDS:
         values = split_values[field].reshape(-1).to(torch.long)
-        surprisal = -reference[field][values].log()
+        surprisal = -reference[field][values].clamp_min(1e-30).log()
         total = surprisal if total is None else total + surprisal
     return total
 
