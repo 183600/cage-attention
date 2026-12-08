@@ -288,7 +288,7 @@ class ModelPathParityTest(unittest.TestCase):
             "max_len": 64, "gate": gate, "dropout": 0.0,
         }).to(dtype)
         model.eval()
-        model.train()
+        # [FIX] Removed model.train() that immediately undid eval mode
         idx = torch.randint(0, 64, (3, T))
         with torch.no_grad():
             eval_logits, _, _ = model(idx)
@@ -316,7 +316,7 @@ class ModelPathParityTest(unittest.TestCase):
             "max_len": 64, "gate": "calib",
         })
         model.eval()
-        model.train()
+        # [FIX] Removed model.train() that immediately undid eval mode
         attn = model.blocks[0].attn
         idx = torch.randint(0, 64, (2, 9))
         with torch.no_grad():
