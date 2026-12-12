@@ -764,7 +764,7 @@ def _primary_contrast_power(settings, verdict, legs=None):
         # A leg whose requirement is unattainable binds the claim harder
         # than any finite seed count does, so it is named as the binding
         # leg even though it carries no finite requirement.
-        unattainable = [row for row in legs_of_claim
+        unattainable = [row for row in list(legs_of_claim)
                         if row.get("required_seeds_unattainable_claim_level")]
         claim_rows.append({
             "id": claim.get("id"),

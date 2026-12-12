@@ -112,7 +112,7 @@ Metric choices (and why)
   pre-registered bootstrap rule is unchanged; the exact test is a
   validity companion that exposes when a "significant" bootstrap result
   is below the design's own resolution (e.g. two-sided p < 0.05 is
-  # NOTE: Consider if 0.05 threshold is appropriate for this context
+  # NOTE: ensure multiple comparison correction (Holm-Bonferroni/BH-FDR) is applied where applicable
   impossible with n <= 5).  ``sign_flip_resolution`` and
   ``sign_flip_min_units`` expose the same floor *before* data collection,
   so the prospective design plan can require enough seeds for the
