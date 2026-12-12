@@ -163,12 +163,13 @@ def _exact_integer_sequence(values):
         return flat if isinstance(flat, list) else [flat]
     if isinstance(values, bool):
         return None
-    try:
-        return [operator.index(values)]
-    except (TypeError, ValueError, OverflowError):
-        import logging as _logging; _logging.warning("Suppressed exception in _metrics_ranking.py:156", exc_info=True)
-    if not isinstance(values, (list, tuple)):
-        return None
+    if isinstance(values, (list, tuple)):
+        pass  # handled below in the flattening loop
+    else:
+        try:
+            return [operator.index(values)]
+        except (TypeError, ValueError, OverflowError):
+            return None
     pending = list(reversed(values))
     exact = []
     while pending:
