@@ -447,7 +447,7 @@ def roc_auc_ci(scores, positives, n_boot: int = 10000, seed: int = 0,
     if not boots:
         return {"auc": auc, "lo": float("nan"), "hi": float("nan"),
                 "n": int(y.numel())}
-    bt = torch.tensor(boots, dtype=torch.float64)
+    bt = torch.tensor(boots, dtype=torch.float64, device=s.device)
     lo = float(torch.quantile(bt, alpha / 2.0))
     hi = float(torch.quantile(bt, 1.0 - alpha / 2.0))
     return {"auc": auc, "lo": lo, "hi": hi, "n": int(y.numel())}
@@ -490,8 +490,7 @@ def pr_auc_ci(scores, positives, n_boot: int = 10000, seed: int = 0,
     if not boots:
         return {"auc": auc, "lo": float("nan"), "hi": float("nan"),
                 "n": int(y.numel())}
-    # NOTE: Consider adding device= parameter to torch.tensor() to avoid device mismatch
-    bt = torch.tensor(boots, dtype=torch.float64)
+    bt = torch.tensor(boots, dtype=torch.float64, device=s.device)
     lo = float(torch.quantile(bt, alpha / 2.0))
     hi = float(torch.quantile(bt, 1.0 - alpha / 2.0))
     return {"auc": auc, "lo": lo, "hi": hi, "n": int(y.numel())}
